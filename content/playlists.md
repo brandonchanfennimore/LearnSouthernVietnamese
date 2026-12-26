@@ -102,7 +102,7 @@ Every video in the three playlists, and what we did with it.
 | [Pronunciation #3 : U Ư (Learn Southern Vietnamese Accent with SVFF)](https://www.youtube.com/watch?v=ftY34-vBjtc) | Read |
 | [Pronunciation #2 : O Ô Ơ (Learn Southern Vietnamese Accent with SVFF)](https://www.youtube.com/watch?v=eoRwIWbFDYo) | Read |
 | [Pronunciation #1 : A Ă Â (Learn Southern Vietnamese Accent with SVFF)](https://www.youtube.com/watch?v=RNKF2Opg770) | Read |
-| [Lesson 10: Ending Consonant - Phụ Âm Cuối (Learn Southern Vietnamese Accent with SVFF)](https://www.youtube.com/watch?v=iqfeff_ZLTM) | Read |
+| [Lesson 10: Ending Consonant - Phụ Âm Cuối (Learn Southern Vietnamese Accent with SVFF)](https://www.youtube.com/watch?v=iqfeff_ZLTM) | Notes: [svff-endings-lesson](sources/svff-endings-lesson.md) |
 | [Lesson 2: 6 tones in Vietnamese - Thanh Điệu (Learn Southern Vietnamese Accent with SVFF)](https://www.youtube.com/watch?v=dU92A89c11E) | Notes: [svff-tones-basics](sources/svff-tones-basics.md) |
 | [Lesson 4: Initial Consonants - Phụ Âm (Learn Southern Vietnamese Accent with SVFF)](https://www.youtube.com/watch?v=q6zF0EY33JU) | Notes: [svff-initials-lesson](sources/svff-initials-lesson.md) |
 | [Lesson 5: Basic Vowels - Nguyên Âm (Learn Southern Vietnamese Accent with SVFF)](https://www.youtube.com/watch?v=gHM9lz74gkU) | Read |

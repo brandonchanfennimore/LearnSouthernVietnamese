@@ -4,7 +4,7 @@ link: https://www.youtube.com/watch?v=ZOuFXCYARVM
 speaker: Learn Languages
 region: "Southern. The channel labels the lesson as Southern accent."
 southern: yes
-approved: no
+approved: yes
 ---
 - 0:02 *Tôi tên là ...*
 - 0:32 *Tôi đến từ Mỹ.*

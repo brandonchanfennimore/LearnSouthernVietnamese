@@ -4,7 +4,7 @@ link: https://www.youtube.com/watch?v=3HHlMQCgCWM
 speaker: Learn Vietnamese With SVFF
 region: "Southern. The channel is \"Southern Vietnamese For Foreigners\" and says it teaches only the Southern accent."
 southern: yes
-approved: no
+approved: yes
 ---
 - 0:39 *vợ chồng*, husband and wife as a pair.
 - 1:29 *chồng* said on its own.

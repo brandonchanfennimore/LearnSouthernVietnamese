@@ -4,7 +4,7 @@ link: https://www.youtube.com/watch?v=OlT-hyGJPgY
 speaker: Learn Vietnamese With SVFF
 region: "Southern. The channel is \"Southern Vietnamese For Foreigners\" and says it teaches only the Southern accent."
 southern: yes
-approved: no
+approved: yes
 ---
 - 0:49 A younger person greets an older woman: *dạ*, then *con chào bà*. The pattern is: the word for yourself, *chào*, the word for the listener.
 - 0:55 The listener protests that she is still young, so the speaker steps down to *cô* and then to *chị*. A title that is too old can sting.

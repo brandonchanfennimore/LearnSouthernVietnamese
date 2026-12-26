@@ -4,7 +4,7 @@ link: https://www.youtube.com/watch?v=cKJ70OGTwAo
 speaker: Learn Vietnamese With SVFF
 region: "Southern. The channel is \"Southern Vietnamese For Foreigners\" and says it teaches only the Southern accent."
 southern: yes
-approved: no
+approved: yes
 ---
 - 0:26 Level tone, *ngang*. 1:22 *cơm* as the example.
 - 1:42 A full sentence that ends in *ăn cơm chưa*.

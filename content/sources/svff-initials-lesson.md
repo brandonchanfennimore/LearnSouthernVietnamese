@@ -4,7 +4,7 @@ link: https://www.youtube.com/watch?v=q6zF0EY33JU
 speaker: Learn Vietnamese With SVFF
 region: "Southern. The channel is \"Southern Vietnamese For Foreigners\" and says it teaches only the Southern accent."
 southern: yes
-approved: no
+approved: yes
 ---
 - 3:09 *dạ* read alone.
 - 4:03 *gi* is replaced by the "y" sound.

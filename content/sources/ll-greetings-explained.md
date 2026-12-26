@@ -4,7 +4,7 @@ link: https://www.youtube.com/watch?v=FvfHeeF5Wt4
 speaker: Learn Languages
 region: "Southern. The channel labels the lesson as Southern accent."
 southern: yes
-approved: no
+approved: yes
 ---
 - 0:02 *cảm ơn* works like "thank you", but people say it less often than in English.
 - 0:49 *không có gì* answers thanks.

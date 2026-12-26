@@ -4,7 +4,7 @@ link: https://www.youtube.com/watch?v=FilPvHJpcfc
 speaker: Learn Vietnamese With SVFF
 region: "Southern. The channel is \"Southern Vietnamese For Foreigners\" and says it teaches only the Southern accent."
 southern: yes
-approved: no
+approved: yes
 ---
 - 5:12 *Nhà em có năm người*: how many people are in the family.
 - 7:19 *Ba má em làm gì?* The speakers use both *ba má* and *ba mẹ*.
