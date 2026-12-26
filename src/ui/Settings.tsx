@@ -1,0 +1,39 @@
+import { useState } from 'react'
+import { parseImport, type Progress } from '../game/progress.ts'
+
+export function Settings({ progress, update, sound, setSound }: {
+  progress: Progress; update: (p: Progress) => void; sound: boolean; setSound: (on: boolean) => void
+}) {
+  const [note, setNote] = useState('')
+  const exportFile = () => {
+    const a = document.createElement('a')
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(progress, null, 1)], { type: 'application/json' }))
+    a.download = 'idontspeakvietnamese-progress.json'
+    a.click()
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000)
+    setNote('Progress exported to your downloads folder.')
+  }
+  const importFile = async (input: HTMLInputElement) => {
+    const file = input.files?.[0]
+    if (!file) return
+    const p = parseImport(await file.text())
+    input.value = ''
+    if (!p) return setNote("That file isn't a progress export. Nothing was changed.")
+    if (!confirm(`Replace your progress (${progress.xp} XP) with the one in this file (${p.xp} XP)?`)) return setNote('Nothing was changed.')
+    update(p)
+    setNote('Progress imported.')
+  }
+  return (
+    <div className="narrow">
+      <h1>Settings</h1>
+      <label className="check"><input type="checkbox" checked={sound} onChange={e => setSound(e.target.checked)} /> Play recordings automatically</label>
+      <h2>Your progress</h2>
+      <p>Progress is saved in this browser only. Clearing browser data erases it, so export a copy now and then.</p>
+      <div className="actions">
+        <button className="btn" onClick={exportFile}>Export progress</button>
+        <label className="btn second file">Import progress<input type="file" accept="application/json,.json" onChange={e => void importFile(e.target)} /></label>
+      </div>
+      <p role="status">{note}</p>
+    </div>
+  )
+}
