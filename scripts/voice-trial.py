@@ -3,7 +3,7 @@
 Run from the project folder, offline, after the approved download:
   downloads/voice-trial/venv/bin/python scripts/voice-trial.py          (samples and page, about 2 minutes)
   downloads/voice-trial/venv/bin/python scripts/voice-trial.py --page   (page only)
-  downloads/voice-trial/venv/bin/python scripts/voice-trial.py --check  (the silent lines in the chosen voice, to be marked)
+  downloads/voice-trial/venv/bin/python scripts/voice-trial.py --check  (the lines with no real recording: game sounds, and a page to mark them)
 """
 import json
 import os
@@ -70,17 +70,23 @@ now=new Audio(b.dataset.s);last=b;b.classList.add('on');now.onended=()=>b.classL
 """
 
 
-def sound(path, start=None, end=None) -> str:
-    """The file as a small, evenly loud data address."""
-    import base64
+def level(path, to, start=None, end=None) -> None:
+    """Saves the file in mono, as loud as the YouTube clips."""
     import subprocess
     span = ["-ss", str(start), "-t", str(end - start)] if start is not None else []
     mono = "aformat=sample_fmts=fltp:channel_layouts=mono"
     probe = subprocess.run(["ffmpeg", "-hide_banner", *span, "-i", str(path), "-af", f"{mono},volumedetect", "-f", "null", "-"], capture_output=True, text=True).stderr
-    level = {k: float(probe.split(f"{k}_volume: ")[1].split(" dB")[0]) for k in ("mean", "max")}
-    data = subprocess.run(["ffmpeg", "-v", "error", *span, "-i", str(path), "-af", f"{mono},volume={min(-20 - level['mean'], -1 - level['max']):.1f}dB",
-                           "-c:a", "libmp3lame", "-b:a", "64k", "-f", "mp3", "-"], capture_output=True, check=True).stdout
-    return "data:audio/mpeg;base64," + base64.b64encode(data).decode()
+    mean, top = (float(probe.split(f"{k}_volume: ")[1].split(" dB")[0]) for k in ("mean", "max"))
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *span, "-i", str(path), "-af", f"{mono},volume={min(-20 - mean, -1 - top):.1f}dB", "-b:a", "64k", str(to)], check=True)
+
+
+def sound(path, start=None, end=None) -> str:
+    """The file as a small data address, so a page needs no other files."""
+    import base64
+    from tempfile import TemporaryDirectory
+    with TemporaryDirectory() as folder:
+        level(path, f"{folder}/a.mp3", start, end)
+        return "data:audio/mpeg;base64," + base64.b64encode(Path(f"{folder}/a.mp3").read_bytes()).decode()
 
 
 def curve(paths) -> str:
@@ -146,6 +152,7 @@ def page() -> None:
 
 
 CHOSEN = "Kim Thanh"
+GAME = Path("public/audio/voice")
 # Said alone, short words need the right take: flat ones tend to sag. These were picked by pitch.
 PICK = {"u1-khoe": 1, "u1-vo": 19, "u1-thuong": 7}
 CHECK_SCRIPT = """
@@ -159,17 +166,19 @@ if(marks[id]===b.dataset.m)delete marks[id];else marks[id]=b.dataset.m;localStor
 
 
 def check() -> None:
-    """One page with the exact lines the game would use, for a native speaker to mark right or wrong."""
+    """The lines with no real recording: one page for a native speaker to mark, and the same takes as game sounds."""
     import numpy as np
     from vieneu import Vieneu
     (OUT / "chosen").mkdir(exist_ok=True)
+    GAME.mkdir(parents=True, exist_ok=True)
     lessons = json.loads(Path("src/generated/course.json").read_text())["lessons"]
-    items = [i for lesson in lessons for i in lesson["items"] if not i["audio"]]
+    items = [i for lesson in lessons for i in lesson["items"] if not i["audio"] or i["audio"].startswith("voice/")]
     tts, html = Vieneu(), []
     for i in items:
         wav, text = OUT / "chosen" / f"{i['id']}.wav", i["vi"][0].upper() + i["vi"][1:]
         np.random.seed(PICK.get(i["id"], 0))
         tts.save(tts.infer(text if text[-1] in ".?" else text + ".", voice=CHOSEN), str(wav))
+        level(wav, GAME / f"{i['id']}.m4a")
         html.append(f'<div class="line" data-line="{i["id"]}" data-vi="{i["vi"]}"><div><b lang="vi">{i["vi"]}</b><small>{i["en"]}</small></div>'
                     f'<div class="set"><button type="button" data-s="{sound(wav)}">Play</button><button type="button" data-m="right">Right</button><button type="button" data-m="wrong">Wrong</button></div></div>')
     style = STYLE + """.line{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line)}

@@ -6,7 +6,7 @@ region: Presets the makers label Southern
 southern: no
 approved: no
 ---
-Version 3.8.7, Apache-2.0, runs offline. The owner listened and prefers **Kim Thanh**, but wants a native speaker to confirm it. **It is not used in any lesson yet.**
+Version 3.8.7, Apache-2.0, runs offline. The owner listened and prefers **Kim Thanh**, and chose to use it now for the 36 lines with no real recording. **No native speaker has confirmed it**, so every line still shows "not checked yet".
 
 Rebuild the listening page with `downloads/voice-trial/venv/bin/python scripts/voice-trial.py`. It needs the approved download.
 
@@ -34,4 +34,4 @@ Five tries of all 48 unit 1 words, beside the YouTube clips:
 - *Được* falls without the bounce heard in the clips.
 - *Khỏe*, *vợ* and *thương* have no clip, so their best takes were picked by pitch. *Thương* still drops a little at the end.
 
-`scripts/voice-trial.py --check` makes `downloads/voice-trial/check.html`: the 36 silent lines, for a native speaker to mark right or wrong.
+`scripts/voice-trial.py --check` saves those 36 lines in `public/audio/voice` and makes `downloads/voice-trial/check.html`, where a native speaker marks each one right or wrong. To replace a wrong one, give its id another number in `PICK` and run it again. A YouTube clip or a family recording with the same id always wins over the computer voice.
