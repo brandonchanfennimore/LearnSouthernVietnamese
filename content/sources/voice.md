@@ -6,7 +6,7 @@ region: Presets the makers label Southern
 southern: no
 approved: no
 ---
-Version 3.8.7, Apache-2.0, runs offline. **No voice is chosen yet.** The owner still has to listen.
+Version 3.8.7, Apache-2.0, runs offline. The owner listened and prefers **Kim Thanh**, but wants a native speaker to confirm it. **It is not used in any lesson yet.**
 
 Rebuild the listening page with `downloads/voice-trial/venv/bin/python scripts/voice-trial.py`. It needs the approved download.
 
@@ -24,3 +24,14 @@ The package writes sounds the Northern way (*dạ* with a "z"), so the accent co
 | Đức Trí (man) | no | no, a hiss | no | not low | rejected, sounds Northern |
 
 *Màu* and *mào* still differ in most of the voices. Not measured: the ends of *bánh* and *bún*, and *qu*. Those need ears.
+
+## Kim Thanh, closer up
+
+Five tries of all 48 unit 1 words, beside the YouTube clips:
+
+- *Hỏi/ngã*, falling and rising words keep the right shape, apart from an odd bad take.
+- Flat words said alone often sag 3 to 8 semitones and could pass for the falling tone. Keep the YouTube clips for single words.
+- *Được* falls without the bounce heard in the clips.
+- *Khỏe*, *vợ* and *thương* have no clip, so their best takes were picked by pitch. *Thương* still drops a little at the end.
+
+`scripts/voice-trial.py --check` makes `downloads/voice-trial/check.html`: the 36 silent lines, for a native speaker to mark right or wrong.

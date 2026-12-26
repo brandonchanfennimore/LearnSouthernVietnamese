@@ -3,6 +3,7 @@
 Run from the project folder, offline, after the approved download:
   downloads/voice-trial/venv/bin/python scripts/voice-trial.py          (samples and page, about 2 minutes)
   downloads/voice-trial/venv/bin/python scripts/voice-trial.py --page   (page only)
+  downloads/voice-trial/venv/bin/python scripts/voice-trial.py --check  (the silent lines in the chosen voice, to be marked)
 """
 import json
 import os
@@ -64,7 +65,7 @@ button:focus-visible{outline:3px solid #f1f5f9;outline-offset:2px}button.on{back
 svg{display:block}@media(max-width:560px){.row{grid-template-columns:1fr;gap:4px}}
 """
 SCRIPT = """
-let now,last;document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;now?.pause();last?.classList.remove('on');
+let now,last;document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;now?.pause();last?.classList.remove('on');
 now=new Audio(b.dataset.s);last=b;b.classList.add('on');now.onended=()=>b.classList.remove('on');now.play().catch(()=>b.classList.remove('on'))})
 """
 
@@ -144,7 +145,45 @@ def page() -> None:
         f'<main><h1>Voice trial</h1><p>Play the YouTube teacher first, then each computer voice. A voice should match the teacher on at least the first five. The small lines show pitch, averaged over five tries.</p>{"".join(html)}</main><script>{SCRIPT}</script></html>')
 
 
+CHOSEN = "Kim Thanh"
+# Said alone, short words need the right take: flat ones tend to sag. These were picked by pitch.
+PICK = {"u1-khoe": 1, "u1-vo": 19, "u1-thuong": 7}
+CHECK_SCRIPT = """
+const key='voice-check',marks=JSON.parse(localStorage.getItem(key)||'{}'),rows=[...document.querySelectorAll('[data-line]')],out=document.querySelector('textarea');
+function show(){rows.forEach(r=>r.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',marks[r.dataset.line]===b.dataset.m)));
+const of=m=>rows.filter(r=>marks[r.dataset.line]===m).map(r=>r.dataset.line+' '+r.dataset.vi),left=rows.length-Object.keys(marks).length;
+out.value='Voice check: '+of('right').length+' right, '+of('wrong').length+' wrong, '+left+' not marked\\nWrong:\\n'+(of('wrong').join('\\n')||'none')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const id=b.closest('[data-line]').dataset.line;
+if(marks[id]===b.dataset.m)delete marks[id];else marks[id]=b.dataset.m;localStorage.setItem(key,JSON.stringify(marks));show()});show()
+"""
+
+
+def check() -> None:
+    """One page with the exact lines the game would use, for a native speaker to mark right or wrong."""
+    import numpy as np
+    from vieneu import Vieneu
+    (OUT / "chosen").mkdir(exist_ok=True)
+    lessons = json.loads(Path("src/generated/course.json").read_text())["lessons"]
+    items = [i for lesson in lessons for i in lesson["items"] if not i["audio"]]
+    tts, html = Vieneu(), []
+    for i in items:
+        wav, text = OUT / "chosen" / f"{i['id']}.wav", i["vi"][0].upper() + i["vi"][1:]
+        np.random.seed(PICK.get(i["id"], 0))
+        tts.save(tts.infer(text if text[-1] in ".?" else text + ".", voice=CHOSEN), str(wav))
+        html.append(f'<div class="line" data-line="{i["id"]}" data-vi="{i["vi"]}"><div><b lang="vi">{i["vi"]}</b><small>{i["en"]}</small></div>'
+                    f'<div class="set"><button type="button" data-s="{sound(wav)}">Play</button><button type="button" data-m="right">Right</button><button type="button" data-m="wrong">Wrong</button></div></div>')
+    style = STYLE + """.line{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.line b{font-size:20px}.line small{display:block;color:#94a3b8}[data-m=right][aria-pressed=true]{background:#4ade80;color:#052e16}[data-m=wrong][aria-pressed=true]{background:#fb7185;color:#4c0519}
+textarea{width:100%;min-height:150px;font:inherit;color:inherit;background:#0f172a;border:1px solid var(--line);border-radius:4px;padding:12px}label{display:block;margin:40px 0 8px;font-weight:600}"""
+    (OUT / "check.html").write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Voice check</title><style>{style}</style>'
+        f'<main><h1>Does this sound Southern?</h1><p>A computer made these. Press Wrong if a word, a tone or the accent is off, even a little.</p>{"".join(html)}'
+        f'<label for="result">Result to copy</label><textarea id="result" readonly></textarea></main><script>{SCRIPT}{CHECK_SCRIPT}</script></html>')
+    print(len(items), "lines", file=sys.stderr)
+
+
 if __name__ == "__main__":
+    if "--check" in sys.argv:
+        sys.exit(check())
     if "--page" in sys.argv:
         sys.exit(page())
     voices = [*SOUTHERN, CONTROL]
