@@ -151,11 +151,16 @@ function fill(c: Context, items: Item[], made: Handmade[], target: number, max: 
   const room = max - out.length - uncovered().length
   for (const q of shuffle(made.filter(m => !c.not?.includes(m.type) && (c.typing || !TYPED.includes(m.type))), c.rng).slice(0, Math.max(0, room))) add(fromHandmade(q, c))
 
+  // Rank first, then make only until one works: making a question is the slow part.
   const best = (from: Item[]): Question | null => {
-    const options = from.flatMap(i => makersFor(c).map(([, make]) => make(i, c)))
-      .filter((q): q is Question => !!q && !seen.has(q.key))
-      .map(q => ({ q, rank: 10 * (uses.get(groupOf(q.type)) ?? 0) + 3 * (uses.get(q.itemIds[0]) ?? 0) + c.rng() }))
-    return options.length ? options.reduce((a, b) => b.rank < a.rank ? b : a).q : null
+    const ranked = from.flatMap(i => makersFor(c).map(([type, make]) => (
+      { i, make, rank: 10 * (uses.get(groupOf(type)) ?? 0) + 3 * (uses.get(i.id) ?? 0) + c.rng() }
+    ))).sort((a, b) => a.rank - b.rank)
+    for (const { i, make } of ranked) {
+      const q = make(i, c)
+      if (q && !seen.has(q.key)) return q
+    }
+    return null
   }
   while (out.length < max && uncovered().length) {
     const q = best(uncovered())

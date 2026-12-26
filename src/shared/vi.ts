@@ -12,8 +12,15 @@ const TONES: Record<string, Tone> = {
 const TONE_KEYS: Record<Tone, string> = { ngang: '', sắc: 's', huyền: 'f', hỏi: 'r', ngã: 'x', nặng: 'j' }
 const LETTER_KEYS: Record<string, string> = { ă: 'aw', â: 'aa', ê: 'ee', ô: 'oo', ơ: 'ow', ư: 'uw', đ: 'dd' }
 
-/** Splitting off the tone also makes hòa and hoà the same syllable. */
+const split = new Map<string, Syllable[]>()
+/** Splitting off the tone also makes hòa and hoà the same syllable. Remembered, because the question builder asks for the same words constantly. */
 export function syllables(text: string): Syllable[] {
+  let s = split.get(text)
+  if (!s) split.set(text, s = splitText(text))
+  return s
+}
+
+function splitText(text: string): Syllable[] {
   const words = text.normalize('NFC').toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu) ?? []
   return words.map(word => {
     let tone: Tone = 'ngang'
