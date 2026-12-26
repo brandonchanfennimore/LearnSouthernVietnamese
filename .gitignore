@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.superpowers/
+src/generated/
+anki/
+downloads/
+public/audio/clips/
+.DS_Store
+.env
