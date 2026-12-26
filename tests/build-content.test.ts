@@ -9,7 +9,7 @@ function setup() {
   const dir = mkdtempSync(join(tmpdir(), 'idsv-'))
   cpSync('tests/fixtures/content', join(dir, 'content'), { recursive: true })
   for (const k of ['voice', 'clips']) mkdirSync(join(dir, 'audio', k), { recursive: true })
-  writeFileSync(join(dir, 'audio/voice/u1-da.mp3'), '')
+  for (const id of ['da', 'ma', 'ma-but', 'com', 'an', 'chua', 'em', 'con', 'khong', 'doi']) writeFileSync(join(dir, `audio/voice/u1-${id}.mp3`), '')
   writeFileSync(join(dir, 'audio/clips/u1-s-em-doi.m4a'), '')
   return { content: join(dir, 'content'), audio: join(dir, 'audio'), out: join(dir, 'gen/course.json'), sample: false }
 }

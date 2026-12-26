@@ -1,5 +1,6 @@
 import type { Course, Handmade, Lesson } from '../src/shared/types.ts'
 import { syllables } from '../src/shared/vi.ts'
+import { buildLesson, groupOf, minTypes, possibleTypes } from '../src/game/questions.ts'
 
 export interface CheckContext { northern: string[]; sources: string[]; southernSources: string[]; audioFiles: string[] }
 
@@ -70,6 +71,8 @@ export function checkCourse(course: Course, ctx: CheckContext): string[] {
     checkId(lesson.id)
     const newWords = lesson.items.filter(i => i.kind === 'word')
     if (newWords.length > 10) out.push(`${lesson.id}: teaches ${newWords.length} words, the most is 10`)
+    const sentences = lesson.items.length - newWords.length
+    if (sentences > 8) out.push(`${lesson.id}: has ${sentences} sentences, the most is 8`)
     for (const i of newWords) known.push(...[i.vi, ...i.accept].map(words))
 
     for (const i of lesson.items) {
@@ -86,6 +89,10 @@ export function checkCourse(course: Course, ctx: CheckContext): string[] {
       northern(q.id, vi.right)
       taught(q.id, vi.all)
     }
+    const types = new Set(possibleTypes(course, lesson.id).map(groupOf)).size
+    if (types < minTypes(lesson)) out.push(`${lesson.id}: only ${types} question types possible, needs ${minTypes(lesson)}`)
+    const count = buildLesson(course, lesson.id, [], () => 0.5).length
+    if (count < 13) out.push(`${lesson.id}: only enough material for ${count} questions, needs 13`)
   }
   return out
 }

@@ -34,3 +34,10 @@ export function soundKey(text: string, rules: MergeRule[]): string {
 }
 
 export const sameSound = (a: string, b: string, rules: MergeRule[]): boolean => soundKey(a, rules) === soundKey(b, rules)
+
+/** True when some part of the text merges with another spelling, so hearing it cannot settle how to write it. */
+export const spellingUnclear = (text: string, rules: MergeRule[]): boolean =>
+  syllables(text).some(s => {
+    const p = splitSyllable(s)
+    return rules.some(r => [r.a, r.b].includes(p[r.part]) && (!r.after.length || r.after.includes(p.vowel)))
+  })

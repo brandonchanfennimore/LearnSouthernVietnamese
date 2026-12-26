@@ -81,3 +81,13 @@ test('findAudio prefers family, then clips, then voice', () => {
   assert.equal(findAudio('u1-da', files.slice(0, 2)), 'clips/u1-da.m4a')
   assert.equal(findAudio('u1-d', files), null)
 })
+test('a lesson that cannot be varied enough', () => {
+  assert.deepEqual(problems(c => { c.lessons.pop(); for (const i of c.lessons[0].items) i.audio = null; c.lessons[0].items.pop() }),
+    ['u1-l1: only 1 question types possible, needs 4', 'u1-l1: only enough material for 1 questions, needs 13'])
+})
+test('too many sentences to fit in one lesson', () => {
+  assert.deepEqual(problems(c => {
+    const s = c.lessons[1].items.at(-1)!
+    for (let i = 0; i < 6; i++) c.lessons[1].items.push({ ...s, id: `u1-s-x${i}`, en: `sentence ${i}` })
+  }), ['u1-l3: has 9 sentences, the most is 8'])
+})

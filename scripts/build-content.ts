@@ -24,13 +24,14 @@ export function build(o: Options): Result {
   const course: Course = { sample: o.sample, merged, lessons: inOrder(lessons) }
   const audioFiles = files(o.audio, '{family,clips,voice}/*.{m4a,mp3,wav}')
 
+  const items = course.lessons.flatMap(l => l.items)
+  const audio = (id: string) => o.sample ? 'sample.wav' : findAudio(id, audioFiles)
+  for (const i of items) i.audio = audio(i.id)
+
   const problems = checkCourse(course, {
     northern: table('southern-vs-northern.md').map(r => r.northern).filter(Boolean),
     sources: sources.map(s => s.name), southernSources: sources.filter(s => s.southern).map(s => s.name), audioFiles,
   })
-  const items = course.lessons.flatMap(l => l.items)
-  const audio = (id: string) => o.sample ? 'sample.wav' : findAudio(id, audioFiles)
-  for (const i of items) i.audio = audio(i.id)
   const result = {
     problems, summary: `Built ${lessons.length}${o.sample ? ' sample' : ''} lessons`,
     noAudio: items.filter(i => !i.audio).map(i => i.id), unchecked: items.filter(i => !i.checked).length,
