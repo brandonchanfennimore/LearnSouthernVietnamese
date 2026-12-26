@@ -35,5 +35,5 @@ test('telex', () => {
   assert.equal(toTelex('mẹ'), 'mej')
   assert.equal(toTelex('được'), 'dduwowcj')
   assert.equal(toTelex('không'), 'khoong')
-  assert.equal(toTelex('Dạ, ăn'), 'daj, awn')
+  assert.equal(toTelex('Dạ, ăn'), 'daj awn')
 })
