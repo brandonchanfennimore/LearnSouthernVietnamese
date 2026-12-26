@@ -1,0 +1,78 @@
+---
+id: u1-l2
+unit: 1
+order: 2
+title: Southern tones
+names: []
+---
+## Teach
+### The tone is part of the word
+Change the tone and you change the word.
+
+- **ba** level: dad
+- **bà** falling: grandmother
+- **má** rising: mom
+- **mà** falling: but
+### Three easy ones
+- No mark: stay level, a little high. **Ba.**
+- Mark leaning like **má**: go up.
+- Mark leaning like **bà**: fall a little and stay low. Do not start too high.
+### Six marks, five tones
+The hook in **hỏi** and the wave in **Mỹ** are the same tone in the South. Dip down, then rise.
+
+You never have to hear the difference. You do have to spell it.
+### The heavy one
+The dot under **mẹ** means go very low, with a small bounce at the end. It is not a hard stop.
+### Already, or not yet
+**Rồi** at the end means it is done. **Chưa** at the end asks if it is done yet.
+
+- **Mẹ ăn cơm chưa?** Have you eaten yet?
+- **Mẹ ăn rồi.** I have eaten.
+
+## Words
+| id | vietnamese | english | say | to | accept | sources | checked |
+|---|---|---|---|---|---|---|---|
+| u1-ma-but | mà | but | mah, falling | anyone | | svff-tones-basics | no |
+| u1-ba-grandma | bà | grandmother | bah, falling | anyone | | svff-greetings; svff-tones-basics | no |
+| u1-me | mẹ | mother | meh, very low | anyone | | svff-six-tones; svff-alphabet | no |
+| u1-ca | cá | fish | kah, rising | anyone | | svff-alphabet; svff-six-tones | no |
+| u1-roi | rồi | already | roy, falling | anyone | | svff-tones-basics; svff-family | no |
+| u1-chua | chưa | yet, not yet | choo-uh, level | anyone | | svff-six-tones | no |
+| u1-hoi | hỏi | to ask | hoy, dips then rises | anyone | | ll-alphabet-tones | no |
+| u1-my | Mỹ | America | mee, dips then rises | anyone | | svff-six-tones; ll-introduction | no |
+| u1-khoe | khỏe | healthy, well | kweh, dips then rises | anyone | | svff-e-eh-2 | no |
+
+## Sentences
+| id | vietnamese | english | say | to | accept | sources | checked | decoys |
+|---|---|---|---|---|---|---|---|---|
+| u1-s-me-an-chua | Mẹ ăn cơm chưa? | Have you eaten yet, Mother? | | parents | | svff-six-tones | no | rồi; mà |
+| u1-s-me-an-roi | Dạ, mẹ ăn rồi. | Yes, Mother has eaten. | | parents | | svff-family; ll-greetings-explained | no | chưa; hỏi |
+| u1-s-ba-di-my | Ba má đi Mỹ rồi. | Mom and Dad have gone to America. | | anyone | | svff-family; ll-introduction | no | chưa; ở |
+| u1-s-ba-o-my | Bà ở Mỹ. | Grandmother is in America. | | anyone | | svff-family; ll-introduction | no | đi; ba |
+| u1-s-ba-an-ca | Bà ăn cá chưa? | Has Grandmother eaten the fish yet? | | anyone | | svff-six-tones; svff-alphabet | no | rồi; ba |
+| u1-s-me-hoi-ba | Mẹ hỏi bà. | Mother asks Grandmother. | | anyone | | ll-alphabet-tones; svff-six-tones | no | mà; ở |
+
+## Questions
+```yaml
+- type: whos-here
+  id: u1-q-l2-yet
+  scene: Dinner is on the table. Ask her mother if she has eaten yet.
+  options:
+    - { vi: Mẹ ăn cơm rồi., why: "Rồi says it is already done. It does not ask." }
+    - { vi: Bà ăn cơm chưa?, why: "Bà is Grandmother. You are talking to her mother." }
+    - { vi: Mẹ ăn cơm chưa?, why: "Chưa at the end asks if it has happened yet." }
+  answer: 2
+- type: whos-here
+  id: u1-q-l2-done
+  scene: Somebody asks if Mom has eaten. She has.
+  options:
+    - { vi: Má ăn rồi., why: "Rồi at the end means it is done." }
+    - { vi: Mà ăn rồi., why: "Mà with a falling tone means but." }
+    - { vi: Má ăn chưa?, why: "That asks the question again." }
+  answer: 0
+```
+
+## You may also hear
+| vietnamese | note |
+|---|---|
+| ba mẹ | Parents. Saigon speakers mix it with ba má |
