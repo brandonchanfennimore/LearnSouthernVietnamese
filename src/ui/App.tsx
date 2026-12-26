@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { level, load, save, type Progress } from '../game/progress.ts'
+import { BossFight } from './BossFight.tsx'
 import { course } from './course.ts'
 import { CourseMap } from './CourseMap.tsx'
 import { Lesson } from './Lesson.tsx'
 import { AutoPlay } from './Listen.tsx'
+import { Practice } from './Practice.tsx'
 import { Settings } from './Settings.tsx'
 import { Unit } from './Unit.tsx'
 
@@ -58,6 +60,8 @@ export function App() {
         {screen.at === 'map' && <CourseMap progress={progress} go={go} />}
         {screen.at === 'unit' && <Unit n={screen.unit} progress={progress} go={go} />}
         {screen.at === 'lesson' && <Lesson key={screen.id} id={screen.id} progress={progress} update={update} go={go} />}
+        {screen.at === 'boss' && <BossFight unit={screen.unit} progress={progress} update={update} go={go} />}
+        {screen.at === 'practice' && <Practice ids={screen.ids} progress={progress} update={update} onBack={() => go(screen.back)} />}
         {screen.at === 'settings' && <Settings progress={progress} update={update} sound={sound} setSound={toggleSound} />}
       </main>
     </AutoPlay>

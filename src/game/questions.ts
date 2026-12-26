@@ -13,7 +13,7 @@ export interface Question {
   tiles?: string[]; pairs?: [string, string][]; made?: Handmade
 }
 type Rng = () => number
-interface Context { course: Course; vocab: Item[]; typing: boolean; rng: Rng; not?: QType[] }
+interface Context { course: Course; vocab: Item[]; typing: boolean; rng: Rng; not?: QType[]; mayType?(i: Item): boolean }
 
 /** Picking and typing a missing word are the same kind of question to the player. */
 export const groupOf = (t: QType): string => t === 'blank-pick' || t === 'blank-type' ? 'blank' : t
@@ -130,8 +130,8 @@ function makeMatch(words: Item[], rng: Rng): Question | null {
   }
 }
 
-const makersFor = (c: Context) => (Object.entries(MAKERS) as [QType, Maker][])
-  .filter(([t]) => !c.not?.includes(t) && (c.typing || !TYPED.includes(t)))
+const makersFor = (c: Context, i?: Item) => (Object.entries(MAKERS) as [QType, Maker][])
+  .filter(([t]) => !c.not?.includes(t) && (!TYPED.includes(t) || (c.typing && (!i || !c.mayType || c.mayType(i)))))
 
 /** Fills a set: match first, then handwritten, then whatever each item still needs, then variety up to the target. */
 function fill(c: Context, items: Item[], made: Handmade[], target: number, max: number): Question[] {
@@ -154,7 +154,7 @@ function fill(c: Context, items: Item[], made: Handmade[], target: number, max: 
 
   // Rank first, then make only until one works: making a question is the slow part.
   const best = (from: Item[]): Question | null => {
-    const ranked = from.flatMap(i => makersFor(c).map(([type, make]) => (
+    const ranked = from.flatMap(i => makersFor(c, i).map(([type, make]) => (
       { i, make, rank: 10 * (uses.get(groupOf(type)) ?? 0) + 3 * (uses.get(i.id) ?? 0) + c.rng() }
     ))).sort((a, b) => a.rank - b.rank)
     for (const { i, make } of ranked) {
@@ -237,4 +237,14 @@ export function buildBoss(course: Course, unit: number, rng: Rng): Question[] {
   for (let tries = 0; out.length < 20 && tries < 20; tries++)
     for (const q of shuffle(fill(c, shuffle(items, rng).slice(0, 6), [], 10, 12), rng)) add(q)
   return arrange(out, rng)
+}
+
+/** Review of single items. An item from a lesson without typing is not typed here either. */
+export function buildPractice(course: Course, itemIds: string[], rng: Rng): Question[] {
+  const lessons = course.lessons.filter(l => l.items.some(i => itemIds.includes(i.id)))
+  if (!lessons.length) return []
+  const items = itemIds.map(id => lessons.flatMap(l => l.items).find(i => i.id === id)).filter(i => !!i).slice(0, 15)
+  const last = lessons.reduce((a, b) => before(a, b) ? b : a)
+  const typed = new Set(lessons.filter(canType).map(l => l.id))
+  return arrange(fill({ ...contextFor(course, last, rng), mayType: i => typed.has(i.lesson) }, items, [], Math.min(15, items.length * 2), 15), rng)
 }

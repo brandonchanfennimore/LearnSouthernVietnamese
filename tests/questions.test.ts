@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { buildBoss, buildLesson, possibleTypes, type Question } from '../src/game/questions.ts'
+import { buildBoss, buildLesson, buildPractice, possibleTypes, type Question } from '../src/game/questions.ts'
 import { sameSound } from '../src/shared/sounds.ts'
 import { checkAnswer } from '../src/shared/vi.ts'
 import type { Course } from '../src/shared/types.ts'
@@ -146,4 +146,18 @@ test('possibleTypes lists what a lesson can ask', () => {
   assert.deepEqual(possibleTypes(c, 'u1-l1').sort(), ['blank-pick', 'match', 'say-back', 'sound-alikes', 'tiles', 'tone-catch'])
   for (const i of c.lessons[0].items) i.audio = null
   assert.deepEqual(possibleTypes(c, 'u1-l1').sort(), ['blank-pick', 'match', 'tiles'])
+})
+test('practice uses only the given items, at most 15 questions', () => {
+  const c = sampleCourse(), all = c.lessons.flatMap(l => l.items.map(i => i.id)), few = ['u1-da', 'u1-me', 'u1-em']
+  for (let s = 1; s <= 200; s++) {
+    const qs = buildPractice(c, few, seeded(s))
+    assert.deepEqual([...new Set(qs.flatMap(q => q.itemIds))].sort(), [...few].sort())
+    assert.ok(qs.length >= 3)
+    const many = buildPractice(c, [...all, 'u1-gone'], seeded(s))
+    assert.ok(many.length > 0 && many.length <= 15)
+    for (const q of [...qs, ...many]) if (['dictation', 'type-it', 'blank-type'].includes(q.type))
+      assert.ok(c.lessons[1].items.some(i => i.id === q.itemIds[0]), 'typing for a lesson 1 item')
+  }
+  assert.deepEqual(buildPractice(c, [], seeded(1)), [])
+  assert.deepEqual(buildPractice(c, ['u1-gone'], seeded(1)), [])
 })

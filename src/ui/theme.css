@@ -77,8 +77,19 @@ progress::-webkit-progress-bar { background: var(--raised) } progress::-webkit-p
 .feedback { min-height: 32px; display: grid; gap: 6px } .ask .actions { margin: 0 }
 .unchecked { font-size: 14px; font-weight: 400; color: var(--dim); border: 1px dashed var(--line); padding: 1px 8px; white-space: nowrap }
 .words li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; padding: 8px 0 } .words .vi { min-width: 90px } .words .listen { margin-left: auto } .words .btn { font-size: 20px; padding: 7px 16px }
+.review { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px }
+.arena { position: relative; overflow: hidden } .arena .guide { right: 50%; transform: translateX(50%) }
+.arena .scene { height: 420px; object-fit: cover }
+.battle { display: grid; grid-template-columns: 5fr 6fr; gap: 36px; align-items: start; margin-top: 12px } .corner { position: sticky; top: 12px }
+.fight { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; margin: 14px 0 }
+.fight label { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 240px } .fight progress { flex: 1 }
+.fight progress::-webkit-progress-value { background: var(--bad) } .fight progress::-moz-progress-bar { background: var(--bad) }
+.hearts { display: flex; gap: 6px } .hearts .gone { opacity: .22 }
+@media (prefers-reduced-motion: no-preference) { .hit { animation: hit .3s steps(4) } }
+@keyframes hit { 25% { transform: translateX(-10px) } 75% { transform: translateX(10px) } }
 .list { list-style: disc; padding-left: 22px }
 .leave { margin-top: 40px; font-size: 16px; text-decoration: underline; text-underline-offset: 3px }
 
 @media (hover: hover) { .unit:hover:not(:disabled) { background: var(--raised) } .ans:hover:not(:disabled, [aria-disabled=true]), .tile:hover:not(:disabled, [aria-disabled=true]) { background: var(--raised) } }
-@media (max-width: 700px) { .copy { position: static; padding: 16px 0 6px } .guide { display: none } .btn { font-size: 22px } .play { flex-direction: column; gap: 14px } .play .ask { width: 100% } }
+@media (max-width: 900px) { .battle { grid-template-columns: 1fr; gap: 12px } .corner { position: static } .arena .scene { height: 240px } }
+@media (max-width: 700px) { .copy { position: static; padding: 16px 0 6px } .hero .guide { display: none } .btn { font-size: 22px } .play { flex-direction: column; gap: 14px } .play .ask { width: 100% } }

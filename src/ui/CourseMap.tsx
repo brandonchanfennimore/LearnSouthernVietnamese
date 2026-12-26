@@ -1,5 +1,6 @@
 import { TEACHERS } from '../art/teachers.ts'
-import { isOpen, type Progress } from '../game/progress.ts'
+import { dueItems, isOpen, type Progress } from '../game/progress.ts'
+import { today } from '../game/review.ts'
 import type { Screen } from './App.tsx'
 import { course } from './course.ts'
 import { Scene } from './Scene.tsx'
@@ -10,6 +11,8 @@ export function CourseMap({ progress, go }: { progress: Progress; go: (s: Screen
   const next = course.lessons.find(l => !progress.lessons.includes(l.id) && isOpen(progress, course, { lesson: l.id }))
   const boss = UNITS.find(u => !progress.bosses.includes(u.n) && isOpen(progress, course, { boss: u.n }))
   const here = unitOf(boss?.n ?? next?.unit ?? 1)
+
+  const due = dueItems(progress, course, today())
 
   return (
     <>
@@ -24,6 +27,9 @@ export function CourseMap({ progress, go }: { progress: Progress; go: (s: Screen
         </div>
         <div className="guide"><Sprite who={here.teacher} box={180} /></div>
       </section>
+      <h2>Review</h2>
+      {due.length ? <div className="review"><p>{due.length === 1 ? '1 word or sentence is' : `${due.length} words and sentences are`} due today.</p><button className="btn" onClick={() => go({ at: 'practice', ids: due, back: { at: 'map' } })}>Practise</button></div>
+        : <p className="dim">Nothing to review today.</p>}
       <h2>Units</h2>
       <ul className="units">
         {UNITS.map(u => {
