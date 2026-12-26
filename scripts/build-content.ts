@@ -17,7 +17,7 @@ export function build(o: Options): Result {
   const table = (name: string) => parseTable(read(join(o.content, 'reference', name)), name)
   const merged = table('merged-sounds.md').map((r): MergeRule => {
     const plain = (s: string) => s === '-' ? '' : s
-    if (!['tone', 'initial', 'final'].includes(r.part)) throw new Error(`merged-sounds.md: part is "${r.part}", expected tone, initial or final`)
+    if (!['tone', 'initial', 'vowel', 'final'].includes(r.part)) throw new Error(`merged-sounds.md: part is "${r.part}", expected tone, initial, vowel or final`)
     return { part: r.part as MergeRule['part'], a: plain(r.a), b: plain(r.b), after: r.after.split(';').map(s => s.trim()).filter(Boolean) }
   })
   const lessons = files(join(o.content, 'lessons'), '**/*.md').map(f => parseLesson(read(join(o.content, 'lessons', f)), f))

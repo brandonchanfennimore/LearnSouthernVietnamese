@@ -7,11 +7,11 @@ names: []
 ---
 ## Teach
 ### Two kinds of D
-**Dạ** starts with a plain d. In the South that is a "y" sound: *yah*.
+**Dạ** starts with a plain d. In the South that is a "y" sound: "yah".
 
-**Đi** starts with a crossed đ. That one is close to an English "d": *dee*.
+**Đi** starts with a crossed đ. That one is close to an English "d": "dee".
 ### Endings move to the back
-Many words that end in **n** sound like they end in "ng". **Ăn**, to eat, sounds like *ang*.
+Many words that end in **n** sound like they end in "ng". **Ăn**, to eat, sounds like "ang".
 
 **Cơm** ends in m, so it closes the lips like in English.
 ### NH is one sound
@@ -21,7 +21,7 @@ At the end of a word it is different. **Bánh** ends in a short, clean "n".
 ### Dad and mom
 **Ba** is dad and **má** is mom. Southerners also use them together: **ba má** means parents.
 
-Her family says **cha** and **mẹ**. You will learn those soon.
+Your wife's family says **cha** and **mẹ**. You will learn those soon.
 ### Your first sentences
 Say who, then what they do. The verb never changes.
 
