@@ -41,3 +41,10 @@ test('cuts the right length and evens out a quiet recording', async () => {
   assert.ok(Math.abs(seconds - 1.5) < 0.1, `${seconds}s`)
   assert.ok(Math.abs((await volume(to)).mean - -20) < 1.5)
 })
+test('a stereo recording ends up as loud as a mono one', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'idsv-')), from = join(dir, 'in.opus'), to = join(dir, 'out.m4a')
+  execFileSync('ffmpeg', ['-loglevel', 'error', '-f', 'lavfi', '-i', 'sine=duration=3', '-af', 'volume=-5dB', '-ac', '2', '-c:a', 'libopus', from])
+  await cut(from, 1, 2, to)
+  const { mean } = await volume(to)
+  assert.ok(Math.abs(mean - -20) < 1.5, `${mean} dB`)
+})

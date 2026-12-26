@@ -70,6 +70,13 @@ The dot under **mẹ** means go very low, with a small bounce at the end. It is 
     - { vi: Mà ăn rồi., why: "Mà with a falling tone means but." }
     - { vi: Má ăn chưa?, why: "That asks the question again." }
   answer: 0
+- type: real-talk
+  id: u1-q-l2-rt-grandmother
+  audio: u1-rt-grandmother
+  ask: What does the speaker say about Grandmother?
+  options: [She has not eaten yet, She is in America, She has gone home already]
+  answer: 2
+  why: "You heard bà về nhà rồi. Về nhà is to go home, and rồi means it is done."
 ```
 
 ## You may also hear

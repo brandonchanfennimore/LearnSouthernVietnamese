@@ -107,6 +107,20 @@ Say **mời**, then the person, then the food or drink. Before a family meal, in
         - { vi: "Dạ, cá ngon lắm. Con cảm ơn cha.", ok: true, reaction: "Cha smiles and gets you a second piece.", next: null }
         - { vi: "Dạ không, con xin lỗi cha.", ok: false, reaction: "You said it is not good and then apologised. Mẹ takes the plate back.", next: null }
         - { vi: "Không có gì, cha.", ok: false, reaction: "Không có gì answers thank you. Nobody thanked you yet.", next: null }
+- type: real-talk
+  id: u1-q-l5-rt-offer
+  audio: u1-rt-offer
+  ask: What is the speaker offering?
+  options: [Rice, Fish, Water]
+  answer: 2
+  why: "You heard chị mời em uống nước. Mời invites, and uống nước is to drink water."
+- type: real-talk
+  id: u1-q-l5-rt-right-person
+  audio: u1-rt-right-person
+  ask: What does the speaker want to know?
+  options: ["If this is the right person", "If this person has eaten", "If this person wants to leave"]
+  answer: 0
+  why: "You heard chị là chị Mai phải không? Phải không at the end asks if that is right."
 ```
 
 ## You may also hear

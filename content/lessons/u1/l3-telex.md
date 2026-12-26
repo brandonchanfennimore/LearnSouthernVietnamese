@@ -86,6 +86,20 @@ You will often hear it as **hông** in the South. With your wife you are **anh**
     - { vi: Phở ngon lắm., why: "Lắm goes after ngon and makes it stronger." }
     - { vi: Em ăn phở không?, why: "That asks her if she wants pho." }
   answer: 1
+- type: real-talk
+  id: u1-q-l3-rt-drink
+  audio: u1-rt-no-drink
+  ask: Does the speaker want a drink?
+  options: ["Yes, some water", "No", "Not water, but pho is fine"]
+  answer: 1
+  why: "You heard thôi, em không uống đâu. Không before uống says no, and thôi and đâu soften it."
+- type: real-talk
+  id: u1-q-l3-rt-cooking
+  audio: u1-rt-cooking
+  ask: What does the speaker say about Mother?
+  options: [Her cooking is very tasty, She does not want to eat, She has eaten already]
+  answer: 0
+  why: "You heard mẹ nấu ăn rất ngon. Nấu ăn is to cook, and rất ngon means very tasty."
 ```
 
 ## You may also hear

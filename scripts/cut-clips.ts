@@ -7,6 +7,8 @@ import { splitSettings } from './parse-lesson.ts'
 const run = promisify(execFile)
 export interface Job { id: string; source: string; link: string; start: number; end: number }
 const LONGEST = 15, LOUDNESS = -20
+/** Measure and cut the same mono mix. Without a fixed sample format ffmpeg mixes the two 3 dB apart. */
+const MONO = 'aformat=sample_fmts=fltp:channel_layouts=mono'
 
 function seconds(text: string): number | null {
   const m = text.match(/^(?:(\d+):(?=[0-5]?\d(?:\.|$)))?(\d+(?:\.\d+)?)$/)
@@ -40,7 +42,7 @@ export function planClips(csv: string, sources: Record<string, { link: string; a
 }
 
 export async function volume(file: string, start = 0, length = LONGEST): Promise<{ mean: number; max: number }> {
-  const { stderr } = await run('ffmpeg', ['-hide_banner', '-ss', String(start), '-t', String(length), '-i', file, '-vn', '-af', 'volumedetect', '-f', 'null', '-'])
+  const { stderr } = await run('ffmpeg', ['-hide_banner', '-ss', String(start), '-t', String(length), '-i', file, '-vn', '-af', `${MONO},volumedetect`, '-f', 'null', '-'])
   const read = (name: string) => Number(stderr.match(new RegExp(`${name}_volume: (-?[\\d.]+) dB`))?.[1] ?? NaN)
   return { mean: read('mean'), max: read('max') }
 }
@@ -50,7 +52,7 @@ export async function cut(from: string, start: number, end: number, to: string):
   const { mean, max } = await volume(from, start, end - start)
   if (Number.isNaN(mean)) throw new Error(`${basename(to)}: no sound between ${start} and ${end} seconds`)
   const gain = Math.min(LOUDNESS - mean, -1 - max)
-  await run('ffmpeg', ['-loglevel', 'error', '-y', '-ss', String(start), '-t', String(end - start), '-i', from, '-vn', '-ac', '1', '-af', `volume=${gain.toFixed(1)}dB`, '-c:a', 'aac', '-b:a', '96k', to])
+  await run('ffmpeg', ['-loglevel', 'error', '-y', '-ss', String(start), '-t', String(end - start), '-i', from, '-vn', '-af', `${MONO},volume=${gain.toFixed(1)}dB`, '-c:a', 'aac', '-b:a', '96k', to])
 }
 
 if (import.meta.main) {

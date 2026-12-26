@@ -85,6 +85,20 @@ Do not use **xin lỗi** to comfort somebody after a death.
   wrong: anh
   right: con
   why: "With her mother you are con. Anh is only for your wife."
+- type: real-talk
+  id: u1-q-l4-rt-hello
+  audio: u1-rt-hello
+  ask: Who is the speaker greeting?
+  options: [The speaker's child, "A woman old enough to be a grandmother", A friend of the same age]
+  answer: 1
+  why: "You heard dạ, con chào bà. Dạ and con go up to somebody older, and bà is a grandmother."
+- type: real-talk
+  id: u1-q-l4-rt-thanks
+  audio: u1-rt-thanks
+  ask: What is the speaker doing?
+  options: [Thanking somebody younger, Thanking somebody older, Saying sorry to somebody younger]
+  answer: 0
+  why: "You heard cảm ơn em. Em is somebody younger. To her parents you would start with dạ, con."
 ```
 
 ## You may also hear

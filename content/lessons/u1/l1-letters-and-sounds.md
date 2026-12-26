@@ -70,6 +70,13 @@ Say who, then what they do. The verb never changes.
     - { vi: Ba ở nhà., why: "Ở tells where somebody is." }
     - { vi: Má ở nhà., why: "Má is Mom. They asked about Dad." }
   answer: 1
+- type: real-talk
+  id: u1-q-l1-rt-home
+  audio: u1-rt-at-home
+  ask: Where is this person?
+  options: [At home, On the way out, At a pho shop]
+  answer: 0
+  why: "You heard ở nhà, at home."
 ```
 
 ## You may also hear
