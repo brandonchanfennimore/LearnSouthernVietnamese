@@ -1,6 +1,7 @@
 import { TEACHERS } from '../art/teachers.ts'
 import { isOpen, type Progress } from '../game/progress.ts'
-import { course, type Screen } from './App.tsx'
+import type { Screen } from './App.tsx'
+import { course } from './course.ts'
 import { Scene } from './Scene.tsx'
 import { Sprite } from './Sprite.tsx'
 import { UNITS, unitOf } from './units.ts'

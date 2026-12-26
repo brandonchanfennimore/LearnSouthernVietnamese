@@ -37,7 +37,7 @@ test('a full lesson of 10 words and 8 sentences still fits', () => {
 })
 test('the first two lessons never ask for typing', () => {
   every(sampleCourse(), 'u1-l1', qs => {
-    for (const q of qs) assert.ok(!['dictation', 'blank-type', 'type-it', 'casual'].includes(q.type))
+    for (const q of qs) assert.ok(!['dictation', 'blank-type', 'type-it', 'casual', 'fix-it'].includes(q.type))
   })
 })
 test('an item without a recording is never a listening question', () => {
@@ -119,8 +119,16 @@ test('match pairs never share a meaning', () => {
 test('tiles hold every word of the sentence', () => {
   every(sampleCourse(), 'u1-l3', qs => {
     for (const q of qs) if (q.type === 'tiles')
-      for (const w of q.vi!.replace(/[.,?!]/g, '').split(' ')) assert.ok(q.tiles!.includes(w), `${w} missing`)
+      for (const w of q.vi!.replace(/[.,?!]/g, '').split(' ')) assert.ok(q.tiles!.includes(w.toLowerCase()), `${w} missing`)
   })
+})
+test('a capital never gives away the first tile, but names keep theirs', () => {
+  const c = sampleCourse(), l = c.lessons[1]
+  l.names = ['Lan']
+  l.items.push({ ...word(l, 'u1-s-lan', 'Lan ăn cơm chưa?'), kind: 'sentence' })
+  const seen = new Set<string>()
+  every(c, 'u1-l3', qs => { for (const q of qs) if (q.type === 'tiles') for (const t of q.tiles!) if (t !== t.toLowerCase()) seen.add(t) })
+  assert.deepEqual([...seen], ['Lan'])
 })
 test('the boss asks 20 questions across the unit, grammar included', () => {
   const c = sampleCourse()

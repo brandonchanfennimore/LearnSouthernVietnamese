@@ -1,0 +1,86 @@
+import { useEffect, useRef, useState, type ComponentType } from 'react'
+import type { QType, Question } from '../game/questions.ts'
+import type { Session } from '../game/session.ts'
+import type { Item } from '../shared/types.ts'
+import { itemOf } from './course.ts'
+import { Listen } from './Listen.tsx'
+import { stopPlaying } from './play.ts'
+import { Choice } from './questions/Choice.tsx'
+import { DinnerTable } from './questions/DinnerTable.tsx'
+import { FixIt } from './questions/FixIt.tsx'
+import { Match } from './questions/Match.tsx'
+import type { QuestionProps } from './questions/props.ts'
+import { SayBack } from './questions/SayBack.tsx'
+import { Tiles } from './questions/Tiles.tsx'
+import { TypeAnswer } from './questions/TypeAnswer.tsx'
+
+const KINDS: Record<QType, [ComponentType<QuestionProps>, string]> = {
+  'tone-catch': [Choice, 'Tone catch'], 'sound-alikes': [Choice, 'Sound-alikes'], 'real-talk': [Choice, 'Real talk'],
+  'blank-pick': [Choice, 'Pick the missing word'], 'whos-here': [Choice, "Who's here?"],
+  dictation: [TypeAnswer, 'Dictation'], 'blank-type': [TypeAnswer, 'Type the missing word'], 'type-it': [TypeAnswer, 'Type it in Vietnamese'],
+  casual: [TypeAnswer, 'Make it casual, the way you would say it to em'],
+  tiles: [Tiles, 'Put it in Vietnamese'], match: [Match, 'Match up'], 'fix-it': [FixIt, 'Find the wrong word, then type the right one'],
+  'dinner-table': [DinnerTable, 'Dinner table'], 'say-back': [SayBack, 'Say it back'],
+}
+const SAID_TO = { anyone: '', em: 'You say this to em.', parents: 'You say this to her parents.' }
+
+export const Unchecked = ({ items }: { items: Item[] }) =>
+  items.some(i => !i.checked) ? <span className="unchecked">{items.length > 1 ? 'some not checked yet' : 'not checked yet'}</span> : null
+
+function Reason({ q }: { q: Question }) {
+  const items = q.itemIds.map(itemOf).filter(i => !!i)
+  const why = !q.made ? null : q.made.type === 'whos-here' ? q.made.options[q.made.answer].why : 'why' in q.made ? q.made.why : null
+  if (q.type === 'match') return <p><Unchecked items={items} /></p>
+  if (q.made?.type === 'casual') return <><p className="vi" lang="vi">{q.vi}</p><p>{why}</p></>
+  if (q.made) return why ? <p>{why}</p> : null
+  const i = items[0]
+  if (!i) return null
+  return (
+    <>
+      <p className="vi"><span lang="vi">{i.vi}</span> <span className="dim">{i.en}</span> <Unchecked items={[i]} /></p>
+      {(i.say || SAID_TO[i.to]) && <p className="dim">{i.say && `Sounds like: ${i.say}. `}{SAID_TO[i.to]}</p>}
+      {i.audio && !q.audio && <Listen src={i.audio} auto />}
+    </>
+  )
+}
+
+/** One question from asking to Continue. The parent only hears about a right answer once Continue is pressed. */
+export function Ask({ q, phase, onResult, onNext, onSkip, onMood }: {
+  q: Question; phase: Session['phase']
+  onResult(ok: boolean): void; onNext(): void; onSkip(): void; onMood(mood: 'idle' | 'good' | 'bad'): void
+}) {
+  const [right, setRight] = useState(false)
+  const [note, setNote] = useState('')
+  const heading = useRef<HTMLHeadingElement>(null), onward = useRef<HTMLButtonElement>(null)
+  const [Kind, label] = KINDS[q.type]
+  const over = right || phase === 'reveal'
+
+  useEffect(() => {
+    onMood('idle')
+    if (!heading.current?.parentElement?.contains(document.activeElement)) heading.current?.focus()
+    return stopPlaying
+  }, [])
+  useEffect(() => { if (over) onward.current?.focus() }, [over])
+
+  const answered = (ok: boolean, text = '') => {
+    setNote(text)
+    onMood(ok ? 'good' : 'bad')
+    if (ok) setRight(true)
+    else onResult(false)
+  }
+  return (
+    <div className="ask">
+      <p className="dim">{label}</p>
+      <h1 ref={heading} tabIndex={-1} lang={['blank-pick', 'blank-type', 'casual'].includes(q.type) ? 'vi' : undefined} className={q.type === 'say-back' ? 'ask-title sr' : 'ask-title'}>{q.prompt}</h1>
+      <Kind q={q} phase={over ? 'reveal' : phase} onAnswer={answered} onSkip={onSkip} />
+      <div className="feedback" role="status">
+        {right && <p className="good px big">Right</p>}
+        {phase === 'reveal' && <p className="bad px big">Not this time</p>}
+        {phase === 'retry' && !right && <p><span className="bad px big">Try once more</span> {note}</p>}
+        {phase === 'reveal' && note && <p>{note}</p>}
+        {over && <Reason q={q} />}
+      </div>
+      {over && <div><button ref={onward} type="button" className="btn" onKeyDown={e => { if (e.repeat) e.preventDefault() }} onClick={() => right ? onResult(true) : onNext()}>Continue</button></div>}
+    </div>
+  )
+}

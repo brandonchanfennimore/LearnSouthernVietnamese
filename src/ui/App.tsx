@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import data from '../generated/course.json'
 import { level, load, save, type Progress } from '../game/progress.ts'
-import type { Course } from '../shared/types.ts'
+import { course } from './course.ts'
 import { CourseMap } from './CourseMap.tsx'
+import { Lesson } from './Lesson.tsx'
+import { AutoPlay } from './Listen.tsx'
 import { Settings } from './Settings.tsx'
 import { Unit } from './Unit.tsx'
-
-export const course = data as unknown as Course
 
 export type Screen =
   | { at: 'map' } | { at: 'settings' } | { at: 'unit'; unit: number } | { at: 'lesson'; id: string }
@@ -28,7 +27,8 @@ export function App() {
   useEffect(() => {
     if (first.current) { first.current = false; return }
     scrollTo(0, 0)
-    main.current?.focus()
+    // A screen that already put focus somewhere useful keeps it.
+    if (!main.current?.contains(document.activeElement)) main.current?.focus()
   }, [screen])
 
   const update = (p: Progress) => {
@@ -43,7 +43,7 @@ export function App() {
   }
 
   return (
-    <>
+    <AutoPlay value={sound}>
       <header className="bar px">
         <button className="plain" onClick={() => go({ at: 'map' })}>idontspeakvietnamese</button>
         <span className="stats">
@@ -57,8 +57,9 @@ export function App() {
       <main ref={main} tabIndex={-1}>
         {screen.at === 'map' && <CourseMap progress={progress} go={go} />}
         {screen.at === 'unit' && <Unit n={screen.unit} progress={progress} go={go} />}
+        {screen.at === 'lesson' && <Lesson key={screen.id} id={screen.id} progress={progress} update={update} go={go} />}
         {screen.at === 'settings' && <Settings progress={progress} update={update} sound={sound} setSound={toggleSound} />}
       </main>
-    </>
+    </AutoPlay>
   )
 }

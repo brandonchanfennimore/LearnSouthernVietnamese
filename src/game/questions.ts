@@ -22,7 +22,7 @@ const STAGE: Record<QType, number> = {
   match: 0, 'tone-catch': 0, 'sound-alikes': 0, 'blank-pick': 1, 'say-back': 1, tiles: 1, 'real-talk': 2, 'whos-here': 2,
   dictation: 2, 'fix-it': 2, 'blank-type': 3, 'type-it': 3, casual: 3, 'dinner-table': 4,
 }
-const TYPED: QType[] = ['dictation', 'blank-type', 'type-it', 'casual']
+const TYPED: QType[] = ['dictation', 'blank-type', 'type-it', 'casual', 'fix-it']
 const TONE_CHOICES = ['ngang', 'sắc', 'huyền', 'hỏi / ngã', 'nặng']
 
 export function shuffle<T>(list: readonly T[], rng: Rng): T[] {
@@ -69,8 +69,9 @@ const MAKERS: Partial<Record<QType, Maker>> = {
   tiles: (i, c) => {
     const words = i.vi.split(/\s+/).map(bare).filter(Boolean)
     if (i.kind !== 'sentence' || words.length < 3) return null
+    const names = c.course.lessons.flatMap(l => l.names)
     const extra = i.decoys.filter(d => !words.some(w => same(w, d))).slice(0, 2)
-    return { key: `tiles:${i.id}`, type: 'tiles', itemIds: [i.id], prompt: i.en, audio: null, vi: i.vi, accept: i.accept, tiles: shuffle([...words, ...extra], c.rng) }
+    return { key: `tiles:${i.id}`, type: 'tiles', itemIds: [i.id], prompt: i.en, audio: null, vi: i.vi, accept: i.accept, tiles: shuffle([...words.map(w => names.includes(w) ? w : w.toLowerCase()), ...extra], c.rng) }
   },
   'blank-pick': (i, c) => {
     const b = blank(i, c.rng)
