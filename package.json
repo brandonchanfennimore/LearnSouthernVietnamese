@@ -8,7 +8,9 @@
     "start": "npm run content && vite --open",
     "test": "node --test \"tests/**/*.test.ts\"",
     "check": "node scripts/build-content.ts && tsc --noEmit",
-    "clips": "node scripts/cut-clips.ts"
+    "clips": "node scripts/cut-clips.ts",
+    "anki": "npm run content && uv run scripts/build-anki.py",
+    "test:anki": "uv run --with genanki python -m unittest tests.test_anki"
   },
   "dependencies": {
     "@fontsource/be-vietnam-pro": "^6.0.0",
