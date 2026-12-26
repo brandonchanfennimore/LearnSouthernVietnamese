@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { sameSound, splitSyllable } from '../src/shared/sounds.ts'
+import { sameSound, spellingUnclear, splitSyllable } from '../src/shared/sounds.ts'
 import { syllables } from '../src/shared/vi.ts'
 import type { MergeRule } from '../src/shared/types.ts'
 
@@ -32,4 +32,18 @@ test('rules chain, in any order they are written', () => {
 test('compares whole phrases', () => {
   assert.equal(sameSound('lan mả', 'lang mã', [tone, final]), true)
   assert.equal(sameSound('lan', 'lan mả', [tone]), false)
+})
+test('vowels can merge, everywhere or only before listed finals', () => {
+  const v: MergeRule[] = [{ part: 'vowel', a: 'ay', b: 'ây', after: [] }, { part: 'vowel', a: 'o', b: 'ô', after: ['ng', 'c'] }]
+  assert.equal(sameSound('mày', 'mầy', v), true)
+  assert.equal(sameSound('ong', 'ông', v), true)
+  assert.equal(sameSound('lo', 'lô', v), false)
+})
+test('a final still finds its vowel when the vowel merges too', () => {
+  const r: MergeRule[] = [{ part: 'vowel', a: 'o', b: 'ô', after: ['ng'] }, { part: 'final', a: 'n', b: 'ng', after: ['ô'] }]
+  assert.equal(sameSound('ôn', 'ong', r), true)
+})
+test('spelling is unclear when a vowel merges', () => {
+  const v: MergeRule[] = [{ part: 'vowel', a: 'o', b: 'ô', after: ['ng'] }]
+  assert.deepEqual([spellingUnclear('ông', v), spellingUnclear('cô', v)], [true, false])
 })

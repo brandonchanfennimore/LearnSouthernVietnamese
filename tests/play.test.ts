@@ -12,6 +12,6 @@ test('a tone mistake names both tones', () => {
 })
 test('a letter mistake names the word only', () => assert.equal(note('ăn com', 'Ăn cơm.'), 'Check the word "cơm".'))
 test('spellings that sound the same say so', () => {
-  assert.equal(note('mã', 'mả', true), 'Check the tone on "mả": it needs hỏi, you typed ngã. These sound the same in the South.')
+  assert.equal(note('mã', 'mả', true), 'Check the tone on "mả": it needs hỏi, you typed ngã. Many Southerners say these the same way.')
 })
 test('a right answer needs no note', () => assert.equal(note('mẹ', 'mẹ'), ''))

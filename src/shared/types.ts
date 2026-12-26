@@ -23,7 +23,7 @@ export interface Lesson {
   items: Item[]; handmade: Handmade[]; variants: { vi: string; note: string }[]
 }
 
-/** after: the vowels the merger happens behind; empty means any. */
-export interface MergeRule { part: 'tone' | 'initial' | 'final'; a: string; b: string; after: string[] }
+/** after: where the merger happens; empty means everywhere. Finals and tones list the vowels before them, vowels list the finals behind them. */
+export interface MergeRule { part: 'tone' | 'initial' | 'vowel' | 'final'; a: string; b: string; after: string[] }
 
 export interface Course { sample: boolean; merged: MergeRule[]; lessons: Lesson[] }

@@ -7,7 +7,7 @@ export function noteFor(mark: Mark, q: Question, sameSound: boolean): string {
   const s = syllables(q.vi ?? '')[mark.index]
   const word = (q.vi ?? '').toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu)?.[mark.index] ?? s?.base ?? ''
   const note = mark.kind === 'tone' ? `Check the tone on "${word}": it needs ${mark.expected}, you typed ${mark.got}.` : `Check the word "${word}".`
-  return sameSound ? `${note} These sound the same in the South.` : note
+  return sameSound ? `${note} Many Southerners say these the same way.` : note
 }
 
 let current: HTMLAudioElement | null = null

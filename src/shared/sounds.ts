@@ -14,23 +14,29 @@ export function splitSyllable(s: Syllable): { initial: string; vowel: string; fi
   return { initial, vowel: rest, final, tone: s.tone }
 }
 
-/** Every spelling reachable through the rules, so chained rules work in any order. */
-function group(value: string, rules: MergeRule[]): string {
-  const seen = new Set([value])
-  for (const v of seen)
-    for (const r of rules) {
-      if (r.a === v) seen.add(r.b)
-      if (r.b === v) seen.add(r.a)
+type Parts = ReturnType<typeof splitSyllable>
+const PARTS = ['initial', 'vowel', 'final', 'tone'] as const
+const applies = (r: MergeRule, p: Parts) => !r.after.length || r.after.includes(r.part === 'vowel' ? p.final : p.vowel)
+
+/** Swaps one part at a time and keeps going until nothing new turns up, so rules chain in any order. */
+function sounds(start: Parts, rules: MergeRule[]): string {
+  const name = (p: Parts) => PARTS.map(k => p[k]).join('.')
+  const seen = new Map([[name(start), start]])
+  for (const p of seen.values())
+    for (const r of rules) if (applies(r, p) && (p[r.part] === r.a || p[r.part] === r.b)) {
+      const other = { ...p, [r.part]: p[r.part] === r.a ? r.b : r.a }
+      seen.set(name(other), other)
     }
-  return [...seen].sort()[0]
+  return [...seen.keys()].sort()[0]
 }
 
+const keys = new WeakMap<MergeRule[], Map<string, string>>()
 export function soundKey(text: string, rules: MergeRule[]): string {
-  return syllables(text).map(s => {
-    const p = splitSyllable(s)
-    const at = (part: MergeRule['part']) => rules.filter(r => r.part === part && (!r.after.length || r.after.includes(p.vowel)))
-    return [group(p.initial, at('initial')), p.vowel, group(p.final, at('final')), group(p.tone, at('tone'))].join('.')
-  }).join(' ')
+  let known = keys.get(rules)
+  if (!known) keys.set(rules, known = new Map())
+  let key = known.get(text)
+  if (key === undefined) known.set(text, key = syllables(text).map(s => sounds(splitSyllable(s), rules)).join(' '))
+  return key
 }
 
 export const sameSound = (a: string, b: string, rules: MergeRule[]): boolean => soundKey(a, rules) === soundKey(b, rules)
@@ -39,5 +45,5 @@ export const sameSound = (a: string, b: string, rules: MergeRule[]): boolean => 
 export const spellingUnclear = (text: string, rules: MergeRule[]): boolean =>
   syllables(text).some(s => {
     const p = splitSyllable(s)
-    return rules.some(r => [r.a, r.b].includes(p[r.part]) && (!r.after.length || r.after.includes(p.vowel)))
+    return rules.some(r => [r.a, r.b].includes(p[r.part]) && applies(r, p))
   })
