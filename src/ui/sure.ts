@@ -15,7 +15,11 @@ export const sure = (question: string, yes: string, no: string) => new Promise<b
   }
   form.append(text, row)
   box.append(form)
-  box.onclose = () => { box.remove(); done(box.returnValue === 'yes') }
+  box.onclose = () => {
+    done(box.returnValue === 'yes')
+    // Let it finish fading out.
+    void Promise.allSettled(box.getAnimations().map(a => a.finished)).then(() => box.remove())
+  }
   document.body.append(box)
   box.showModal()
 })

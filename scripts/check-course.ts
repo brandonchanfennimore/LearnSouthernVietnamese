@@ -1,6 +1,6 @@
 import type { Course, Handmade, Lesson } from '../src/shared/types.ts'
 import { syllables } from '../src/shared/vi.ts'
-import { buildLesson, groupOf, minTypes, possibleTypes } from '../src/game/questions.ts'
+import { buildLesson, DRILL_LENGTH, groupOf, minTypes, possibleTypes, toneDrill } from '../src/game/questions.ts'
 
 export interface CheckContext { northern: string[]; sources: string[]; southernSources: string[]; audioFiles: string[] }
 
@@ -91,6 +91,7 @@ export function checkCourse(course: Course, ctx: CheckContext): string[] {
     }
     const types = new Set(possibleTypes(course, lesson.id).map(groupOf)).size
     if (types < minTypes(lesson)) out.push(`${lesson.id}: only ${types} question types possible, needs ${minTypes(lesson)}`)
+    if (lesson.drill && toneDrill(course, lesson, () => 0.5).length < DRILL_LENGTH) out.push(`${lesson.id}: the tone drill needs a recorded one-syllable word for each tone, and two sets of words that differ only by tone`)
     const count = buildLesson(course, lesson.id, [], () => 0.5).length
     if (count < 13) out.push(`${lesson.id}: only enough material for ${count} questions, needs 13`)
   }

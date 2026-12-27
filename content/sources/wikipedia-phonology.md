@@ -15,3 +15,4 @@ Cites Thompson 1959, Huỳnh Công Tín 2003, Nguyễn Văn Huệ 2005 and Brune
 - *ong* and *ông*, *oc* and *ôc* merge. *Ôn* and *ôt* stay separate.
 - *qu*, *hoa* and *oa* are often just "w".
 - Some speakers keep final *n* and *ng* apart in formal speech.
+- Vowel chart (based on Hanoi, other regions may differ slightly): *ă* is a short *a*, *â* a short *ơ*, *ê* is [e], *ơ* is [ɤ], *ư* is [ɯ]. All are unrounded.

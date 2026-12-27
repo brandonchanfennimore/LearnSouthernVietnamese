@@ -10,10 +10,11 @@ import { AutoPlay } from './Listen.tsx'
 import { Practice } from './Practice.tsx'
 import { Settings } from './Settings.tsx'
 import { clickEffect, effectsOn, setEffects } from './sfx.ts'
+import { sure } from './sure.ts'
 import { Unit } from './Unit.tsx'
 
 export type Screen =
-  | { at: 'map' } | { at: 'settings' } | { at: 'listen' } | { at: 'unit'; unit: number } | { at: 'lesson'; id: string }
+  | { at: 'map' } | { at: 'listen' } | { at: 'unit'; unit: number } | { at: 'lesson'; id: string }
   | { at: 'boss'; unit: number } | { at: 'practice'; ids: string[]; back: Screen }
 
 const readSound = () => { try { return localStorage.getItem('idsv.sound') !== 'off' } catch { return true } }
@@ -27,12 +28,15 @@ export function App() {
   const [sound, setSound] = useState(readSound)
   const [effects, showEffects] = useState(effectsOn)
   const [screen, go] = useState<Screen>({ at: 'map' })
+  const [settings, showSettings] = useState(false)
   const main = useRef<HTMLElement>(null)
   const first = useRef(true)
 
   useEffect(() => {
     if (first.current) { first.current = false; return }
     scrollTo(0, 0)
+    // Far along a unit's path, the next space can be below the fold.
+    main.current?.querySelector('li.next')?.scrollIntoView({ block: 'nearest' })
     // A screen that already put focus somewhere useful keeps it.
     if (!main.current?.contains(document.activeElement)) main.current?.focus()
   }, [screen])
@@ -53,16 +57,24 @@ export function App() {
     try { localStorage.setItem('idsv.sound', on ? 'on' : 'off') } catch { /* the choice lasts until the page closes */ }
   }
 
+  const home = async () => {
+    // Only a set of questions or a fight in progress has anything to lose.
+    if (main.current?.querySelector('.run, .battle') && !await sure('Leave now? You will start this one again next time.', 'Leave', 'Keep playing')) return
+    go({ at: 'map' })
+  }
+
   return (
     <AutoPlay value={sound}>
       <header className="bar px">
-        <button className="plain" onClick={() => go({ at: 'map' })}>idontspeakvietnamese</button>
+        <button className="plain" onClick={() => void home()}>idontspeakvietnamese</button>
         <span className="stats">
           <span>Level {level(progress.xp)}</span>
           <span>{progress.xp} XP</span>
           <span>{progress.streak.count} day streak</span>
+          <span className="icons">
           <button className="icon" aria-label="Sound effects" aria-pressed={effects} onClick={() => { setEffects(!effects); showEffects(!effects) }}><Icon name={effects ? 'sound' : 'muted'} /></button>
-          <button className="icon" aria-label="Settings" onClick={() => go({ at: 'settings' })}><Icon name="gear" /></button>
+          <button className="icon" aria-label="Settings" aria-haspopup="dialog" onClick={() => showSettings(true)}><Icon name="gear" /></button>
+          </span>
         </span>
       </header>
       {warning && <p className="warning" role="alert">{warning}</p>}
@@ -73,8 +85,8 @@ export function App() {
         {screen.at === 'boss' && <BossFight unit={screen.unit} progress={progress} update={update} go={go} />}
         {screen.at === 'practice' && <Practice ids={screen.ids} progress={progress} update={update} onBack={() => go(screen.back)} />}
         {screen.at === 'listen' && <HandsFree items={listenable(progress, course)} onBack={() => go({ at: 'map' })} />}
-        {screen.at === 'settings' && <Settings progress={progress} update={update} sound={sound} setSound={toggleSound} />}
       </main>
+      <Settings open={settings} onClose={() => showSettings(false)} progress={progress} update={update} sound={sound} setSound={toggleSound} />
     </AutoPlay>
   )
 }

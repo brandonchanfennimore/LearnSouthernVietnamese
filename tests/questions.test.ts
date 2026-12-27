@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { buildBoss, buildLesson, buildPractice, possibleTypes, type Question } from '../src/game/questions.ts'
+import { buildBoss, buildLesson, buildPractice, possibleTypes, toneDrill, type Question } from '../src/game/questions.ts'
 import { sameSound } from '../src/shared/sounds.ts'
 import { checkAnswer } from '../src/shared/vi.ts'
 import type { Course } from '../src/shared/types.ts'
@@ -176,4 +176,49 @@ test('practice uses only the given items, at most 15 questions', () => {
   }
   assert.deepEqual(buildPractice(c, [], seeded(1)), [])
   assert.deepEqual(buildPractice(c, ['u1-gone'], seeded(1)), [])
+})
+
+/** The sample lesson with the words unit 1 really has for each tone. */
+function drillCourse(): Course {
+  const c = sampleCourse(), l = c.lessons[0]
+  l.items = l.items.filter(i => i.kind === 'sentence')
+  for (const [n, vi] of ['ba', 'bà', 'má', 'mà', 'cá', 'nhà', 'ở', 'phở', 'Mỹ', 'dạ', 'mẹ', 'bánh mì'].entries()) l.items.push(word(l, `u1-t${n}`, vi))
+  l.drill = 'tones'
+  return c
+}
+test('the tone drill goes from two tones, to all five, to words that differ only by tone', () => {
+  const c = drillCourse()
+  for (let s = 1; s <= 200; s++) {
+    const qs = toneDrill(c, c.lessons[0], seeded(s))
+    assert.deepEqual(qs.map(q => q.options!.length), [2, 2, 2, 2, 5, 5, 5, 5, 5, 2, 2], `seed ${s}`)
+    assert.equal(new Set(qs.slice(4, 9).map(q => q.answer)).size, 5, 'each of the five tones once')
+    assert.deepEqual(qs.slice(9).map(q => [...q.options!].sort().join()).sort(), ['ba,bà', 'mà,má'])
+    assert.equal(new Set(qs.map(q => q.key)).size, qs.length)
+    for (const q of qs) assert.ok(q.audio && q.options![q.answer!])
+  }
+})
+test('a drill lesson opens with the drill, still covers every item, and is no longer than 25 questions', () => {
+  const c = drillCourse()
+  every(c, 'u1-l1', (qs, s) => {
+    assert.ok(qs.slice(0, 11).every(q => ['tone-catch', 'sound-alikes'].includes(q.type)), `seed ${s}`)
+    assert.ok(qs.length <= 25, `seed ${s}: ${qs.length}`)
+    assert.equal(new Set(qs.map(q => q.key)).size, qs.length, `seed ${s}: same question twice`)
+    const used = new Set(qs.flatMap(q => q.itemIds))
+    for (const i of c.lessons[0].items) assert.ok(used.has(i.id), `seed ${s}: ${i.id} never asked`)
+  })
+})
+test('two-word tones start in the typing lessons, with one right answer out of four', () => {
+  const c = sampleCourse()
+  c.lessons[0].items.push(word(c.lessons[0], 'u1-banh-mi', 'bánh mì'))
+  c.lessons[1].items.push(word(c.lessons[1], 'u1-xin-loi', 'xin lỗi'), word(c.lessons[1], 'u1-tv', 'tiếng Việt'))
+  every(c, 'u1-l1', qs => assert.ok(qs.every(q => q.type !== 'tone-pair')))
+  const right: Record<string, string> = { 'u1-xin-loi': 'ngang + hỏi / ngã', 'u1-tv': 'sắc + nặng', 'u1-banh-mi': 'sắc + huyền' }
+  every(c, 'u1-l3', (qs, s) => {
+    const pairs = qs.filter(q => q.type === 'tone-pair')
+    assert.equal(pairs.length, 2, `seed ${s}`)
+    for (const q of pairs) {
+      assert.equal(new Set(q.options).size, 4)
+      assert.equal(q.options![q.answer!], right[q.itemIds[0]])
+    }
+  })
 })

@@ -1,11 +1,19 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { parseImport, type Progress } from '../game/progress.ts'
 import { sure } from './sure.ts'
 
-export function Settings({ progress, update, sound, setSound }: {
+/** Opens over whatever is on screen, so a lesson in progress is still there afterwards. */
+export function Settings({ open, onClose, progress, update, sound, setSound }: {
+  open: boolean; onClose(): void
   progress: Progress; update: (p: Progress) => void; sound: boolean; setSound: (on: boolean) => void
 }) {
   const [note, setNote] = useState('')
+  const box = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    if (!open) return box.current?.close()
+    setNote('')
+    box.current?.showModal()
+  }, [open])
   const exportFile = () => {
     const a = document.createElement('a')
     a.href = URL.createObjectURL(new Blob([JSON.stringify(progress, null, 1)], { type: 'application/json' }))
@@ -25,18 +33,17 @@ export function Settings({ progress, update, sound, setSound }: {
     setNote('Progress imported.')
   }
   return (
-    <div className="narrow">
-      <h1>Settings</h1>
-      <div className="box">
+    <dialog ref={box} className="settings" aria-labelledby="settings" onClose={onClose}>
+      <h2 id="settings">Settings</h2>
       <label className="check"><input type="checkbox" checked={sound} onChange={e => setSound(e.target.checked)} /> Play recordings automatically</label>
-      <h2>Your progress</h2>
+      <h3>Your progress</h3>
       <p>Progress is saved in this browser only. Clearing browser data erases it, so export a copy now and then.</p>
       <div className="actions">
-        <button className="btn" onClick={exportFile}>Export progress</button>
+        <button className="btn second" onClick={exportFile}>Export progress</button>
         <label className="btn second file">Import progress<input type="file" accept="application/json,.json" onChange={e => void importFile(e.target)} /></label>
       </div>
       <p role="status">{note}</p>
-      </div>
-    </div>
+      <button className="btn" onClick={onClose}>Done</button>
+    </dialog>
   )
 }

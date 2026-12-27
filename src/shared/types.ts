@@ -21,6 +21,8 @@ export type Handmade =
 
 export interface Lesson {
   id: string; unit: number; order: number; title: string; names: string[]
+  /** Opens the lesson with a set of tone questions. */
+  drill?: 'tones'
   teach: { title: string; body: string }[]
   items: Item[]; handmade: Handmade[]; variants: { vi: string; note: string }[]
 }

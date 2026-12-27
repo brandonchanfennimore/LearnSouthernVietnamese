@@ -7,17 +7,20 @@ import { type Screen } from './App.tsx'
 import { Unchecked } from './Ask.tsx'
 import { course } from './course.ts'
 import { Listen } from './Listen.tsx'
+import { MarkRow } from './Marks.tsx'
 import { Results } from './Results.tsx'
 import { Run } from './Run.tsx'
 import { sure } from './sure.ts'
 import { Talk } from './Talk.tsx'
 import { unitOf } from './units.ts'
 
-/** Paragraphs, "- " lists and **bold** for Vietnamese. That is all the lesson cards use. */
+/** Paragraphs, "- " lists, "- [tone]" and "- [mouth]" lists with drawings, and **bold** for Vietnamese. That is all the lesson cards use. */
 function Text({ body }: { body: string }) {
   const bold = (s: string) => s.split(/\*\*(.+?)\*\*/).map((part, i) => i % 2 ? <b key={i} lang="vi">{part}</b> : part)
   return body.split(/\n\s*\n/).map((block, i) => {
     const lines = block.split('\n')
+    const drawn = lines.map(l => l.match(/^- \[(tone|mouth)\] (.+)/))
+    if (drawn.every(m => m)) return <ul key={i} className="marks">{drawn.map((m, k) => <MarkRow key={k} kind={m![1]} line={m![2]}>{bold(m![2])}</MarkRow>)}</ul>
     return lines.every(l => l.startsWith('- ')) ? <ul key={i} className="list">{lines.map((l, k) => <li key={k}>{bold(l.slice(2))}</li>)}</ul> : <p key={i}>{bold(lines.join(' '))}</p>
   })
 }

@@ -16,7 +16,7 @@ import { TypeAnswer } from './questions/TypeAnswer.tsx'
 
 /** The instruction under the prompt, for questions whose prompt does not already say what to do. */
 const KINDS: Record<QType, [ComponentType<QuestionProps>, string?]> = {
-  'tone-catch': [Choice], 'sound-alikes': [Choice], 'hear-it': [Choice], 'real-talk': [Choice],
+  'tone-catch': [Choice], 'tone-pair': [Choice], 'sound-alikes': [Choice], 'hear-it': [Choice], 'real-talk': [Choice],
   'blank-pick': [Choice, 'Pick the missing word'], 'whos-here': [Choice],
   dictation: [TypeAnswer], 'blank-type': [TypeAnswer, 'Type the missing word'], 'type-it': [TypeAnswer, 'Type it in Vietnamese'],
   casual: [TypeAnswer, 'Make it casual, the way you would say it to em'],

@@ -152,6 +152,7 @@ One command turns the lesson files into game data and Anki decks. It stops with 
 | Type | What happens | Made from |
 |---|---|---|
 | Tone catch | Hear a word, pick the tone shape | Words |
+| Two tones | Hear a two-syllable word, pick both tones. From lesson 3 on, two in each lesson | Words |
 | Sound-alikes | Pick which of two similar words was said | Words |
 | Listen for the meaning | Hear it with nothing written, pick the English. The Vietnamese appears only after a miss | Words, sentences |
 | Dictation | Hear it, type it | Words, sentences |
@@ -170,7 +171,7 @@ One command turns the lesson files into game data and Anki decks. It stops with 
 
 "Type it" and "Match up" cover the "type out words" and vocab quiz parts of the original request.
 
-- A lesson has about 15 questions, uses at least 6 types (4 in lessons 1 and 2, which have no typing) (call), and never repeats a type back to back.
+- A lesson has about 15 questions, uses at least 6 types (4 in lessons 1 and 2, which have no typing) (call), and never repeats a type back to back. The tone lesson is the exception: `drill: tones` in its settings opens it with 11 tone questions (two tones at a time, all five, then words that differ only by tone), for about 23 in all.
 - It brings in up to 10 new words and mixes in earlier words due for review (call).
 - **Sounds that merge in the South are never set against each other by ear.** Hỏi and ngã are the known case. Research must list the others in `merged-sounds.md` before any listening question is written. Spelling still matters in typing questions.
 - When a word's sound cannot settle its spelling, dictation also shows the English meaning, so the word can be known. A wrong spelling there gets the note "these sound the same in the South" along with the normal retry (call). Tone catch offers hỏi and ngã as one combined choice.

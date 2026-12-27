@@ -3,26 +3,33 @@ id: u1-l2
 unit: 1
 order: 2
 title: Southern tones
+drill: tones
 names: []
 ---
 ## Teach
 ### The tone is part of the word
 Change the tone and you change the word.
 
-- **ba** level: dad
-- **bà** falling: grandmother
-- **má** rising: mom
-- **mà** falling: but
+- [tone] **ba** level: dad
+- [tone] **bà** falling: grandmother
+- [tone] **má** rising: mom
+- [tone] **mà** falling: but
 ### Three easy ones
-- No mark: stay level, a little high. **Ba.**
-- Mark leaning like **má**: go up.
-- Mark leaning like **bà**: fall a little and stay low. Do not start too high.
+- [tone] **ba** no mark: stay level, a little high
+- [tone] **má** go up
+- [tone] **bà** fall a little and stay low. Do not start too high
 ### Six marks, five tones
 The hook in **hỏi** and the wave in **Mỹ** are the same tone in the South. Dip down, then rise.
+
+- [tone] **hỏi** to ask
+- [tone] **Mỹ** America
 
 You never have to hear the difference. You do have to spell it.
 ### The heavy one
 The dot under **mẹ** means go very low, with a small bounce at the end. It is not a hard stop.
+
+- [tone] **mẹ** very low
+- [tone] **hỏi** also dips, but climbs back up high
 ### Already, or not yet
 **Rồi** at the end means it is done. **Chưa** at the end asks if it is done yet.
 

@@ -19,6 +19,9 @@
 
 ## Vowels
 
+- **ă** is a short *a*, and **â** is a short *ơ*. [wikipedia-phonology](../sources/wikipedia-phonology.md)
+- **ê** is near "ay" in "say", without the glide. **ơ** is near "uh". **ư** is "oo" with unrounded lips. [wikipedia-phonology](../sources/wikipedia-phonology.md)
+- **ô** is like the vowel in "hope" with rounder lips. **o** is more open. [svff-o-oh](../sources/svff-o-oh.md)
 - **ao** and **au** sound the same, so do **ay** and **ây**. [svff-ends-in-u](../sources/svff-ends-in-u.md), [svff-ai-ay](../sources/svff-ai-ay.md)
 - **iêu** drops its middle and becomes *iu*. [svff-ends-in-u](../sources/svff-ends-in-u.md)
 

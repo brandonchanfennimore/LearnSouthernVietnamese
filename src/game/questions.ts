@@ -1,8 +1,8 @@
 import { sameSound, spellingUnclear, splitSyllable } from '../shared/sounds.ts'
 import type { Course, Handmade, Item, Lesson } from '../shared/types.ts'
-import { checkAnswer, syllables } from '../shared/vi.ts'
+import { checkAnswer, syllables, type Syllable } from '../shared/vi.ts'
 
-export type QType = 'tone-catch' | 'sound-alikes' | 'hear-it' | 'dictation' | 'real-talk' | 'tiles' | 'blank-pick' | 'blank-type'
+export type QType = 'tone-catch' | 'tone-pair' | 'sound-alikes' | 'hear-it' | 'dictation' | 'real-talk' | 'tiles' | 'blank-pick' | 'blank-type'
   | 'type-it' | 'match' | 'fix-it' | 'casual' | 'whos-here' | 'dinner-table' | 'say-back'
 
 export interface Question {
@@ -19,11 +19,13 @@ interface Context { course: Course; vocab: Item[]; known: Item[]; typing: boolea
 export const groupOf = (t: QType): string => t === 'blank-pick' || t === 'blank-type' ? 'blank' : t
 /** Lower comes earlier: recognise first, produce later. */
 const STAGE: Record<QType, number> = {
-  match: 0, 'tone-catch': 0, 'sound-alikes': 0, 'hear-it': 1, 'blank-pick': 1, 'say-back': 1, tiles: 1, 'real-talk': 2, 'whos-here': 2,
+  match: 0, 'tone-catch': 0, 'tone-pair': 1, 'sound-alikes': 0, 'hear-it': 1, 'blank-pick': 1, 'say-back': 1, tiles: 1, 'real-talk': 2, 'whos-here': 2,
   dictation: 2, 'fix-it': 2, 'blank-type': 3, 'type-it': 3, casual: 3, 'dinner-table': 4,
 }
 const TYPED: QType[] = ['dictation', 'blank-type', 'type-it', 'casual', 'fix-it']
 const TONE_CHOICES = ['ngang', 'sắc', 'huyền', 'hỏi / ngã', 'nặng']
+/** Hỏi and ngã are one choice, because they are one tone in the South. */
+const heard = (s: Syllable) => TONE_CHOICES.find(t => t.split(' / ').includes(s.tone))!
 
 export function shuffle<T>(list: readonly T[], rng: Rng): T[] {
   const a = [...list]
@@ -48,13 +50,27 @@ function likeness(a: string, b: string): number {
   }, 0)
 }
 
+const toneCatch = (i: Item, key: string, options: string[]): Question => ({
+  key, type: 'tone-catch', itemIds: [i.id], prompt: 'Which tone do you hear?', audio: i.audio, options,
+  answer: options.indexOf(heard(syllables(i.vi)[0])), vi: i.vi, meaning: i.en,
+})
+
 type Maker = (i: Item, c: Context) => Question | null
 const MAKERS: Partial<Record<QType, Maker>> = {
   'tone-catch': i => {
     const s = syllables(i.vi)
     if (i.kind !== 'word' || !i.audio || s.length !== 1) return null
-    const answer = TONE_CHOICES.findIndex(t => t.split(' / ').includes(s[0].tone))
-    return { key: `tone-catch:${i.id}`, type: 'tone-catch', itemIds: [i.id], prompt: 'Which tone do you hear?', audio: i.audio, options: TONE_CHOICES, answer, vi: i.vi, meaning: i.en }
+    return toneCatch(i, `tone-catch:${i.id}`, TONE_CHOICES)
+  },
+  'tone-pair': (i, c) => {
+    const s = syllables(i.vi)
+    if (!c.typing || i.kind !== 'word' || !i.audio || s.length !== 2) return null
+    const [a, b] = s.map(heard), not = (t: string) => shuffle(TONE_CHOICES.filter(x => x !== t), c.rng)
+    // Two wrong answers miss the second word and one misses the first, or the other way round.
+    const first = not(a).map(x => [x, b]), second = not(b).map(x => [a, x])
+    const wrong = c.rng() < .5 ? [first[0], first[1], second[0]] : [first[0], second[0], second[1]]
+    const right = [a, b].join(' + '), options = shuffle([right, ...wrong.map(w => w.join(' + '))], c.rng)
+    return { key: `tone-pair:${i.id}`, type: 'tone-pair', itemIds: [i.id], prompt: 'Which two tones do you hear?', audio: i.audio, options, answer: options.indexOf(right), vi: i.vi, meaning: i.en }
   },
   'sound-alikes': (i, c) => {
     if (i.kind !== 'word' || !i.audio) return null
@@ -227,11 +243,49 @@ export function possibleTypes(course: Course, lessonId: string): QType[] {
 
 export const minTypes = (l: Lesson): number => canType(l) ? 6 : 4
 
+/** Easy to hard. Hỏi and nặng both dip, so they come last. */
+const CONTRASTS = [['sắc', 'huyền'], ['ngang', 'huyền'], ['ngang', 'sắc'], ['hỏi / ngã', 'nặng']]
+export const DRILL_LENGTH = CONTRASTS.length + TONE_CHOICES.length + 2
+
+/** Two tones at a time, then all five, then words that differ only by tone. In order, so it is allowed to repeat a type. */
+export function toneDrill(course: Course, lesson: Lesson, rng: Rng): Question[] {
+  const words = contextFor(course, lesson, rng).vocab.filter(i => i.audio && syllables(i.vi).length === 1)
+  const tone = (i: Item) => heard(syllables(i.vi)[0]), used = new Map<string, number>()
+  /** The word with this tone that the drill has used least. */
+  const pick = (t: string) => {
+    const i = shuffle(words.filter(w => tone(w) === t), rng).sort((a, b) => (used.get(a.id) ?? 0) - (used.get(b.id) ?? 0))[0]
+    if (i) used.set(i.id, (used.get(i.id) ?? 0) + 1)
+    return i
+  }
+  const ask = (t: string, stage: string, options: string[]) => {
+    const i = pick(t)
+    return i ? [toneCatch(i, `${stage}:${i.id}`, options)] : []
+  }
+  const sets = [...Map.groupBy(words, i => syllables(i.vi)[0].base).values()].filter(set => new Set(set.map(tone)).size > 1)
+  return [
+    ...CONTRASTS.flatMap((two, n) => ask(shuffle(two, rng)[0], `tone-two-${n}`, two)),
+    ...shuffle(TONE_CHOICES, rng).flatMap(t => ask(t, 'tone-five', TONE_CHOICES)),
+    ...shuffle(sets, rng).slice(0, 2).map((set): Question => {
+      const i = shuffle(set, rng)[0], options = shuffle([i, ...set.filter(o => tone(o) !== tone(i))].map(o => o.vi), rng)
+      return { key: `tone-words:${i.id}`, type: 'sound-alikes', itemIds: [i.id], prompt: 'Which one did you hear?', audio: i.audio, options, answer: options.indexOf(i.vi), vi: i.vi, meaning: i.en }
+    }),
+  ]
+}
+
+/** Two-word tones for a typing lesson: its own words first, then earlier ones. */
+function tonePairs(c: Context, lesson: Lesson): Question[] {
+  const from = shuffle(c.vocab, c.rng).sort((a, b) => Number(b.lesson === lesson.id) - Number(a.lesson === lesson.id))
+  return from.map(i => MAKERS['tone-pair']!(i, c)).filter(q => !!q).slice(0, 2)
+}
+
 export function buildLesson(course: Course, lessonId: string, due: string[], rng: Rng): Question[] {
   const lesson = find(course, lessonId), c = contextFor(course, lesson, rng)
   const earlier = course.lessons.filter(l => before(l, lesson)).flatMap(l => l.items)
   const review = due.map(id => earlier.find(i => i.id === id)).filter(i => !!i).slice(0, 3)
-  return arrange(fill(c, [...lesson.items, ...review], lesson.handmade, 15, 17), rng)
+  const items = [...lesson.items, ...review]
+  if (lesson.drill) return [...toneDrill(course, lesson, rng), ...arrange(fill({ ...c, not: ['tone-catch'] }, items, lesson.handmade, 12, 14), rng)]
+  const pairs = tonePairs(c, lesson)
+  return arrange([...pairs, ...fill({ ...c, not: ['tone-pair'] }, items, lesson.handmade, 15 - pairs.length, 17)], rng)
 }
 
 export function buildBoss(course: Course, unit: number, rng: Rng): Question[] {

@@ -18,6 +18,7 @@ Everything the game teaches comes from these files.
 - A word needs at least one Southern source. Her family's corrections win over every source.
 - `approved: yes` in a source file means the owner has agreed to download that video.
 - No transcripts, only notes in our own words.
+- In a lesson card, `- [tone] **má** go up` draws the tone of the first bold word, and `- [mouth] **ư** ...` draws the lips. A Play button appears when the last bold word has a recording.
 
 ## Adding a resource
 

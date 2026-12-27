@@ -1,12 +1,8 @@
 import { useState } from 'react'
 import { useKeys } from '../keys.ts'
 import { Listen } from '../Listen.tsx'
+import { ToneChoice } from '../Marks.tsx'
 import type { QuestionProps } from './props.ts'
-
-/** Line drawings of the five Saigon tones, from low (24) to high (0). */
-const SHAPES: Record<string, string> = {
-  ngang: 'M4 9H44', sắc: 'M4 16Q28 15 44 2', huyền: 'M4 14Q24 16 44 22', 'hỏi / ngã': 'M4 12Q22 32 44 5', nặng: 'M4 14Q22 26 34 21L44 16',
-}
 
 export function Choice({ q, phase, onAnswer, onSkip }: QuestionProps) {
   const [wrong, setWrong] = useState<number[]>([])
@@ -29,8 +25,7 @@ export function Choice({ q, phase, onAnswer, onSkip }: QuestionProps) {
           <button key={o} type="button" lang={q.type === 'real-talk' || q.type === 'hear-it' ? undefined : 'vi'} onClick={() => choose(i)} disabled={!open || wrong.includes(i)}
             className={`ans ${!open && i === q.answer ? 'right' : wrong.includes(i) ? 'wrong' : ''}`}>
             <kbd>{i + 1}</kbd>
-            {q.type === 'tone-catch' && <svg width="48" height="26" aria-hidden="true"><path d={SHAPES[o]} fill="none" stroke="currentColor" strokeWidth="4" /></svg>}
-            {o}
+            {q.type === 'tone-catch' || q.type === 'tone-pair' ? o.split(' + ').map((t, n) => <ToneChoice key={n} tone={t} />) : o}
           </button>
         ))}
       </div>

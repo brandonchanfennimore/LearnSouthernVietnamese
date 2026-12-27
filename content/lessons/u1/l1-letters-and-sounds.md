@@ -6,6 +6,39 @@ title: Letters and sounds
 names: []
 ---
 ## Teach
+### Two kinds of marks
+Vietnamese puts two kinds of marks on its letters.
+
+- **Tone marks** change how your voice moves.
+- **Vowel marks** change the sound of the letter.
+
+A word can have both. Watch **phở** being built:
+
+- **pho** plain letters
+- **phơ** the little horn makes a new vowel
+- **phở** the hook on top adds the tone
+### Tone marks
+A different mark makes a different word. **Ba** is dad, but **bà** is grandmother.
+
+The line shows your voice, from high to low.
+
+- [tone] **ba** no mark: stay level
+- [tone] **má** go up
+- [tone] **nhà** fall a little and stay low
+- [tone] **ở** dip down, then rise
+- [tone] **Mỹ** in the South, the same tone as ở
+- [tone] **dạ** go very low
+
+Do not memorize these yet. Lesson 2 practices them.
+### Vowel marks
+These work like extra letters. The English sounds are only close.
+
+- [mouth] **ă** a short "ah", as in **ăn**
+- [mouth] **â** a short "uh"
+- [mouth] **ê** like "ay" in "say"
+- [mouth] **ô** like "o" in "hope", as in **cô**
+- [mouth] **ơ** a longer "uh", as in **ở**
+- [mouth] **ư** say "oo" with a smile, as in **ừ**
 ### Two kinds of D
 **Dạ** starts with a plain d. In the South that is a "y" sound: "yah".
 

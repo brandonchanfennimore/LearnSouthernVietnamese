@@ -63,6 +63,8 @@ export function parseLesson(source: string, file: string): Lesson {
   for (const key of ['id', 'unit', 'order', 'title'])
     if (settings[key] == null) throw new Error(`${file}:1 settings are missing "${key}"`)
 
+  if (settings.drill != null && settings.drill !== 'tones') throw new Error(`${file}:1 "drill" is "${settings.drill}", expected tones`)
+
   const sections: Record<string, Section> = {}
   let name = ''
   body.split('\n').forEach((raw, i) => {
@@ -91,6 +93,7 @@ export function parseLesson(source: string, file: string): Lesson {
   return {
     id, unit: Number(settings.unit), order: Number(settings.order), title: String(settings.title),
     names: (settings.names as string[] | undefined) ?? [],
+    ...(settings.drill === 'tones' && { drill: 'tones' as const }),
     teach: section('teach').text.split(/^### /m).slice(1).map(card => {
       const [title, ...rest] = card.split('\n')
       return { title: title.trim(), body: rest.join('\n').trim() }
