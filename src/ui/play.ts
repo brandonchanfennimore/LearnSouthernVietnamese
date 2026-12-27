@@ -13,6 +13,20 @@ export function noteFor(mark: Mark, q: Question, sameSound: boolean): string {
 let current: HTMLAudioElement | null = null
 export const stopPlaying = () => { current?.pause(); current = null }
 
+/** Plays to the end. 'stopped' means something paused it, such as a headphone button. */
+export async function playThrough(src: string): Promise<'played' | 'stopped' | 'blocked' | 'failed'> {
+  const result = await play(src), audio = current
+  if (result !== 'played') return result
+  if (!audio) return 'stopped'
+  if (audio.ended) return 'played'
+  if (audio.paused) return 'stopped'
+  return new Promise(done => {
+    audio.onended = () => done('played')
+    audio.onpause = () => { if (!audio.ended) done('stopped') }
+    audio.onerror = () => done('failed')
+  })
+}
+
 /** src is a path under public/audio, or a blob: address. Only one thing plays at a time. */
 export async function play(src: string): Promise<'played' | 'blocked' | 'failed'> {
   stopPlaying()

@@ -1,5 +1,5 @@
 import { TEACHERS } from '../art/teachers.ts'
-import { dueItems, isOpen, type Progress } from '../game/progress.ts'
+import { dueItems, isOpen, listenable, type Progress } from '../game/progress.ts'
 import { today } from '../game/review.ts'
 import type { Screen } from './App.tsx'
 import { course } from './course.ts'
@@ -30,6 +30,9 @@ export function CourseMap({ progress, go }: { progress: Progress; go: (s: Screen
       <h2>Review</h2>
       {due.length ? <div className="review"><p>{due.length === 1 ? '1 word or sentence is' : `${due.length} words and sentences are`} due today.</p><button className="btn" onClick={() => go({ at: 'practice', ids: due, back: { at: 'map' } })}>Practise</button></div>
         : <p className="dim">Nothing to review today.</p>}
+      <h2>Listen</h2>
+      {listenable(progress, course).length ? <div className="review"><p>Hear what you have learned while you do something else.</p><button className="btn" onClick={() => go({ at: 'listen' })}>Listen hands-free</button></div>
+        : <p className="dim">Finish a lesson and its words will play here, hands-free.</p>}
       <h2>Units</h2>
       <ul className="units">
         {UNITS.map(u => {

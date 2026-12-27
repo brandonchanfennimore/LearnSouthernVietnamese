@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { level, load, save, type Progress } from '../game/progress.ts'
+import { level, listenable, load, save, type Progress } from '../game/progress.ts'
 import { BossFight } from './BossFight.tsx'
 import { course } from './course.ts'
 import { CourseMap } from './CourseMap.tsx'
+import { HandsFree } from './HandsFree.tsx'
 import { Lesson } from './Lesson.tsx'
 import { AutoPlay } from './Listen.tsx'
 import { Practice } from './Practice.tsx'
@@ -10,7 +11,7 @@ import { Settings } from './Settings.tsx'
 import { Unit } from './Unit.tsx'
 
 export type Screen =
-  | { at: 'map' } | { at: 'settings' } | { at: 'unit'; unit: number } | { at: 'lesson'; id: string }
+  | { at: 'map' } | { at: 'settings' } | { at: 'listen' } | { at: 'unit'; unit: number } | { at: 'lesson'; id: string }
   | { at: 'boss'; unit: number } | { at: 'practice'; ids: string[]; back: Screen }
 
 const readSound = () => { try { return localStorage.getItem('idsv.sound') !== 'off' } catch { return true } }
@@ -62,6 +63,7 @@ export function App() {
         {screen.at === 'lesson' && <Lesson key={screen.id} id={screen.id} progress={progress} update={update} go={go} />}
         {screen.at === 'boss' && <BossFight unit={screen.unit} progress={progress} update={update} go={go} />}
         {screen.at === 'practice' && <Practice ids={screen.ids} progress={progress} update={update} onBack={() => go(screen.back)} />}
+        {screen.at === 'listen' && <HandsFree items={listenable(progress, course)} onBack={() => go({ at: 'map' })} />}
         {screen.at === 'settings' && <Settings progress={progress} update={update} sound={sound} setSound={toggleSound} />}
       </main>
     </AutoPlay>

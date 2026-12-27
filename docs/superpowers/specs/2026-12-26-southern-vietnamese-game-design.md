@@ -153,6 +153,7 @@ One command turns the lesson files into game data and Anki decks. It stops with 
 |---|---|---|
 | Tone catch | Hear a word, pick the tone shape | Words |
 | Sound-alikes | Pick which of two similar words was said | Words |
+| Listen for the meaning | Hear it with nothing written, pick the English. The Vietnamese appears only after a miss | Words, sentences |
 | Dictation | Hear it, type it | Words, sentences |
 | Real talk | Play a clip, answer what the speaker wants | Handwritten |
 | Word tiles | Put a sentence in order | Sentences |
@@ -174,6 +175,8 @@ One command turns the lesson files into game data and Anki decks. It stops with 
 - **Sounds that merge in the South are never set against each other by ear.** Hỏi and ngã are the known case. Research must list the others in `merged-sounds.md` before any listening question is written. Spelling still matters in typing questions.
 - When a word's sound cannot settle its spelling, dictation also shows the English meaning, so the word can be known. A wrong spelling there gets the note "these sound the same in the South" along with the normal retry (call). Tone catch offers hỏi and ngã as one combined choice.
 - Kitchen hunt first appears in unit 3 and Family tree in unit 2 (call).
+
+After an answer, a word is also shown inside a sentence from its lesson. The same sentence is on the back of its Anki card.
 
 ### Marking
 
@@ -200,6 +203,8 @@ No YouTuber's voice is cloned. The wife's voice is cloned only if she agrees.
 
 The trial happens before unit 1's lessons are written, because lessons 1 and 2 cannot work without sound. A word with no Southern audio gets no listening questions and is listed as missing. A Northern voice is never used as a stand-in, including the voice built into macOS.
 
+**Hands-free listening** loops over everything from finished lessons that has a recording: sound alone, a gap to say it aloud, then again with the words and meaning. It gives no XP and does not count as review.
+
 Say it back recordings are never saved or sent anywhere.
 
 ## 8. Anki
@@ -212,13 +217,13 @@ The approved mockup is in `.superpowers/brainstorm/39010-1798322994/content/worl
 
 - Pixel art in the spirit of Codédex: dark navy interface, wide detailed landscapes, chunky yellow buttons.
 - Worlds are drawn at 480×210 and scaled up with hard edges, with small movements such as boats, birds and traffic.
-- Titles use VT323. Vietnamese being learned uses Be Vietnam Pro, because tone marks blur in pixel letters. Fonts are stored in the project so the game works offline.
+- Titles, buttons and Vietnamese being learned use Mekong Pixel, which is VT323 with redrawn Vietnamese marks (`scripts/build-font.py`). Vietnamese gets taller line spacing so stacked marks have room. English body text uses Be Vietnam Pro. Fonts are stored in the project so the game works offline.
 - Characters are original. Each has normal, blink, right-answer and wrong-answer faces.
 - Thầy Phở becomes Thầy Hủ Tiếu, with the bowl redrawn. The lantern covering the *HỦ TIẾU* sign moves.
 - Each new world is drawn when its unit is built.
 - Movement stops when the Mac's reduced-motion setting is on. Everything works by keyboard.
 
-**Screens:** course map, unit page, lesson, boss, results, practice, settings.
+**Screens:** course map, unit page, lesson, boss, results, practice, hands-free listening, settings.
 
 ## 10. Progress
 

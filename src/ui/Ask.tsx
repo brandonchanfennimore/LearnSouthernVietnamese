@@ -15,7 +15,7 @@ import { Tiles } from './questions/Tiles.tsx'
 import { TypeAnswer } from './questions/TypeAnswer.tsx'
 
 const KINDS: Record<QType, [ComponentType<QuestionProps>, string]> = {
-  'tone-catch': [Choice, 'Tone catch'], 'sound-alikes': [Choice, 'Sound-alikes'], 'real-talk': [Choice, 'Real talk'],
+  'tone-catch': [Choice, 'Tone catch'], 'sound-alikes': [Choice, 'Sound-alikes'], 'hear-it': [Choice, 'Listen for the meaning'], 'real-talk': [Choice, 'Real talk'],
   'blank-pick': [Choice, 'Pick the missing word'], 'whos-here': [Choice, "Who's here?"],
   dictation: [TypeAnswer, 'Dictation'], 'blank-type': [TypeAnswer, 'Type the missing word'], 'type-it': [TypeAnswer, 'Type it in Vietnamese'],
   casual: [TypeAnswer, 'Make it casual, the way you would say it to em'],
@@ -35,11 +35,14 @@ function Reason({ q }: { q: Question }) {
   if (q.made) return why ? <p>{why}</p> : null
   const i = items[0]
   if (!i) return null
+  const example = i.example && itemOf(i.example)
   return (
     <>
       <p className="vi"><span lang="vi">{i.vi}</span> <span className="dim">{i.en}</span> <Unchecked items={[i]} /></p>
       {(i.say || SAID_TO[i.to]) && <p className="dim">{i.say && `Sounds like: ${i.say}. `}{SAID_TO[i.to]}</p>}
       {i.audio && !q.audio && <Listen src={i.audio} auto />}
+      {example && <p><span className="dim">In a sentence:</span> <span className="vi" lang="vi">{example.vi}</span> <span className="dim">{example.en}</span> <Unchecked items={[example]} /></p>}
+      {example && example.audio && <Listen src={example.audio} label="Play the sentence" />}
     </>
   )
 }
@@ -71,7 +74,7 @@ export function Ask({ q, phase, onResult, onNext, onSkip, onMood }: {
   return (
     <div className="ask">
       <p className="dim">{label}</p>
-      <h1 ref={heading} tabIndex={-1} lang={['blank-pick', 'blank-type', 'casual'].includes(q.type) ? 'vi' : undefined} className={q.type === 'say-back' ? 'ask-title sr' : 'ask-title'}>{q.prompt}</h1>
+      <h1 ref={heading} tabIndex={-1} lang={['blank-pick', 'blank-type', 'casual', 'fix-it', 'say-back'].includes(q.type) ? 'vi' : undefined} className={q.type === 'say-back' ? 'ask-title sr' : 'ask-title'}>{q.prompt}</h1>
       <Kind q={q} phase={over ? 'reveal' : phase} onAnswer={answered} onSkip={onSkip} />
       <div className="feedback" role="status">
         {right && <p className="good px big">Right</p>}

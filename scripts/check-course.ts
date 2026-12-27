@@ -16,7 +16,7 @@ export function findAudio(id: string, files: string[]): string | null {
   return null
 }
 
-const contains = (text: string, part: string) => ` ${words(text).join(' ')} `.includes(` ${words(part).join(' ')} `)
+export const contains = (text: string, part: string) => ` ${words(text).join(' ')} `.includes(` ${words(part).join(' ')} `)
 
 /** The first word that no known word covers, or null. */
 function untaught(text: string, known: string[][]): string | null {

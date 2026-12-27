@@ -12,9 +12,9 @@ import { Run } from './Run.tsx'
 import { Sprite } from './Sprite.tsx'
 import { unitOf } from './units.ts'
 
-/** Paragraphs, "- " lists and **bold**. That is all the lesson cards use. */
+/** Paragraphs, "- " lists and **bold** for Vietnamese. That is all the lesson cards use. */
 function Text({ body }: { body: string }) {
-  const bold = (s: string) => s.split(/\*\*(.+?)\*\*/).map((part, i) => i % 2 ? <b key={i}>{part}</b> : part)
+  const bold = (s: string) => s.split(/\*\*(.+?)\*\*/).map((part, i) => i % 2 ? <b key={i} lang="vi">{part}</b> : part)
   return body.split(/\n\s*\n/).map((block, i) => {
     const lines = block.split('\n')
     return lines.every(l => l.startsWith('- ')) ? <ul key={i} className="list">{lines.map((l, k) => <li key={k}>{bold(l.slice(2))}</li>)}</ul> : <p key={i}>{bold(lines.join(' '))}</p>

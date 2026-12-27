@@ -5,6 +5,8 @@ export interface Item {
   vi: string; en: string; say: string; to: To
   accept: string[]; sources: string[]; checked: boolean; decoys: string[]
   audio: string | null
+  /** For a word: id of a sentence in the same lesson that uses it. */
+  example?: string
 }
 
 export interface Reply { vi: string; ok: boolean; reaction: string; next: string | null }

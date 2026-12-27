@@ -33,6 +33,7 @@ def build(course: dict, audio: Path, out: Path) -> list[Path]:
     if course["sample"]:
         sys.exit("These are the sample lessons. Anki decks are only built from real ones.")
     files = []
+    by_id = {i["id"]: i for lesson in course["lessons"] for i in lesson["items"]}
     for lesson in course["lessons"]:
         deck = genanki.Deck(deck_id(lesson["id"]), f"I Don't Speak Vietnamese::Unit {lesson['unit']}::{lesson['order']} {lesson['title']}")
         media = []
@@ -42,6 +43,9 @@ def build(course: dict, audio: Path, out: Path) -> list[Path]:
                 media.append(str(audio / item["audio"]))
                 sound = f"[sound:{Path(item['audio']).name}]"
             notes = [f"Sounds like: {item['say']}" if item["say"] else "", SAID_TO[item["to"]], "" if item["checked"] else "Not checked yet"]
+            example = by_id.get(item.get("example"))
+            if example:
+                notes.append(f"In a sentence: {example['vi']} ({example['en']})")
             deck.add_note(genanki.Note(
                 model=WORD if item["kind"] == "word" else SENTENCE,
                 fields=[escape(item["vi"]), escape(item["en"]), sound, escape(". ".join(n for n in notes if n))],

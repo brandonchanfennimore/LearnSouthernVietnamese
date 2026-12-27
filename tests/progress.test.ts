@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { dueItems, empty, finishBoss, finishLesson, finishPractice, isOpen, level, load, parseImport, save, type Progress } from '../src/game/progress.ts'
+import { dueItems, empty, finishBoss, finishLesson, finishPractice, isOpen, level, listenable, load, parseImport, save, type Progress } from '../src/game/progress.ts'
 import type { Session } from '../src/game/session.ts'
 import type { Boss } from '../src/game/boss.ts'
 import { sampleCourse } from './helpers.ts'
@@ -92,4 +92,10 @@ test('import refuses anything that is not a progress file', () => {
     JSON.stringify({ ...good, strength: [] }), JSON.stringify({ ...good, strength: { a: 1 } }), JSON.stringify({ ...good, strength: { a: { box: 99, due: 'x' } } }),
     JSON.stringify({ ...good, lessons: 'u1-l1' }), JSON.stringify({ ...good, bosses: ['1'] }), JSON.stringify({ ...good, streak: null })])
     assert.equal(parseImport(bad), null, bad)
+})
+test('hands-free listening holds only finished lessons and items with a recording', () => {
+  const c = sampleCourse(), [first] = c.lessons
+  assert.deepEqual(listenable(empty(), c), [])
+  first.items[0].audio = null
+  assert.deepEqual(listenable({ ...empty(), lessons: [first.id] }, c), first.items.slice(1))
 })

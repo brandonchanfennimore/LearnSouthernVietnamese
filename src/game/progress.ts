@@ -1,4 +1,4 @@
-import type { Course } from '../shared/types.ts'
+import type { Course, Item } from '../shared/types.ts'
 import type { Boss } from './boss.ts'
 import { addDays, grade, type Strength } from './review.ts'
 import type { Session } from './session.ts'
@@ -49,6 +49,10 @@ export function dueItems(p: Progress, course: Course, day: string): string[] {
   return Object.entries(p.strength).filter(([id, s]) => live.has(id) && s.due <= day)
     .sort((a, b) => a[1].box - b[1].box || a[1].due.localeCompare(b[1].due)).map(([id]) => id)
 }
+
+/** What hands-free listening plays: everything with a recording from finished lessons. */
+export const listenable = (p: Progress, course: Course): Item[] =>
+  course.lessons.filter(l => p.lessons.includes(l.id)).flatMap(l => l.items).filter(i => i.audio)
 
 const isObject = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x)
 const isCount = (x: unknown): x is number => Number.isInteger(x) && (x as number) >= 0

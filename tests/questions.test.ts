@@ -7,7 +7,7 @@ import type { Course } from '../src/shared/types.ts'
 import { sampleCourse, seeded, word } from './helpers.ts'
 
 const group = (q: Question) => q.type.startsWith('blank') ? 'blank' : q.type
-const LISTENING = ['tone-catch', 'sound-alikes', 'dictation', 'say-back']
+const LISTENING = ['tone-catch', 'sound-alikes', 'hear-it', 'dictation', 'say-back']
 function every(course: Course, lesson: string, check: (q: Question[], seed: number) => void, due: string[] = []) {
   for (let s = 1; s <= 200; s++) check(buildLesson(course, lesson, due, seeded(s)), s)
 }
@@ -53,6 +53,22 @@ test('sound-alikes never offers two words that sound the same', () => {
     for (const q of qs) if (q.type === 'sound-alikes') { seen++; assert.equal(sameSound(q.options![0], q.options![1], c.merged), false) }
   })
   assert.ok(seen > 50)
+})
+test('hear-it offers one right meaning, never a same-sounding word or a second name for Dad', () => {
+  const c = sampleCourse(), l = c.lessons[0]
+  l.items.push(word(l, 'u1-ma-hoi', 'mả'), word(l, 'u1-ma-nga', 'mã'), word(l, 'u1-x-ba', 'bá', { en: 'Dad' }), word(l, 'u1-x-cha', 'cha', { en: 'father' }))
+  const all = c.lessons.flatMap(x => x.items), asked = new Set<string>()
+  every(c, 'u1-l1', qs => {
+    for (const q of qs) if (q.type === 'hear-it') {
+      const id = q.itemIds[0]
+      asked.add(id)
+      assert.equal(q.options![q.answer!], all.find(i => i.id === id)!.en)
+      assert.ok(q.options!.length >= 3)
+      if (id === 'u1-ma-hoi') assert.ok(!q.options!.includes('meaning of mã'))
+      assert.ok(!(q.options!.includes('Dad') && q.options!.includes('father')))
+    }
+  })
+  assert.ok(asked.has('u1-ma-hoi') && asked.has('u1-x-cha') && asked.has('u1-x-ba'))
 })
 test('tone catch joins hỏi and ngã into one choice', () => {
   const c = sampleCourse()
@@ -143,7 +159,7 @@ test('the boss asks 20 questions across the unit, grammar included', () => {
 })
 test('possibleTypes lists what a lesson can ask', () => {
   const c = sampleCourse()
-  assert.deepEqual(possibleTypes(c, 'u1-l1').sort(), ['blank-pick', 'match', 'say-back', 'sound-alikes', 'tiles', 'tone-catch'])
+  assert.deepEqual(possibleTypes(c, 'u1-l1').sort(), ['blank-pick', 'hear-it', 'match', 'say-back', 'sound-alikes', 'tiles', 'tone-catch'])
   for (const i of c.lessons[0].items) i.audio = null
   assert.deepEqual(possibleTypes(c, 'u1-l1').sort(), ['blank-pick', 'match', 'tiles'])
 })

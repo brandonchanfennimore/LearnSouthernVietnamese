@@ -37,7 +37,7 @@ export function SayBack({ q, phase, onAnswer, onSkip }: QuestionProps) {
   }
   return (
     <>
-      <p className="vi" lang="vi">{q.vi} <span className="dim">{q.meaning}</span></p>
+      <p className="vi"><span lang="vi">{q.vi}</span> <span className="dim">{q.meaning}</span></p>
       <div className="actions">
         <Listen src={q.audio!} auto label="Play the original" onSkip={open ? onSkip : undefined} />
         {open && (state === 'recording'

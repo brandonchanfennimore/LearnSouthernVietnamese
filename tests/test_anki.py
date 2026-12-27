@@ -50,6 +50,13 @@ class AnkiTest(unittest.TestCase):
         db, _ = self.build()
         self.assertTrue(any("yes &lt;polite&gt;" in f for (f,) in db.execute("select flds from notes")))
 
+    def test_word_shows_its_sentence(self):
+        self.course["lessons"][0]["items"][1]["example"] = "u1-s-chao"
+        db, _ = self.build()
+        notes = {f.split("\x1f")[0]: f.split("\x1f")[3] for (f,) in db.execute("select flds from notes")}
+        self.assertIn("In a sentence: Dạ, con chào mẹ. (Hello, Mom.)", notes["chào"])
+        self.assertNotIn("In a sentence", notes["dạ"])
+
     def test_rebuilding_keeps_the_same_notes(self):
         guids = lambda db: {f.split("\x1f")[0]: g for f, g in db.execute("select flds, guid from notes")}
         before = guids(self.build()[0])

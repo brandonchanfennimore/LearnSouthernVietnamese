@@ -1,7 +1,7 @@
 import { existsSync, globSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
 import type { Course, MergeRule } from '../src/shared/types.ts'
-import { checkCourse, findAudio, inOrder } from './check-course.ts'
+import { checkCourse, contains, findAudio, inOrder } from './check-course.ts'
 import { parseLesson, parseTable, splitSettings } from './parse-lesson.ts'
 
 interface Options { content: string; audio: string; out: string; sample: boolean }
@@ -27,6 +27,8 @@ export function build(o: Options): Result {
   const items = course.lessons.flatMap(l => l.items)
   const audio = (id: string) => o.sample ? 'sample.wav' : findAudio(id, audioFiles)
   for (const i of items) i.audio = audio(i.id)
+  for (const l of course.lessons) for (const i of l.items)
+    if (i.kind === 'word') i.example = l.items.find(s => s.kind === 'sentence' && contains(s.vi, i.vi))?.id
 
   const problems = checkCourse(course, {
     northern: table('southern-vs-northern.md').map(r => r.northern).filter(Boolean),

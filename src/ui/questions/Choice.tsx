@@ -22,9 +22,11 @@ export function Choice({ q, phase, onAnswer, onSkip }: QuestionProps) {
   return (
     <>
       {q.audio && <Listen src={q.audio} auto onSkip={open ? onSkip : undefined} />}
+      {/* Sound alone first, then with the words written out, then the meaning. */}
+      {q.type === 'hear-it' && phase === 'retry' && <p className="vi" lang="vi">{q.vi}</p>}
       <div className="answers">
         {q.options!.map((o, i) => (
-          <button key={o} type="button" lang={q.type === 'real-talk' ? undefined : 'vi'} onClick={() => choose(i)} disabled={!open || wrong.includes(i)}
+          <button key={o} type="button" lang={q.type === 'real-talk' || q.type === 'hear-it' ? undefined : 'vi'} onClick={() => choose(i)} disabled={!open || wrong.includes(i)}
             className={`ans ${!open && i === q.answer ? 'right' : wrong.includes(i) ? 'wrong' : ''}`}>
             <kbd>{i + 1}</kbd>
             {q.type === 'tone-catch' && <svg width="48" height="26" aria-hidden="true"><path d={SHAPES[o]} fill="none" stroke="currentColor" strokeWidth="4" /></svg>}

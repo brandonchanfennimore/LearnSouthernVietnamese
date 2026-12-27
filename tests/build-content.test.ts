@@ -23,6 +23,11 @@ test('writes the course with recordings linked, and a review list of unchecked i
   assert.equal(c.lessons[0].items[1].audio, null)
   assert.equal(c.lessons[1].handmade[0].audio, 'clips/u1-s-em-doi.m4a')
   assert.equal(c.merged.length, 3)
+  for (const l of c.lessons) for (const i of l.items) if (i.example) {
+    const s = l.items.find((x: { id: string }) => x.id === i.example)
+    assert.ok(s.kind === 'sentence' && s.vi.toLowerCase().includes(i.vi.toLowerCase()), i.id)
+  }
+  assert.ok(c.lessons[0].items.some((i: { example?: string }) => i.example))
   assert.deepEqual(c.merged[1], { part: 'final', a: 'n', b: 'ng', after: ['a', 'ă'] })
   assert.ok(r.noAudio.includes('u1-ba') && !r.noAudio.includes('u1-da'))
   const review = readFileSync(join(o.content, 'review/unit-1.md'), 'utf8')

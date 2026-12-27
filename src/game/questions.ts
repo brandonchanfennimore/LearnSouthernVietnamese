@@ -2,7 +2,7 @@ import { sameSound, spellingUnclear, splitSyllable } from '../shared/sounds.ts'
 import type { Course, Handmade, Item, Lesson } from '../shared/types.ts'
 import { checkAnswer, syllables } from '../shared/vi.ts'
 
-export type QType = 'tone-catch' | 'sound-alikes' | 'dictation' | 'real-talk' | 'tiles' | 'blank-pick' | 'blank-type'
+export type QType = 'tone-catch' | 'sound-alikes' | 'hear-it' | 'dictation' | 'real-talk' | 'tiles' | 'blank-pick' | 'blank-type'
   | 'type-it' | 'match' | 'fix-it' | 'casual' | 'whos-here' | 'dinner-table' | 'say-back'
 
 export interface Question {
@@ -13,13 +13,13 @@ export interface Question {
   tiles?: string[]; pairs?: [string, string][]; made?: Handmade
 }
 type Rng = () => number
-interface Context { course: Course; vocab: Item[]; typing: boolean; rng: Rng; not?: QType[]; mayType?(i: Item): boolean }
+interface Context { course: Course; vocab: Item[]; known: Item[]; typing: boolean; rng: Rng; not?: QType[]; mayType?(i: Item): boolean }
 
 /** Picking and typing a missing word are the same kind of question to the player. */
 export const groupOf = (t: QType): string => t === 'blank-pick' || t === 'blank-type' ? 'blank' : t
 /** Lower comes earlier: recognise first, produce later. */
 const STAGE: Record<QType, number> = {
-  match: 0, 'tone-catch': 0, 'sound-alikes': 0, 'blank-pick': 1, 'say-back': 1, tiles: 1, 'real-talk': 2, 'whos-here': 2,
+  match: 0, 'tone-catch': 0, 'sound-alikes': 0, 'hear-it': 1, 'blank-pick': 1, 'say-back': 1, tiles: 1, 'real-talk': 2, 'whos-here': 2,
   dictation: 2, 'fix-it': 2, 'blank-type': 3, 'type-it': 3, casual: 3, 'dinner-table': 4,
 }
 const TYPED: QType[] = ['dictation', 'blank-type', 'type-it', 'casual', 'fix-it']
@@ -35,6 +35,8 @@ export function shuffle<T>(list: readonly T[], rng: Rng): T[] {
 }
 const bare = (w: string) => w.replace(/[^\p{L}\p{M}\p{N}]/gu, '')
 const same = (a: string, b: string) => checkAnswer(a, b).ok
+/** Dad and Father are different words in Vietnamese, but as answers to "what does it mean" they are the same. */
+const gist = (en: string) => en.toLowerCase().replace(/\bmom\b/g, 'mother').replace(/\bdad\b/g, 'father')
 const before = (a: Lesson, b: Lesson) => a.unit < b.unit || (a.unit === b.unit && a.order < b.order)
 
 function likeness(a: string, b: string): number {
@@ -61,6 +63,15 @@ const MAKERS: Partial<Record<QType, Maker>> = {
     if (!others.length) return null
     const options = shuffle([i.vi, others[0].vi], c.rng)
     return { key: `sound-alikes:${i.id}`, type: 'sound-alikes', itemIds: [i.id], prompt: 'Which one did you hear?', audio: i.audio, options, answer: options.indexOf(i.vi), vi: i.vi, meaning: i.en }
+  },
+  'hear-it': (i, c) => {
+    if (!i.audio) return null
+    const names = [i.vi, ...i.accept]
+    const others = shuffle(c.known.filter(o => o.kind === i.kind && !sameSound(o.vi, i.vi, c.course.merged) && ![o.vi, ...o.accept].some(v => names.some(n => same(v, n)))), c.rng)
+      .filter((o, n, all) => gist(o.en) !== gist(i.en) && all.findIndex(x => gist(x.en) === gist(o.en)) === n).slice(0, 3)
+    if (others.length < 2) return null
+    const options = shuffle([i, ...others], c.rng).map(o => o.en)
+    return { key: `hear-it:${i.id}`, type: 'hear-it', itemIds: [i.id], prompt: 'What does it mean?', audio: i.audio, options, answer: options.indexOf(i.en), vi: i.vi, meaning: i.en }
   },
   dictation: (i, c) => i.audio ? {
     key: `dictation:${i.id}`, type: 'dictation', itemIds: [i.id], prompt: 'Type what you hear.', audio: i.audio, vi: i.vi, accept: i.accept,
@@ -194,8 +205,8 @@ function arrange(questions: Question[], rng: Rng): Question[] {
 }
 
 function contextFor(course: Course, lesson: Lesson, rng: Rng): Context {
-  const upTo = course.lessons.filter(l => l === lesson || before(l, lesson))
-  return { course, rng, typing: canType(lesson), vocab: upTo.flatMap(l => l.items).filter(i => i.kind === 'word') }
+  const known = course.lessons.filter(l => l === lesson || before(l, lesson)).flatMap(l => l.items)
+  return { course, rng, typing: canType(lesson), known, vocab: known.filter(i => i.kind === 'word') }
 }
 /** Typing starts with the Telex lesson, unit 1 lesson 3. */
 export const canType = (l: Lesson): boolean => l.unit > 1 || l.order >= 3
