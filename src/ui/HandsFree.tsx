@@ -3,6 +3,7 @@ import { shuffle } from '../game/questions.ts'
 import type { Item } from '../shared/types.ts'
 import { Unchecked } from './Ask.tsx'
 import { playThrough, stopPlaying } from './play.ts'
+import { Talk } from './Talk.tsx'
 
 const wait = (ms: number) => new Promise(done => setTimeout(done, ms))
 
@@ -24,7 +25,7 @@ export function HandsFree({ items, onBack }: { items: Item[]; onBack(): void }) 
         const first = await playThrough(item.audio!)
         if (!live) return
         if (first === 'failed') {
-          if (++failed >= items.length) return stop("The recordings won't play.")
+          if (++failed >= items.length) return stop('The recordings won’t play.')
           continue
         }
         if (first !== 'played') return stop(first === 'blocked' ? 'Your browser blocked the sound. Press Start again.' : '')
@@ -45,6 +46,7 @@ export function HandsFree({ items, onBack }: { items: Item[]; onBack(): void }) 
 
   return (
     <div className="narrow">
+      <Talk who="cas">
       <h1>Listen hands-free</h1>
       <p>Each one plays twice. Work out the meaning the first time and say it aloud in the gap. The second time, the words appear.</p>
       <div className="heard">
@@ -57,6 +59,7 @@ export function HandsFree({ items, onBack }: { items: Item[]; onBack(): void }) 
         <button type="button" className="btn" onClick={() => { setProblem(''); setOn(!on) }}>{on ? 'Stop' : 'Start'}</button>
         <button type="button" className="btn second" onClick={onBack}>Back to all units</button>
       </div>
+      </Talk>
     </div>
   )
 }

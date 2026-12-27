@@ -13,7 +13,7 @@ export function FixIt({ q, phase, onAnswer, onSkip }: QuestionProps) {
   const choose = (i: number) => {
     if (!open || found || !words[i]) return
     if (bare(words[i]) === bare(made!.wrong)) setFound(true)
-    else onAnswer(false, `"${bare(words[i])}" is fine here.`)
+    else onAnswer(false, `“${bare(words[i])}” is fine here.`)
   }
   useKeys(open && !found, choose)
   return (

@@ -1,13 +1,15 @@
-@font-face { font-family: 'Mekong Pixel'; src: url(../fonts/mekong-pixel.woff2) format('woff2'); font-display: swap }
-/* The same font drawn larger, so Vietnamese words match the size of the text around them. */
-@font-face { font-family: 'Mekong Pixel Words'; src: url(../fonts/mekong-pixel.woff2) format('woff2'); font-display: swap; size-adjust: 150% }
+@font-face { font-family: 'Mekong Pixel'; src: url(../fonts/mekong-pixel.woff2) format('woff2'); font-display: block }
+/* The same font drawn half as large again, for body text. 16px here looks like 24px. */
+@font-face { font-family: 'Mekong Pixel Words'; src: url(../fonts/mekong-pixel.woff2) format('woff2'); font-display: block; size-adjust: 150% }
 :root {
-  --bg: #050816; --panel: #0f172a; --raised: #18233d; --line: rgb(190 205 235 / .28);
-  --text: #f1f5f9; --dim: #b6c2d6; --accent: #facc15; --accent-low: #a16207;
+  font-synthesis: none; color-scheme: dark; accent-color: var(--accent);
+  --bg: #050816; --panel: #1b2950; --raised: #2c3e78; --line: rgb(190 205 235 / .28);
+  --text: #f1f5f9; --dim: #c3cfe6; --accent: #facc15; --accent-low: #a16207;
+  --second: #3d5296; --second-low: #101a38;
   --good: #4ade80; --bad: #fb7185;
 }
 * { box-sizing: border-box }
-body { margin: 0; background: var(--bg); color: var(--text); font: 400 17px/1.5 'Be Vietnam Pro', sans-serif }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.9 'Mekong Pixel Words', monospace }
 main { max-width: 1240px; margin: 0 auto; padding: 0 24px 80px; outline: none }
 h1, h2, h3, .px { font-family: 'Mekong Pixel', monospace; font-weight: 400; line-height: 1.3; margin: 0 }
 h1 { font-size: 48px; text-wrap: balance }
@@ -19,16 +21,19 @@ button { font: inherit; color: inherit; cursor: pointer }
 button:disabled { cursor: default }
 :focus-visible { outline: 3px solid #fff; outline-offset: 3px }
 main:focus-visible { outline: none }
-.dim { color: var(--dim) } .good { color: var(--good) } .bad { color: var(--bad) } .big { font-size: 26px }
+.dim { color: var(--dim) } .good { color: var(--good) } .bad { color: var(--bad) } .big { font-size: 24px }
 
-.bar { max-width: 1240px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; font-size: 26px }
-.stats { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px }
-.plain { background: none; border: 0; padding: 4px 0; font: inherit }
+.bar { background: var(--panel); padding: 8px max(24px, calc((100% - 1192px) / 2)); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 24px; font-size: 24px }
+.stats { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px }
+.plain { background: none; border: 0; padding: 4px 0; min-height: 44px; font: inherit }
+.icon { width: 44px; height: 44px; padding: 0; border: 0; display: grid; place-items: center; background: var(--second); box-shadow: 0 4px 0 var(--second-low) } .icon + .icon { margin-left: -12px }
+.icon:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--second-low) }
 .warning { max-width: none; background: #4a1a26; padding: 12px 24px; text-align: center }
 
-.btn { display: inline-block; font-family: 'Mekong Pixel', monospace; font-size: 26px; line-height: 1.3; padding: 8px 28px; border: 0; background: var(--accent); color: #231a02; box-shadow: 0 4px 0 var(--accent-low); cursor: pointer }
+.btn { display: inline-block; font-family: 'Mekong Pixel', monospace; font-size: 24px; line-height: 1.3; padding: 8px 28px; border: 0; background: var(--accent); color: #231a02; box-shadow: 0 4px 0 var(--accent-low); cursor: pointer }
 .btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--accent-low) }
-.btn.second { background: #2a3a5e; color: var(--text); box-shadow: 0 4px 0 #16203a }
+.btn.second { background: var(--second); color: var(--text); box-shadow: 0 4px 0 var(--second-low) }
+.btn.second:active:not(:disabled) { box-shadow: 0 1px 0 var(--second-low) }
 .btn:disabled { opacity: .45 }
 .file { position: relative } .file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 0 }
 .file:focus-within { outline: 3px solid #fff; outline-offset: 3px }
@@ -38,63 +43,84 @@ main:focus-visible { outline: none }
 .scene { width: 100%; height: auto }
 .copy { position: absolute; left: 5%; top: 9%; right: 5% }
 .copy h1 { font-size: clamp(32px, 5.6vw, 72px); text-shadow: 4px 4px 0 #0b1022 }
-.copy p { font-weight: 600; text-shadow: 1px 1px 0 #0b1022, 0 0 5px #0b1022; margin: 4px 0 16px }
+.copy p { width: fit-content; background: #0b1022; padding: 4px 12px; margin: 8px 0 16px }
 .guide { position: absolute; right: 15%; bottom: 7% }
 
 .units { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px }
 .units li { display: grid }
 .unit { display: flex; flex-direction: column; justify-content: flex-start; gap: 6px; text-align: left; padding: 16px; background: var(--panel); border: 3px solid transparent }
 .stage { height: 148px; margin-bottom: 8px; display: flex; align-items: flex-end; justify-content: center; background: #5fb4c4; padding-bottom: 8px }
-.locked .stage { background: #1a2640 } .locked .sprite { filter: brightness(.18) }
-.rows { margin: 18px 0 28px }
-.rows li { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px }
-.n { display: inline-block; width: 104px; color: var(--dim) }
-.lock { font-size: 24px }
-.narrow { max-width: 760px; margin: 0 auto; padding-top: 28px }
+.locked .stage { background: #101a38 } .locked .sprite { filter: brightness(.18) }
+.short .scene { height: 300px; object-fit: cover; object-position: 50% 0 } .short .copy { top: 28px }
+.below { margin-top: 24px }
+/* The lesson path. --w is a pad's width, --s how far it bends, --h the drop to the next space. */
+.river { --w: 132px; --s: 100px; --h: 156px; background-size: 384px 288px; image-rendering: pixelated; padding: 72px 24px 40px }
+.path { list-style: none; margin: 0 auto; padding: 0; max-width: 620px }
+.path li { position: relative; height: var(--h); padding-left: calc(var(--s) * var(--k)) } .path .before-boss { --h: 290px } .path li:last-child { height: auto }
+.space { position: relative; display: flex; align-items: center; gap: 16px; text-align: left; padding: 0; border: 0; background: none }
+.pad { position: relative; flex: none; width: var(--w) } .leaf { width: 100%; height: auto }
+.space-text { display: grid } .pad:has(.on-pad) + .space-text { margin-left: 12px } .locked .space-text { color: var(--dim) }
+.on-pad { position: absolute; bottom: 42%; left: 50%; transform: translateX(-50%) }
+.flag { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); padding: 4px 16px; font-size: 24px; background: var(--accent); color: #231a02 }
+.flag::after { content: ''; position: absolute; top: 100%; left: calc(50% - 8px); width: 16px; height: 8px; background: linear-gradient(var(--accent) 0 0) 0 0 / 100% 4px no-repeat, linear-gradient(var(--accent) 0 0) 50% 4px / 8px 4px no-repeat }
+.on-pad + .flag { bottom: calc(100% + 72px) }
+.stone { position: absolute; width: 12px; height: 12px; background: #2f7590; left: calc(var(--s) * (var(--k) + var(--turn) * var(--t)) + var(--w) / 2 - 6px); top: calc(var(--w) * .3 + var(--h) * var(--t) - 6px) } .stone.lit { background: var(--accent) }
+.lotus { position: absolute; left: 0; top: 30px; width: 90px; height: 72px }
+.space:active:not(:disabled) .pad { transform: translateY(3px) }
+.narrow { max-width: 760px; margin: 0 auto; padding-top: 28px } .narrow > h1 { margin-bottom: 16px }
+.box { background: var(--panel); padding: 24px 28px 28px }
+.box .actions { margin-bottom: 0 } .box > .check { margin-top: 0 }
+b { font-weight: 400; color: var(--accent) }
+dialog { max-width: 480px; padding: 24px 28px 28px; border: 4px solid var(--accent); background: var(--panel); color: var(--text) } dialog::backdrop { background: rgb(5 8 22 / .75) }
 .check { display: flex; gap: 12px; align-items: center; margin-top: 20px } .check input { width: 22px; height: 22px }
 
 kbd { font: 400 22px/1 'Mekong Pixel', monospace; color: var(--dim) }
 progress { appearance: none; width: 100%; height: 16px; border: 0; background: var(--raised); display: block }
 progress::-webkit-progress-bar { background: var(--raised) } progress::-webkit-progress-value { background: var(--accent) } progress::-moz-progress-bar { background: var(--accent) }
-.play { display: flex; gap: 26px; align-items: flex-start; margin-top: 28px } .play .sprite { flex: none }
+.run > progress { margin-bottom: 8px }
 .ask { flex: 1; min-width: 0; display: grid; gap: 18px }
-.ask-title { font: 600 clamp(24px, 3.4vw, 32px)/1.35 'Be Vietnam Pro', sans-serif } .ask-title:focus, .plain-focus:focus { outline: none }
+.ask-title { font-size: clamp(32px, 4.4vw, 40px) } .ask-title:focus, .plain-focus:focus { outline: none }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
-.vi { font-size: 22px; font-weight: 600 } .vi .dim { font-size: 17px; font-weight: 400 }
+.vi { font-size: 21px; color: var(--accent) } .vi .dim { font-size: 16px }
 .answers { display: grid; gap: 12px }
-.ans, .tile { font-size: 20px; font-weight: 600; background: var(--panel); border: 3px solid var(--line) }
+.ans, .tile { font-size: 18px; background: var(--raised); border: 3px solid transparent; box-shadow: 0 4px 0 var(--second-low) }
 .ans { display: flex; align-items: center; gap: 14px; text-align: left; padding: 8px 16px; min-height: 60px }
 .ans kbd { min-width: 14px } .ans svg { flex: none }
 .tile { display: inline-flex; align-items: center; gap: 10px; padding: 4px 16px; min-height: 48px }
 .right { border-color: var(--good) } .wrong { border-color: var(--bad) }
 .ans[aria-pressed=true] { border-color: var(--accent) } [aria-disabled=true] { cursor: default } .bank [aria-disabled=true]:not(.wrong) { opacity: .4 }
+.unit:active:not(:disabled), .ans:active:not(:disabled, [aria-disabled=true]), .tile:active:not(:disabled, [aria-disabled=true]) { transform: translateY(2px) }
 .row { display: flex; flex-wrap: wrap; gap: 10px; min-height: 64px; padding-bottom: 12px; border-bottom: 3px solid var(--line); outline: none }
 .bank { display: flex; flex-wrap: wrap; gap: 10px }
-.match { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start } .match .ans { font-size: 18px }
-.pairs { margin: 0; display: grid; gap: 6px } .pairs div { display: flex; gap: 16px } .pairs dt { font-weight: 600; min-width: 120px } .pairs dd { margin: 0 }
+.match { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start } .match .ans { padding: 8px 12px; gap: 10px } .ans kbd { display: flex; align-items: center; gap: 4px }
+.pairs { margin: 0; display: grid; gap: 6px } .pairs div { display: flex; gap: 16px } .pairs dt { color: var(--accent); min-width: 120px } .pairs dd { margin: 0 }
 .typing { display: flex; gap: 14px; align-items: center }
-.typing input[lang] { flex: 1; min-width: 0; font: 400 24px/2.5 'Mekong Pixel Words', monospace; padding: 0 14px; color: var(--text); background: var(--panel); border: 3px solid var(--line) }
+.typing input[lang] { flex: 1; min-width: 0; font: 400 24px/2.5 'Mekong Pixel Words', monospace; padding: 0 14px; color: var(--text); background: var(--bg); border: 3px solid var(--line) }
 .keys { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 16px } .keys kbd { color: var(--text) }
-.dinner { display: grid; gap: 14px } .dinner > div { display: grid; gap: 6px } .mine { justify-self: end; font-weight: 600; background: var(--raised); padding: 8px 16px }
+.dinner { display: grid; gap: 14px } .dinner > div { display: grid; gap: 6px } .mine { justify-self: end; background: var(--raised); padding: 8px 16px }
 .listen { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 14px }
 .feedback { min-height: 32px; display: grid; gap: 6px } .ask .actions { margin: 0 }
-.unchecked { font-size: 14px; font-weight: 400; color: var(--dim); border: 1px dashed var(--line); padding: 1px 8px; white-space: nowrap }
-.words li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; padding: 8px 0 } .words .vi { min-width: 90px } .words .listen { margin-left: auto } .words .btn { font-size: 20px; padding: 7px 16px }
+.unchecked { font-size: 13px; color: var(--dim); border: 1px dashed var(--line); padding: 1px 8px; white-space: nowrap }
+.words { display: grid; grid-template-columns: fit-content(45%) 1fr auto; column-gap: 20px }
+.words li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; padding: 8px 0 } .words .btn { font-size: 20px; padding: 9px 16px }
 .review { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px }
 .heard { min-height: 130px; margin-top: 22px }
 .arena { position: relative; overflow: hidden } .arena .guide { right: 50%; transform: translateX(50%) }
 .arena .scene { height: 420px; object-fit: cover }
-.battle { display: grid; grid-template-columns: 5fr 6fr; gap: 36px; align-items: start; margin-top: 12px } .corner { position: sticky; top: 12px }
+.strip .scene { height: 210px; object-position: 50% 85% }
+.battle { display: grid; grid-template-columns: 5fr 6fr; gap: 36px; align-items: start; margin-top: 24px } .corner { position: sticky; top: 12px }
 .fight { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; margin: 14px 0 }
 .fight label { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 240px } .fight progress { flex: 1 }
 .fight progress::-webkit-progress-value { background: var(--bad) } .fight progress::-moz-progress-bar { background: var(--bad) }
 .hearts { display: flex; gap: 6px } .hearts .gone { opacity: .22 }
-@media (prefers-reduced-motion: no-preference) { .hit { animation: hit .3s steps(4) } }
+@media (prefers-reduced-motion: no-preference) {
+  .hit { animation: hit .3s steps(4) }
+  progress::-webkit-progress-value { transition: width .25s cubic-bezier(.2, .8, .2, 1) }
+}
 @keyframes hit { 25% { transform: translateX(-10px) } 75% { transform: translateX(10px) } }
-:lang(vi):not(kbd) { font-family: 'Mekong Pixel Words', monospace; font-weight: 400; line-height: 1.9 } /* room for stacked marks */
 .list { list-style: disc; padding-left: 22px }
 .leave { margin-top: 40px; font-size: 16px; text-decoration: underline; text-underline-offset: 3px }
 
-@media (hover: hover) { .unit:hover:not(:disabled) { background: var(--raised) } .ans:hover:not(:disabled, [aria-disabled=true]), .tile:hover:not(:disabled, [aria-disabled=true]) { background: var(--raised) } }
-@media (max-width: 900px) { .battle { grid-template-columns: 1fr; gap: 12px } .corner { position: static } .arena .scene { height: 240px } }
-@media (max-width: 700px) { .copy { position: static; padding: 16px 0 6px } .hero .guide { display: none } .btn { font-size: 22px } .play { flex-direction: column; gap: 14px } .play .ask { width: 100% } }
+@media (hover: hover) { .space:hover:not(:disabled) .leaf { filter: brightness(1.15) } .unit:hover:not(:disabled) { background: var(--raised) } .icon:hover, .ans:hover:not(:disabled, [aria-disabled=true]), .tile:hover:not(:disabled, [aria-disabled=true]) { background: #4a62ae } }
+@media (max-width: 900px) { .battle { grid-template-columns: 1fr; gap: 12px } .corner { position: static } .arena .scene { height: 240px } .strip .scene { height: 180px } }
+@media (max-width: 700px) { .bar { font-size: 22px } .river { --w: 88px; --s: 28px; --h: 128px; padding: 64px 12px 32px } .path .before-boss { --h: 260px } .lotus { display: none } .space { gap: 12px } .on-pad + .flag { bottom: calc(100% + 84px) } .short .scene { height: auto } .copy { position: static; padding: 16px 0 6px } .copy p { background: none; padding: 0 } .hero .guide { display: none } .btn { font-size: 22px } .narrow { padding-top: 16px } .box { padding: 16px 16px 20px } }

@@ -6,7 +6,7 @@ region: Presets the makers label Southern
 southern: no
 approved: no
 ---
-Version 3.8.7, Apache-2.0, runs offline. The owner listened and prefers **Kim Thanh**, and chose to use it now for the 36 lines with no real recording. **No native speaker has confirmed it**, so every line still shows "not checked yet".
+Version 3.8.7, Apache-2.0, runs offline. The owner listened and prefers **Kim Thanh**, and chose to use it now for the 36 lines with no real recording. The owner's wife, a native Southern speaker, listened on 2026-12-26: all 36 lines are fine, but they sound robotic. They are marked as checked. A new take needs a new check.
 
 Rebuild the listening page with `downloads/voice-trial/venv/bin/python scripts/voice-trial.py`. It needs the approved download.
 

@@ -51,12 +51,12 @@ You will often hear it as **hông** in the South. With your wife you are **anh**
 ## Sentences
 | id | vietnamese | english | say | to | accept | sources | checked | decoys |
 |---|---|---|---|---|---|---|---|---|
-| u1-s-em-uong-nuoc | Em uống nước không? | Do you want some water? | | em | Em uống nước hông? | svff-family; wiktionary | no | ăn; chưa |
-| u1-s-anh-khong-uong | Anh không uống. | I'm not drinking. | | em | Anh hông uống. | svff-family; wiktionary | no | ăn; em |
-| u1-s-pho-ngon | Phở ngon lắm. | The pho is very tasty. | | anyone | | svff-how-much; svff-alphabet | no | thích; không |
-| u1-s-em-thich-pho | Em thích ăn phở không? | Do you like pho? | | em | Em thích ăn phở hông? | svff-six-tones; wiktionary | no | uống; lắm |
-| u1-s-anh-thich-tv | Anh thích tiếng Việt. | I like Vietnamese. | | em | | ll-introduction | no | em; ngon |
-| u1-s-em-an-duoc | Em ăn cá được không? | Can you eat fish? | | em | Em ăn cá được hông? | ll-address; svff-instructions | no | uống; rồi |
+| u1-s-em-uong-nuoc | Em uống nước không? | Do you want some water? | | em | Em uống nước hông? | svff-family; wiktionary | yes | ăn; chưa |
+| u1-s-anh-khong-uong | Anh không uống. | I'm not drinking. | | em | Anh hông uống. | svff-family; wiktionary | yes | ăn; em |
+| u1-s-pho-ngon | Phở ngon lắm. | The pho is very tasty. | | anyone | | svff-how-much; svff-alphabet | yes | thích; không |
+| u1-s-em-thich-pho | Em thích ăn phở không? | Do you like pho? | | em | Em thích ăn phở hông? | svff-six-tones; wiktionary | yes | uống; lắm |
+| u1-s-anh-thich-tv | Anh thích tiếng Việt. | I like Vietnamese. | | em | | ll-introduction | yes | em; ngon |
+| u1-s-em-an-duoc | Em ăn cá được không? | Can you eat fish? | | em | Em ăn cá được hông? | ll-address; svff-instructions | yes | uống; rồi |
 
 ## Questions
 ```yaml

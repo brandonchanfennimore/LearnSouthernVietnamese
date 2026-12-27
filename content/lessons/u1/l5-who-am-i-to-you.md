@@ -27,7 +27,7 @@ Say **mời**, then the person, then the food or drink. Before a family meal, in
 ## Words
 | id | vietnamese | english | say | to | accept | sources | checked |
 |---|---|---|---|---|---|---|---|
-| u1-vo | vợ | wife | yuh, very low | anyone | | svff-weekdays; wikipedia-phonology | no |
+| u1-vo | vợ | wife | yuh, very low | anyone | | svff-weekdays; wikipedia-phonology | yes |
 | u1-chong | chồng | husband | chohm, falling, lips closed | anyone | | svff-weekdays | no |
 | u1-la | là | is, am, are | lah, falling | anyone | | svff-greetings; ll-introduction | no |
 | u1-oi | ơi | hey (after a name) | uh-ee, level | anyone | | svff-instructions | no |
@@ -35,19 +35,19 @@ Say **mời**, then the person, then the food or drink. Before a family meal, in
 | u1-ha | hả | huh? (checking) | hah, dips then rises | em | | svff-ending-particles; svff-family | no |
 | u1-phai-khong | phải không | is that right? | fye kohm | anyone | phải hông | svff-greetings; svff-ending-particles | no |
 | u1-moi | mời | to invite | muh-ee, falling | anyone | | svff-family; svff-greetings | no |
-| u1-thuong | thương | to love, to care for | tuh-ung with a breath after the t, level | anyone | | wiktionary | no |
+| u1-thuong | thương | to love, to care for | tuh-ung with a breath after the t, level | anyone | | wiktionary | yes |
 
 ## Sentences
 | id | vietnamese | english | say | to | accept | sources | checked | decoys |
 |---|---|---|---|---|---|---|---|---|
-| u1-s-moi-cha-me | Con mời cha mẹ ăn cơm. | Please eat, Father and Mother. | | parents | Dạ, con mời cha mẹ ăn cơm. | svff-family | no | em; nha |
-| u1-s-me-oi | Mẹ ơi, con đi nha. | Mother, I'm heading out, okay? | | parents | Dạ, mẹ ơi, con đi nha. | svff-ending-particles; svff-instructions | no | anh; hả |
-| u1-s-em-la-vo | Em là vợ anh. | You are my wife. | | em | | svff-greetings; svff-weekdays | no | chồng; con |
-| u1-s-anh-la-chong | Anh là chồng em. | I am your husband. | | em | | svff-greetings; svff-weekdays | no | vợ; con |
-| u1-s-em-an-roi-ha | Em ăn rồi hả? | Oh, you ate already? | | em | | svff-ending-particles; svff-family | no | con; mời |
-| u1-s-em-oi-an-com | Em ơi, ăn cơm nha. | Honey, let's eat, okay? | | em | | svff-instructions; svff-ending-particles | no | mẹ; hả |
-| u1-s-anh-thuong-em | Anh thương em. | I love you. | | em | | wiktionary; ll-address | no | con; là |
-| u1-s-cha-uong-nuoc | Dạ, con mời cha uống nước. | Please have some water, Father. | | parents | Con mời cha uống nước. | svff-family | no | anh; ăn |
+| u1-s-moi-cha-me | Con mời cha mẹ ăn cơm. | Please eat, Father and Mother. | | parents | Dạ, con mời cha mẹ ăn cơm. | svff-family | yes | em; nha |
+| u1-s-me-oi | Mẹ ơi, con đi nha. | Mother, I'm heading out, okay? | | parents | Dạ, mẹ ơi, con đi nha. | svff-ending-particles; svff-instructions | yes | anh; hả |
+| u1-s-em-la-vo | Em là vợ anh. | You are my wife. | | em | | svff-greetings; svff-weekdays | yes | chồng; con |
+| u1-s-anh-la-chong | Anh là chồng em. | I am your husband. | | em | | svff-greetings; svff-weekdays | yes | vợ; con |
+| u1-s-em-an-roi-ha | Em ăn rồi hả? | Oh, you ate already? | | em | | svff-ending-particles; svff-family | yes | con; mời |
+| u1-s-em-oi-an-com | Em ơi, ăn cơm nha. | Honey, let's eat, okay? | | em | | svff-instructions; svff-ending-particles | yes | mẹ; hả |
+| u1-s-anh-thuong-em | Anh thương em. | I love you. | | em | | wiktionary; ll-address | yes | con; là |
+| u1-s-cha-uong-nuoc | Dạ, con mời cha uống nước. | Please have some water, Father. | | parents | Con mời cha uống nước. | svff-family | yes | anh; ăn |
 
 ## Questions
 ```yaml

@@ -14,13 +14,14 @@ import { SayBack } from './questions/SayBack.tsx'
 import { Tiles } from './questions/Tiles.tsx'
 import { TypeAnswer } from './questions/TypeAnswer.tsx'
 
-const KINDS: Record<QType, [ComponentType<QuestionProps>, string]> = {
-  'tone-catch': [Choice, 'Tone catch'], 'sound-alikes': [Choice, 'Sound-alikes'], 'hear-it': [Choice, 'Listen for the meaning'], 'real-talk': [Choice, 'Real talk'],
-  'blank-pick': [Choice, 'Pick the missing word'], 'whos-here': [Choice, "Who's here?"],
-  dictation: [TypeAnswer, 'Dictation'], 'blank-type': [TypeAnswer, 'Type the missing word'], 'type-it': [TypeAnswer, 'Type it in Vietnamese'],
+/** The instruction under the prompt, for questions whose prompt does not already say what to do. */
+const KINDS: Record<QType, [ComponentType<QuestionProps>, string?]> = {
+  'tone-catch': [Choice], 'sound-alikes': [Choice], 'hear-it': [Choice], 'real-talk': [Choice],
+  'blank-pick': [Choice, 'Pick the missing word'], 'whos-here': [Choice],
+  dictation: [TypeAnswer], 'blank-type': [TypeAnswer, 'Type the missing word'], 'type-it': [TypeAnswer, 'Type it in Vietnamese'],
   casual: [TypeAnswer, 'Make it casual, the way you would say it to em'],
-  tiles: [Tiles, 'Put it in Vietnamese'], match: [Match, 'Match up'], 'fix-it': [FixIt, 'Find the wrong word, then type the right one'],
-  'dinner-table': [DinnerTable, 'Dinner table'], 'say-back': [SayBack, 'Say it back'],
+  tiles: [Tiles, 'Put it in Vietnamese'], match: [Match], 'fix-it': [FixIt, 'Find the wrong word, then type the right one'],
+  'dinner-table': [DinnerTable], 'say-back': [SayBack, 'Say it back'],
 }
 const SAID_TO = { anyone: '', em: 'You say this to em.', parents: 'You say this to her parents.' }
 
@@ -73,8 +74,8 @@ export function Ask({ q, phase, onResult, onNext, onSkip, onMood }: {
   }
   return (
     <div className="ask">
-      <p className="dim">{label}</p>
       <h1 ref={heading} tabIndex={-1} lang={['blank-pick', 'blank-type', 'casual', 'fix-it', 'say-back'].includes(q.type) ? 'vi' : undefined} className={q.type === 'say-back' ? 'ask-title sr' : 'ask-title'}>{q.prompt}</h1>
+      {label && <p className="dim">{label}</p>}
       <Kind q={q} phase={over ? 'reveal' : phase} onAnswer={answered} onSkip={onSkip} />
       <div className="feedback" role="status">
         {right && <p className="good px big">Right</p>}

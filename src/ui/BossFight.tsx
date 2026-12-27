@@ -8,7 +8,9 @@ import { Ask } from './Ask.tsx'
 import { course } from './course.ts'
 import { Results } from './Results.tsx'
 import { Scene } from './Scene.tsx'
+import { effect } from './sfx.ts'
 import { Sprite } from './Sprite.tsx'
+import { sure } from './sure.ts'
 import { unitOf } from './units.ts'
 
 const HEARTS = 5
@@ -49,7 +51,7 @@ function Fight({ unit, progress, update, go, again }: Props & { again(): void })
   if (end) {
     const won = b.phase === 'won', back = () => go({ at: 'unit', unit })
     return (
-      <Results title={won ? `You beat ${boss.name}` : `${boss.name} wins this time`} who={boss.teacher} mood={won ? 'bad' : 'good'} {...end}>
+      <Results title={won ? `You beat ${boss.name}` : `${boss.name} wins this time`} who={boss.teacher} mood={won ? 'bad' : 'good'} lost={!won} {...end}>
         {won ? <button type="button" className="btn" onClick={back}>Back to the unit</button> : (
           <>
             {b.missed.length > 0 && <button type="button" className="btn" onClick={() => go({ at: 'practice', ids: b.missed, back: { at: 'boss', unit } })}>Practise missed words</button>}
@@ -77,8 +79,8 @@ function Fight({ unit, progress, update, go, again }: Props & { again(): void })
       </div>
       </div>
       <div>
-        <Ask key={step} q={q} phase={b.phase === 'reveal' ? 'reveal' : 'ask'} onMood={setMood} onResult={ok => move(answerBoss(b, ok))} onNext={() => move(nextBoss(b))} onSkip={() => move(skipBoss(b))} />
-        <button type="button" className="plain leave dim" onClick={() => { if (confirm('Leave the fight? It starts over next time.')) go({ at: 'unit', unit }) }}>Leave the fight</button>
+        <div className="box"><Ask key={step} q={q} phase={b.phase === 'reveal' ? 'reveal' : 'ask'} onMood={m => { setMood(m); if (m !== 'idle') effect(m === 'good' ? 'hit' : 'hurt') }} onResult={ok => move(answerBoss(b, ok))} onNext={() => move(nextBoss(b))} onSkip={() => move(skipBoss(b))} /></div>
+        <button type="button" className="plain leave dim" onClick={async () => { if (await sure('Leave the fight? It starts over next time.', 'Leave', 'Keep fighting')) go({ at: 'unit', unit }) }}>Leave the fight</button>
       </div>
     </div>
   )

@@ -74,7 +74,7 @@ const MAKERS: Partial<Record<QType, Maker>> = {
     return { key: `hear-it:${i.id}`, type: 'hear-it', itemIds: [i.id], prompt: 'What does it mean?', audio: i.audio, options, answer: options.indexOf(i.en), vi: i.vi, meaning: i.en }
   },
   dictation: (i, c) => i.audio ? {
-    key: `dictation:${i.id}`, type: 'dictation', itemIds: [i.id], prompt: 'Type what you hear.', audio: i.audio, vi: i.vi, accept: i.accept,
+    key: `dictation:${i.id}`, type: 'dictation', itemIds: [i.id], prompt: 'Type what you hear', audio: i.audio, vi: i.vi, accept: i.accept,
     meaning: spellingUnclear(i.vi, c.course.merged) ? i.en : undefined,
   } : null,
   tiles: (i, c) => {
@@ -128,7 +128,7 @@ function fromHandmade(q: Handmade, c: Context): Question {
     case 'whos-here': return { ...base, prompt: q.scene, ...pick(q.options.map(o => o.vi), q.answer) }
     case 'casual': return { ...base, prompt: q.from, vi: q.answer, accept: q.accept }
     case 'fix-it': return { ...base, prompt: q.sentence, vi: q.right, itemIds: c.vocab.filter(v => same(v.vi, q.right)).map(v => v.id) }
-    case 'dinner-table': return { ...base, prompt: 'Dinner with her parents. Choose what you say.' }
+    case 'dinner-table': return { ...base, prompt: 'Choose what you say at dinner with her parents' }
   }
 }
 
@@ -137,7 +137,7 @@ function makeMatch(words: Item[], rng: Rng): Question | null {
   if (picked.length < 3) return null
   return {
     key: `match:${picked.map(p => p.id).sort().join('+')}`, type: 'match', itemIds: picked.map(p => p.id),
-    prompt: 'Match each word to its meaning.', audio: null, pairs: shuffle(picked, rng).map(p => [p.vi, p.en]),
+    prompt: 'Match each word to its meaning', audio: null, pairs: shuffle(picked, rng).map(p => [p.vi, p.en]),
   }
 }
 

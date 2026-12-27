@@ -40,17 +40,17 @@ The dot under **mẹ** means go very low, with a small bounce at the end. It is 
 | u1-chua | chưa | yet, not yet | choo-uh, level | anyone | | svff-six-tones | no |
 | u1-hoi | hỏi | to ask | hoy, dips then rises | anyone | | ll-alphabet-tones | no |
 | u1-my | Mỹ | America | mee, dips then rises | anyone | | svff-six-tones; ll-introduction | no |
-| u1-khoe | khỏe | healthy, well | kweh, dips then rises | anyone | | svff-e-eh-2 | no |
+| u1-khoe | khỏe | healthy, well | kweh, dips then rises | anyone | | svff-e-eh-2 | yes |
 
 ## Sentences
 | id | vietnamese | english | say | to | accept | sources | checked | decoys |
 |---|---|---|---|---|---|---|---|---|
-| u1-s-me-an-chua | Mẹ ăn cơm chưa? | Have you eaten yet, Mother? | | parents | | svff-six-tones | no | rồi; mà |
-| u1-s-me-an-roi | Dạ, mẹ ăn rồi. | Yes, Mother has eaten. | | parents | | svff-family; ll-greetings-explained | no | chưa; hỏi |
-| u1-s-ba-di-my | Ba má đi Mỹ rồi. | Mom and Dad have gone to America. | | anyone | | svff-family; ll-introduction | no | chưa; ở |
-| u1-s-ba-o-my | Bà ở Mỹ. | Grandmother is in America. | | anyone | | svff-family; ll-introduction | no | đi; ba |
-| u1-s-ba-an-ca | Bà ăn cá chưa? | Has Grandmother eaten the fish yet? | | anyone | | svff-six-tones; svff-alphabet | no | rồi; ba |
-| u1-s-me-hoi-ba | Mẹ hỏi bà. | Mother asks Grandmother. | | anyone | | ll-alphabet-tones; svff-six-tones | no | mà; ở |
+| u1-s-me-an-chua | Mẹ ăn cơm chưa? | Have you eaten yet, Mother? | | parents | | svff-six-tones | yes | rồi; mà |
+| u1-s-me-an-roi | Dạ, mẹ ăn rồi. | Yes, Mother has eaten. | | parents | | svff-family; ll-greetings-explained | yes | chưa; hỏi |
+| u1-s-ba-di-my | Ba má đi Mỹ rồi. | Mom and Dad have gone to America. | | anyone | | svff-family; ll-introduction | yes | chưa; ở |
+| u1-s-ba-o-my | Bà ở Mỹ. | Grandmother is in America. | | anyone | | svff-family; ll-introduction | yes | đi; ba |
+| u1-s-ba-an-ca | Bà ăn cá chưa? | Has Grandmother eaten the fish yet? | | anyone | | svff-six-tones; svff-alphabet | yes | rồi; ba |
+| u1-s-me-hoi-ba | Mẹ hỏi bà. | Mother asks Grandmother. | | anyone | | ll-alphabet-tones; svff-six-tones | yes | mà; ở |
 
 ## Questions
 ```yaml

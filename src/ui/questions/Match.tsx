@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Icon } from '../Icon.tsx'
 import { useKeys } from '../keys.ts'
 import type { QuestionProps } from './props.ts'
 
@@ -15,13 +16,13 @@ export function Match({ q, phase, onAnswer }: QuestionProps) {
     const doneMeaning = pairs.some(p => p[1] === meanings[i] && done.includes(p[0]))
     if (!open || !pair || !meanings[i] || doneMeaning) return
     setPicked(null)
-    if (pair[1] !== meanings[i]) return onAnswer(false, `"${pair[0]}" is not "${meanings[i]}".`)
+    if (pair[1] !== meanings[i]) return onAnswer(false, `“${pair[0]}” is not “${meanings[i]}”.`)
     setDone([...done, pair[0]])
     if (done.length + 1 === pairs.length) onAnswer(true)
   }
   useKeys(open, i => picked ? pickMeaning(i) : pickWord(i))
   // Finished pairs share a number, so the link is not shown by colour alone.
-  const mark = (vi: string) => { const n = done.indexOf(vi); return n < 0 ? '' : `✓${n + 1}` }
+  const mark = (vi: string) => { const n = done.indexOf(vi); return n < 0 ? null : <><Icon name="tick" size={18} />{n + 1}</> }
   if (!open) return <dl className="pairs">{pairs.map(([vi, en]) => <div key={vi}><dt lang="vi">{vi}</dt><dd>{en}</dd></div>)}</dl>
   return (
     <div className="match">

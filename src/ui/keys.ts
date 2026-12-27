@@ -9,7 +9,7 @@ export function useKeys(active: boolean, onNumber: (index: number) => void, onEn
     const down = (e: KeyboardEvent) => {
       if (e.repeat || e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return
       const on = e.target as HTMLElement
-      if (on.closest('input, textarea, select')) return
+      if (on.closest('input, textarea, select') || document.querySelector('dialog[open]')) return
       if (/^[1-9]$/.test(e.key)) { e.preventDefault(); latest.current.onNumber(Number(e.key) - 1) }
       else if (e.key === 'Enter' && latest.current.onEnter && !on.closest('button, a')) { e.preventDefault(); latest.current.onEnter() }
     }

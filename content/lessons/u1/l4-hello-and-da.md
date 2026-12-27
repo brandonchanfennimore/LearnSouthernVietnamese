@@ -44,14 +44,14 @@ Do not use **xin lỗi** to comfort somebody after a death.
 ## Sentences
 | id | vietnamese | english | say | to | accept | sources | checked | decoys |
 |---|---|---|---|---|---|---|---|---|
-| u1-s-chao-me | Dạ, con chào mẹ. | Hello, Mother. | | parents | Con chào mẹ. | svff-greetings | no | em; anh |
-| u1-s-chao-cha | Dạ, con chào cha. | Hello, Father. | | parents | Con chào cha. | svff-greetings | no | em; ừ |
+| u1-s-chao-me | Dạ, con chào mẹ. | Hello, Mother. | | parents | Con chào mẹ. | svff-greetings | yes | em; anh |
+| u1-s-chao-cha | Dạ, con chào cha. | Hello, Father. | | parents | Con chào cha. | svff-greetings | yes | em; ừ |
 | u1-s-chao-co | Dạ, con chào cô. | Hello, to a woman your parents' age. | | anyone | Con chào cô. | svff-greetings | no | chị; anh |
-| u1-s-cam-on-me | Dạ, con cảm ơn mẹ. | Thank you, Mother. | | parents | Con cảm ơn mẹ.; Dạ, con cám ơn mẹ. | svff-greetings; ll-greetings-explained | no | anh; chào |
-| u1-s-con-an-roi | Dạ không, con ăn rồi. | No thank you, I have already eaten. | | parents | | ll-greetings-explained; svff-family | no | ừ; chưa |
-| u1-s-cha-khoe | Dạ, cha khỏe không? | How are you, Father? | | parents | Dạ, cha khỏe hông?; Cha khỏe không? | svff-e-eh-2; ll-greetings-explained | no | con; rồi |
-| u1-s-xin-loi-cha | Dạ, con xin lỗi cha. | I'm sorry, Father. | | parents | Con xin lỗi cha. | ll-greetings-explained | no | chào; em |
-| u1-s-u-anh-an-roi | Ừ, anh ăn rồi. | Yeah, I ate. | | em | | ll-greetings-explained; svff-family | no | con; chưa |
+| u1-s-cam-on-me | Dạ, con cảm ơn mẹ. | Thank you, Mother. | | parents | Con cảm ơn mẹ.; Dạ, con cám ơn mẹ. | svff-greetings; ll-greetings-explained | yes | anh; chào |
+| u1-s-con-an-roi | Dạ không, con ăn rồi. | No thank you, I have already eaten. | | parents | | ll-greetings-explained; svff-family | yes | ừ; chưa |
+| u1-s-cha-khoe | Dạ, cha khỏe không? | How are you, Father? | | parents | Dạ, cha khỏe hông?; Cha khỏe không? | svff-e-eh-2; ll-greetings-explained | yes | con; rồi |
+| u1-s-xin-loi-cha | Dạ, con xin lỗi cha. | I'm sorry, Father. | | parents | Con xin lỗi cha. | ll-greetings-explained | yes | chào; em |
+| u1-s-u-anh-an-roi | Ừ, anh ăn rồi. | Yeah, I ate. | | em | | ll-greetings-explained; svff-family | yes | con; chưa |
 
 ## Questions
 ```yaml

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { parseImport, type Progress } from '../game/progress.ts'
+import { sure } from './sure.ts'
 
 export function Settings({ progress, update, sound, setSound }: {
   progress: Progress; update: (p: Progress) => void; sound: boolean; setSound: (on: boolean) => void
@@ -18,14 +19,15 @@ export function Settings({ progress, update, sound, setSound }: {
     if (!file) return
     const p = parseImport(await file.text())
     input.value = ''
-    if (!p) return setNote("That file isn't a progress export. Nothing was changed.")
-    if (!confirm(`Replace your progress (${progress.xp} XP) with the one in this file (${p.xp} XP)?`)) return setNote('Nothing was changed.')
+    if (!p) return setNote('That file isn’t a progress export. Nothing was changed.')
+    if (!await sure(`Replace your progress (${progress.xp} XP) with the one in this file (${p.xp} XP)?`, 'Replace', 'Keep mine')) return setNote('Nothing was changed.')
     update(p)
     setNote('Progress imported.')
   }
   return (
     <div className="narrow">
       <h1>Settings</h1>
+      <div className="box">
       <label className="check"><input type="checkbox" checked={sound} onChange={e => setSound(e.target.checked)} /> Play recordings automatically</label>
       <h2>Your progress</h2>
       <p>Progress is saved in this browser only. Clearing browser data erases it, so export a copy now and then.</p>
@@ -34,6 +36,7 @@ export function Settings({ progress, update, sound, setSound }: {
         <label className="btn second file">Import progress<input type="file" accept="application/json,.json" onChange={e => void importFile(e.target)} /></label>
       </div>
       <p role="status">{note}</p>
+      </div>
     </div>
   )
 }

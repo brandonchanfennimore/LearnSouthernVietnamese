@@ -45,12 +45,12 @@ Say who, then what they do. The verb never changes.
 ## Sentences
 | id | vietnamese | english | say | to | accept | sources | checked | decoys |
 |---|---|---|---|---|---|---|---|---|
-| u1-s-ba-ma-an | Ba má ăn cơm. | Mom and Dad are eating. | | anyone | | svff-tones-basics; svff-family | no | đi; nhà |
-| u1-s-ba-o-nha | Ba ở nhà. | Dad is at home. | | anyone | | svff-family | no | đi; ăn |
-| u1-s-ma-an-banh-mi | Má ăn bánh mì. | Mom is eating a banh mi. | | anyone | | svff-six-tones; svff-banh-mi | no | phở; ở |
-| u1-s-ba-an-pho | Ba ăn phở. | Dad is eating pho. | | anyone | | svff-six-tones; svff-alphabet | no | cơm; đi |
-| u1-s-di-an-pho | Ba má đi ăn phở. | Mom and Dad are going out for pho. | | anyone | | svff-ending-particles; svff-alphabet | no | ở; nhà |
-| u1-s-da-o-nha | Dạ, má ở nhà. | Yes, Mom is at home. | | parents | | svff-family; ll-greetings-explained | no | đi; ba |
+| u1-s-ba-ma-an | Ba má ăn cơm. | Mom and Dad are eating. | | anyone | | svff-tones-basics; svff-family | yes | đi; nhà |
+| u1-s-ba-o-nha | Ba ở nhà. | Dad is at home. | | anyone | | svff-family | yes | đi; ăn |
+| u1-s-ma-an-banh-mi | Má ăn bánh mì. | Mom is eating a banh mi. | | anyone | | svff-six-tones; svff-banh-mi | yes | phở; ở |
+| u1-s-ba-an-pho | Ba ăn phở. | Dad is eating pho. | | anyone | | svff-six-tones; svff-alphabet | yes | cơm; đi |
+| u1-s-di-an-pho | Ba má đi ăn phở. | Mom and Dad are going out for pho. | | anyone | | svff-ending-particles; svff-alphabet | yes | ở; nhà |
+| u1-s-da-o-nha | Dạ, má ở nhà. | Yes, Mom is at home. | | parents | | svff-family; ll-greetings-explained | yes | đi; ba |
 
 ## Questions
 ```yaml

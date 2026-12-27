@@ -8,10 +8,10 @@ const q = (vi: string): Question => ({ key: 'k', type: 'type-it', itemIds: [], p
 const note = (typed: string, vi: string, same = false) => noteFor(checkAnswer(typed, vi), q(vi), same)
 
 test('a tone mistake names both tones', () => {
-  assert.equal(note('Mé ơi', 'Mẹ ơi!'), 'Check the tone on "mẹ": it needs nặng, you typed sắc.')
+  assert.equal(note('Mé ơi', 'Mẹ ơi!'), 'Check the tone on “mẹ”: it needs nặng, you typed sắc.')
 })
-test('a letter mistake names the word only', () => assert.equal(note('ăn com', 'Ăn cơm.'), 'Check the word "cơm".'))
+test('a letter mistake names the word only', () => assert.equal(note('ăn com', 'Ăn cơm.'), 'Check the word “cơm”.'))
 test('spellings that sound the same say so', () => {
-  assert.equal(note('mã', 'mả', true), 'Check the tone on "mả": it needs hỏi, you typed ngã. Many Southerners say these the same way.')
+  assert.equal(note('mã', 'mả', true), 'Check the tone on “mả”: it needs hỏi, you typed ngã. Many Southerners say these the same way.')
 })
 test('a right answer needs no note', () => assert.equal(note('mẹ', 'mẹ'), ''))

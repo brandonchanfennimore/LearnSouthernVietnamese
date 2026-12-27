@@ -4,10 +4,12 @@ import { BossFight } from './BossFight.tsx'
 import { course } from './course.ts'
 import { CourseMap } from './CourseMap.tsx'
 import { HandsFree } from './HandsFree.tsx'
+import { Icon } from './Icon.tsx'
 import { Lesson } from './Lesson.tsx'
 import { AutoPlay } from './Listen.tsx'
 import { Practice } from './Practice.tsx'
 import { Settings } from './Settings.tsx'
+import { clickEffect, effectsOn, setEffects } from './sfx.ts'
 import { Unit } from './Unit.tsx'
 
 export type Screen =
@@ -23,6 +25,7 @@ export function App() {
   const [progress, setProgress] = useState(start.progress)
   const [warning, setWarning] = useState(start.warning)
   const [sound, setSound] = useState(readSound)
+  const [effects, showEffects] = useState(effectsOn)
   const [screen, go] = useState<Screen>({ at: 'map' })
   const main = useRef<HTMLElement>(null)
   const first = useRef(true)
@@ -33,6 +36,11 @@ export function App() {
     // A screen that already put focus somewhere useful keeps it.
     if (!main.current?.contains(document.activeElement)) main.current?.focus()
   }, [screen])
+
+  useEffect(() => {
+    document.addEventListener('click', clickEffect)
+    return () => document.removeEventListener('click', clickEffect)
+  }, [])
 
   const update = (p: Progress) => {
     setProgress(p)
@@ -53,7 +61,8 @@ export function App() {
           <span>Level {level(progress.xp)}</span>
           <span>{progress.xp} XP</span>
           <span>{progress.streak.count} day streak</span>
-          <button className="plain" onClick={() => go({ at: 'settings' })}>Settings</button>
+          <button className="icon" aria-label="Sound effects" aria-pressed={effects} onClick={() => { setEffects(!effects); showEffects(!effects) }}><Icon name={effects ? 'sound' : 'muted'} /></button>
+          <button className="icon" aria-label="Settings" onClick={() => go({ at: 'settings' })}><Icon name="gear" /></button>
         </span>
       </header>
       {warning && <p className="warning" role="alert">{warning}</p>}

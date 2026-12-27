@@ -3,7 +3,8 @@ import type { TeacherId } from '../art/teachers.ts'
 import type { Question } from '../game/questions.ts'
 import { answer, next, skip, startSession, type Session } from '../game/session.ts'
 import { Ask } from './Ask.tsx'
-import { Sprite } from './Sprite.tsx'
+import { effect } from './sfx.ts'
+import { Talk } from './Talk.tsx'
 
 /** Plays a set of questions to the end. Used by lessons and by practice. */
 export function Run({ questions, who, onDone }: { questions: Question[]; who: TeacherId; onDone(s: Session): void }) {
@@ -23,10 +24,9 @@ export function Run({ questions, who, onDone }: { questions: Question[]; who: Te
   return (
     <div className="run">
       <progress value={done} max={questions.length} aria-label="Questions done">{done} of {questions.length}</progress>
-      <div className="play">
-        <Sprite who={who} mood={mood} box={150} />
-        <Ask key={step} q={q} phase={s.phase} onMood={setMood} onResult={ok => move(answer(s, ok))} onNext={() => move(next(s))} onSkip={() => move(skip(s))} />
-      </div>
+      <Talk who={who} mood={mood}>
+        <Ask key={step} q={q} phase={s.phase} onMood={m => { setMood(m); if (m !== 'idle') effect(m) }} onResult={ok => move(answer(s, ok))} onNext={() => move(next(s))} onSkip={() => move(skip(s))} />
+      </Talk>
     </div>
   )
 }

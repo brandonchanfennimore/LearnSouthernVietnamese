@@ -217,9 +217,10 @@ The approved mockup is in `.superpowers/brainstorm/39010-1798322994/content/worl
 
 - Pixel art in the spirit of Codédex: dark navy interface, wide detailed landscapes, chunky yellow buttons.
 - Worlds are drawn at 480×210 and scaled up with hard edges, with small movements such as boats, birds and traffic.
-- Titles, buttons and Vietnamese being learned use Mekong Pixel, which is VT323 with redrawn Vietnamese marks (`scripts/build-font.py`). Vietnamese gets taller line spacing so stacked marks have room. English body text uses Be Vietnam Pro. Fonts are stored in the project so the game works offline.
+- All text uses Mekong Pixel, which is VT323 with redrawn Vietnamese marks (`scripts/build-font.py`). Body text gets taller line spacing so stacked marks have room. The font is stored in the project so the game works offline.
 - Characters are original. Each has normal, blink, right-answer and wrong-answer faces.
 - Thầy Phở becomes Thầy Hủ Tiếu, with the bowl redrawn. The lantern covering the *HỦ TIẾU* sign moves.
+- Sound effects are made in the browser (`src/ui/sfx.ts`), with an on/off button in the top bar. Recordings wait for an effect to finish.
 - Each new world is drawn when its unit is built.
 - Movement stops when the Mac's reduced-motion setting is on. Everything works by keyboard.
 

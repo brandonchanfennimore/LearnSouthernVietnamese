@@ -9,7 +9,8 @@ import { course } from './course.ts'
 import { Listen } from './Listen.tsx'
 import { Results } from './Results.tsx'
 import { Run } from './Run.tsx'
-import { Sprite } from './Sprite.tsx'
+import { sure } from './sure.ts'
+import { Talk } from './Talk.tsx'
 import { unitOf } from './units.ts'
 
 /** Paragraphs, "- " lists and **bold** for Vietnamese. That is all the lesson cards use. */
@@ -27,14 +28,12 @@ function Teach({ lesson, onDone }: { lesson: LessonData; onDone(): void }) {
   const card = lesson.teach[at], words = lesson.items.filter(i => i.kind === 'word')
   useEffect(() => { button.current?.focus({ preventScroll: true }) }, [at])
   return (
-    <div className="play">
-      <Sprite who={unitOf(lesson.unit).teacher} box={150} />
+    <Talk who={unitOf(lesson.unit).teacher}>
       <div className="ask" aria-live="polite">
-        <p className="dim">{lesson.title}</p>
         <h1 className="ask-title">{card ? card.title : 'New words'}</h1>
         {card ? <Text body={card.body} /> : (
           <ul className="words">{words.map(i => (
-            <li key={i.id}><span className="vi" lang="vi">{i.vi}</span> <span>{i.en}{i.say && <span className="dim">, sounds like {i.say}</span>}</span> <Unchecked items={[i]} />{i.audio && <Listen src={i.audio} />}</li>
+            <li key={i.id}><span className="vi" lang="vi">{i.vi}</span> <span>{i.en}{i.say && <span className="dim">, sounds like {i.say}</span>} <Unchecked items={[i]} /></span>{i.audio && <Listen src={i.audio} />}</li>
           ))}</ul>
         )}
         <div className="actions">
@@ -42,7 +41,7 @@ function Teach({ lesson, onDone }: { lesson: LessonData; onDone(): void }) {
           {at > 0 && <button type="button" className="btn second" onClick={() => setAt(at - 1)}>Back</button>}
         </div>
       </div>
-    </div>
+    </Talk>
   )
 }
 
@@ -66,7 +65,7 @@ export function Lesson({ id, progress, update, go }: { id: string; progress: Pro
           update(after)
           setEnd({ before: progress, after, missed: s.missed })
         }} />}
-      <button type="button" className="plain leave dim" onClick={() => { if (!taught || confirm('Leave this lesson? You will start it again next time.')) back() }}>Leave lesson</button>
+      <button type="button" className="plain leave dim" onClick={async () => { if (!taught || await sure('Leave this lesson? You will start it again next time.', 'Leave', 'Keep learning')) back() }}>Leave lesson</button>
     </div>
   )
 }
