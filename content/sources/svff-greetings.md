@@ -14,3 +14,5 @@ approved: yes
 - 3:16 *Cho hỏi, chị tên là gì?* asks a name politely. The answer starts with *dạ*.
 - 6:58 *phải không* at the end checks a guess. 7:20 *đúng rồi* confirms it.
 - 8:36 *cảm ơn em* to a younger person.
+- 1:27 *một lần nữa, chậm hơn*: one more time, slower.
+- 3:31 *Chị tên là Lan*, said slowly.

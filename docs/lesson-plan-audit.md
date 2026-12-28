@@ -1,6 +1,6 @@
 # Lesson plan audit, 2026-12-26
 
-Unit 1 and the eight-unit plan, compared with other beginner courses. Gaps 1 and 2 were fixed on 2026-12-27. The rest are open.
+Unit 1 and the eight-unit plan, compared with other beginner courses. Gaps 1 and 2 were fixed on 2026-12-27, and 3 to 9 on 2026-12-28. Lesson numbers in the tables are the old ones.
 
 ## What other courses do
 
@@ -32,26 +32,25 @@ Question counts are averages from 200 simulated plays of each lesson, before the
 |---|---|---|---|
 | 1, fixed | **Tones are explained, then hardly practised.** Lesson 2 asks about 1.5 tone questions out of about 16, the same as lesson 1 | HSK 1 and CLI both give tones their own lesson and drill | Give lesson 2 a real drill: two tones at a time, then all five, then *ba / bà* and *má / mà* |
 | 2, fixed | **No tones across two words.** The tone question skips anything longer than one syllable | HSK 1 lessons 6 to 15, CLI part four | Add a two-syllable tone question, from lesson 3 on |
-| 3 | **Nothing to say when you are lost.** No "I don't understand", "say it again" or "slower" in unit 1 or in the plan | Search results show it in NIU's [first travel lesson](https://seasite.niu.edu/vietnamese/VNTravel/day_1.htm) and Loecsen's basics (neither checked on the page itself) | Add to lesson 4 or a new lesson |
-| 4 | **You cannot say your name or ask for one** | FSI lesson 3, ANU unit 1 | Same new lesson |
-| 5 | **Numbers are nowhere in the eight units.** Unit 4 (time) and ages both need them | FSI lesson 7, Roadmap unit 2, CLI, Loecsen | Put 1 to 10 in unit 2 with ages, and the rest in units 3 and 4 with prices and time |
-| 6 | **No question words** (what, where, who). The only questions are yes or no, and "yet?" | FSI lesson 1 has *đâu*. Elementary Vietnamese has *ai* in lesson 1, *gì* and *đâu* in lesson 2 | *gì* and *đâu* in the new lesson, *ai* in unit 2 |
-| 7 | **The unit plan lists topics but no grammar.** Classifiers, time words and possession could be skipped without anyone noticing | FSI and Elementary Vietnamese list grammar for each lesson | Add a grammar column to the plan before unit 2 |
-| 8 | **Some sounds are used but never taught:** *kh, th, ng* at the start, *ch, gi*. *Â* has no example word in unit 1 | HSK 1 returns to hard sounds in lessons 3 to 5 | One short sound card in each of lessons 3 to 5 |
-| 9 | **Lesson 3 is too full:** a keyboard, 10 words, and two uses of *không* | HSK 1 keeps its sound lessons free of other topics | Teach typing with words you already know. Move the new words to the next lesson |
+| 3, fixed | **Nothing to say when you are lost.** No "I don't understand", "say it again" or "slower" in unit 1 or in the plan | Search results show it in NIU's [first travel lesson](https://seasite.niu.edu/vietnamese/VNTravel/day_1.htm) and Loecsen's basics (neither checked on the page itself) | Add to lesson 4 or a new lesson |
+| 4, fixed | **You cannot say your name or ask for one** | FSI lesson 3, ANU unit 1 | Same new lesson |
+| 5, fixed | **Numbers are nowhere in the eight units.** Unit 4 (time) and ages both need them | FSI lesson 7, Roadmap unit 2, CLI, Loecsen | Put 1 to 10 in unit 2 with ages, and the rest in units 3 and 4 with prices and time |
+| 6, fixed | **No question words** (what, where, who). The only questions are yes or no, and "yet?" | FSI lesson 1 has *đâu*. Elementary Vietnamese has *ai* in lesson 1, *gì* and *đâu* in lesson 2 | *gì* and *đâu* in the new lesson, *ai* in unit 2 |
+| 7, fixed | **The unit plan lists topics but no grammar.** Classifiers, time words and possession could be skipped without anyone noticing | FSI and Elementary Vietnamese list grammar for each lesson | Add a grammar column to the plan before unit 2 |
+| 8, fixed | **Some sounds are used but never taught:** *kh, th, ng* at the start, *ch, gi*. *Â* has no example word in unit 1 | HSK 1 returns to hard sounds in lessons 3 to 5 | One short sound card in each of lessons 3 to 5 |
+| 9, fixed | **Lesson 3 is too full:** a keyboard, 10 words, and two uses of *không* | HSK 1 keeps its sound lessons free of other topics | Teach typing with words you already know. Move the new words to the next lesson |
 
-## Suggested unit 1
+## What was done about gaps 3 to 9
 
-1. Letters, sounds and marks
-2. Southern tones, with the drill (gap 1)
-3. Typing with Telex, only with words from lessons 1 and 2 (gap 9)
-4. Do you want some? *Không*, and the words now in lesson 3 (gaps 2 and 8)
-5. Hello and *dạ*
-6. Who am I to you?
-7. What's your name, and help, I'm lost (gaps 3, 4 and 6)
-8. Boss
+| # | Done |
+|---|---|
+| 3, 4, 6 | New lesson 7, *What's your name?*: *con không hiểu*, *mẹ nói lại được không*, *em nói chậm nha*, names, *gì* and *đâu*. *Ai* waits for unit 2 |
+| 5 | Planned, not taught: 1 to 10 and ages in unit 2, prices in unit 3, time in unit 4 |
+| 7 | The unit plan in the [design](superpowers/specs/2026-12-26-southern-vietnamese-game-design.md) now has a row of grammar, numbers and question words for each unit |
+| 8 | Sound cards: *kh* and *ng* in lesson 4, *ch* and *gi* in 5, *th* in 6, *â* with *chậm* in 7 |
+| 9 | Lesson 3 has no new words. Its ten words and *không* are now lesson 4, *Do you want some?* |
 
-New words need a Southern source and a recording. The FSI course is Saigon speech and its page calls it public domain, so it may supply both. It is from 1967, so some words are dated and need checking.
+The FSI course was not needed. Every new word is in a Southern video that was already in the notes.
 
 ## Limits
 

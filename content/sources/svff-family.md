@@ -14,3 +14,4 @@ approved: yes
 - 9:26 *mời em uống nước* offers a drink. *Mời* goes before the person.
 - 9:32 *Thôi, em không uống đâu* turns it down gently.
 - 13:56 *Chờ một chút nha* softens a request.
+- 5:07 *Nhà em ở đâu?* asks where the home is. *Đâu* stays at the end.

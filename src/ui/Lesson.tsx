@@ -1,47 +1,98 @@
 import { useEffect, useRef, useState } from 'react'
 import { dueItems, finishLesson, type Progress } from '../game/progress.ts'
+import { missedLine, repeatLine } from '../game/lines.ts'
 import { buildLesson } from '../game/questions.ts'
 import { today } from '../game/review.ts'
-import type { Lesson as LessonData } from '../shared/types.ts'
+import { teachSteps } from '../game/teach.ts'
+import type { Item, Lesson as LessonData } from '../shared/types.ts'
+import { syllables } from '../shared/vi.ts'
 import { type Screen } from './App.tsx'
 import { Unchecked } from './Ask.tsx'
 import { course } from './course.ts'
+import { useKeys } from './keys.ts'
 import { Listen } from './Listen.tsx'
-import { MarkRow } from './Marks.tsx'
+import { MarkRow, Said, ToneShape } from './Marks.tsx'
+import { stopPlaying } from './play.ts'
 import { Results } from './Results.tsx'
 import { Run } from './Run.tsx'
+import { effect } from './sfx.ts'
 import { sure } from './sure.ts'
 import { Talk } from './Talk.tsx'
 import { unitOf } from './units.ts'
 
 /** Paragraphs, "- " lists, "- [tone]" and "- [mouth]" lists with drawings, and **bold** for Vietnamese. That is all the lesson cards use. */
 function Text({ body }: { body: string }) {
-  const bold = (s: string) => s.split(/\*\*(.+?)\*\*/).map((part, i) => i % 2 ? <b key={i} lang="vi">{part}</b> : part)
+  const bold = (s: string, drawn = false) => s.split(/\*\*(.+?)\*\*/).map((part, i) => i % 2 ? drawn ? <b key={i} lang="vi">{part}</b> : <Said key={i} vi={part} /> : part)
   return body.split(/\n\s*\n/).map((block, i) => {
     const lines = block.split('\n')
     const drawn = lines.map(l => l.match(/^- \[(tone|mouth)\] (.+)/))
-    if (drawn.every(m => m)) return <ul key={i} className="marks">{drawn.map((m, k) => <MarkRow key={k} kind={m![1]} line={m![2]}>{bold(m![2])}</MarkRow>)}</ul>
+    if (drawn.every(m => m)) return <ul key={i} className="marks">{drawn.map((m, k) => <MarkRow key={k} kind={m![1]} line={m![2]}>{bold(m![2], true)}</MarkRow>)}</ul>
     return lines.every(l => l.startsWith('- ')) ? <ul key={i} className="list">{lines.map((l, k) => <li key={k}>{bold(l.slice(2))}</li>)}</ul> : <p key={i}>{bold(lines.join(' '))}</p>
   })
 }
 
-function Teach({ lesson, onDone }: { lesson: LessonData; onDone(): void }) {
-  const [at, setAt] = useState(0)
-  const button = useRef<HTMLButtonElement>(null)
-  const card = lesson.teach[at], words = lesson.items.filter(i => i.kind === 'word')
-  useEffect(() => { button.current?.focus({ preventScroll: true }) }, [at])
+/** One new word: he plays it, you say it back. */
+function NewWord({ item, n, of }: { item: Item; n: number; of: number }) {
   return (
-    <Talk who={unitOf(lesson.unit).teacher}>
-      <div className="ask" aria-live="polite">
-        <h1 className="ask-title">{card ? card.title : 'New words'}</h1>
-        {card ? <Text body={card.body} /> : (
-          <ul className="words">{words.map(i => (
-            <li key={i.id}><span className="vi" lang="vi">{i.vi}</span> <span>{i.en}{i.say && <span className="dim">, sounds like {i.say}</span>} <Unchecked items={[i]} /></span>{i.audio && <Listen src={i.audio} />}</li>
-          ))}</ul>
-        )}
-        <div className="actions">
-          <button ref={button} type="button" className="btn" onKeyDown={e => { if (e.repeat) e.preventDefault() }} onClick={() => card ? setAt(at + 1) : onDone()}>{card ? 'Continue' : 'Start questions'}</button>
+    <>
+      <p className="speech">{repeatLine(n, of)}</p>
+      <h1 className="word" lang="vi">{item.vi}</h1>
+      <div className="word-facts">
+        <span className="voice">{syllables(item.vi).map((s, i) => <ToneShape key={i} chart tone={s.tone} />)}</span>
+        <div><p className="big">{item.en}</p>{item.say && <p className="dim">Sounds like {item.say}</p>}</div>
+      </div>
+      {item.audio && <Listen src={item.audio} auto label="Play it again" />}
+      <p><Unchecked items={[item]} /></p>
+    </>
+  )
+}
+
+/** He plays one of the last few words, and you pick it. Nothing is scored. */
+function EarCheck({ item, options, onRight }: { item: Item; options: Item[]; onRight(): void }) {
+  const [wrong, setWrong] = useState<string[]>([])
+  const [right, setRight] = useState(false)
+  const pick = (i: number) => {
+    const o = options[i]
+    if (!o || right || wrong.includes(o.id)) return
+    if (o === item) { effect('good'); setRight(true); onRight() }
+    else { effect('bad'); setWrong([...wrong, o.id]) }
+  }
+  useKeys(!right, pick)
+  const last = options.find(o => o.id === wrong.at(-1))
+  return (
+    <>
+      <h1 className="ask-title">Quick check. Which one is this?</h1>
+      <Listen src={item.audio!} auto label="Play it again" onSkip={onRight} />
+      <div className="answers">{options.map((o, i) => (
+        <button key={o.id} type="button" lang="vi" disabled={right || wrong.includes(o.id)} className={`ans ${right && o === item ? 'right' : wrong.includes(o.id) ? 'wrong' : ''}`} onClick={() => pick(i)}><kbd>{i + 1}</kbd>{o.vi}</button>
+      ))}</div>
+      <div className="feedback" role="status">
+        {right ? <p><span className="good px big">Right.</span> <span lang="vi">{item.vi}</span>, {item.en}.</p> : last && <p><span className="bad px big">Not that one.</span> <span lang="vi">{last.vi}</span> is {last.en}. Play it again.</p>}
+      </div>
+    </>
+  )
+}
+
+function Teach({ lesson, again, onDone }: { lesson: LessonData; again: boolean; onDone(): void }) {
+  const [steps] = useState(() => teachSteps(course, lesson, Math.random))
+  const [at, setAt] = useState(0)
+  /** Checks that were answered. The way on appears after each. */
+  const [passed, setPassed] = useState<number[]>([])
+  const button = useRef<HTMLButtonElement>(null), title = useRef<HTMLDivElement>(null)
+  const step = steps[at], ready = step.kind !== 'check' || passed.includes(at), last = at === steps.length - 1
+  useEffect(() => { (ready ? button.current : title.current)?.focus({ preventScroll: true }) }, [at, ready])
+  useEffect(() => { scrollTo(0, 0); return stopPlaying }, [at])
+  return (
+    <Talk who={unitOf(lesson.unit).teacher} says={at} mood={step.kind === 'check' && ready ? 'good' : 'idle'} top={<progress value={at} max={steps.length} aria-label="Teaching done">{at} of {steps.length}</progress>}>
+      <div className="ask" key={at} ref={title} tabIndex={-1} aria-live="polite">
+        {step.kind === 'hello' && <><h1 className="ask-title">{lesson.title}</h1><p className="speech">{lesson.hello ?? 'Let’s start. I explain, then I ask.'}</p></>}
+        {step.kind === 'card' && <><h1 className="ask-title">{step.title}</h1><Text body={step.body} /></>}
+        {step.kind === 'word' && <NewWord {...step} />}
+        {step.kind === 'check' && <EarCheck {...step} onRight={() => setPassed([...passed, at])} />}
+        <div className="actions onward">
+          {ready && <button ref={button} type="button" className="btn" onKeyDown={e => { if (e.repeat) e.preventDefault() }} onClick={() => last ? onDone() : setAt(at + 1)}>{last ? 'Start questions' : at ? 'Continue' : 'Start'}</button>}
           {at > 0 && <button type="button" className="btn second" onClick={() => setAt(at - 1)}>Back</button>}
+          {again && !last && <button type="button" className="btn second" onClick={onDone}>Skip to questions</button>}
         </div>
       </div>
     </Talk>
@@ -56,19 +107,19 @@ export function Lesson({ id, progress, update, go }: { id: string; progress: Pro
   const back = () => go({ at: 'unit', unit: lesson.unit })
 
   if (end) return (
-    <Results title="Lesson done" who={unitOf(lesson.unit).teacher} {...end} heard={lesson.variants}>
+    <Results title="Lesson done" says={[lesson.bye, missedLine(end.missed.length)].filter(Boolean).join(' ')} who={unitOf(lesson.unit).teacher} {...end} heard={lesson.variants}>
       <button type="button" className="btn" onClick={back}>Back to the unit</button>
     </Results>
   )
   return (
     <div className="narrow">
-      {!taught ? <Teach lesson={lesson} onDone={() => setTaught(true)} />
+      {!taught ? <Teach lesson={lesson} again={progress.lessons.includes(id)} onDone={() => setTaught(true)} />
         : <Run questions={questions} who={unitOf(lesson.unit).teacher} onDone={s => {
           const after = finishLesson(progress, id, s, today())
           update(after)
           setEnd({ before: progress, after, missed: s.missed })
         }} />}
-      <button type="button" className="plain leave dim" onClick={async () => { if (!taught || await sure('Leave this lesson? You will start it again next time.', 'Leave', 'Keep learning')) back() }}>Leave lesson</button>
+      <button type="button" className="btn second leave" onClick={async () => { if (!taught || await sure('Leave this lesson? You will start it again next time.', 'Leave', 'Keep learning')) back() }}>Leave lesson</button>
     </div>
   )
 }

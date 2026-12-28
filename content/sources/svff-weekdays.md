@@ -9,3 +9,4 @@ approved: yes
 - 0:39 *vợ chồng*, husband and wife as a pair.
 - 1:29 *chồng* said on its own.
 - 10:42 *dạ không* as a polite no.
+- 1:35 *nghe lại lần nữa*, listen one more time. *Lại* after the verb means again. 1:36 *chậm thôi*, slowly.

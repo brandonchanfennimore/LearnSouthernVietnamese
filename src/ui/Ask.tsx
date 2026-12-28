@@ -49,8 +49,10 @@ function Reason({ q }: { q: Question }) {
 }
 
 /** One question from asking to Continue. The parent only hears about a right answer once Continue is pressed. */
-export function Ask({ q, phase, onResult, onNext, onSkip, onMood }: {
+export function Ask({ q, phase, says, onResult, onNext, onSkip, onMood }: {
   q: Question; phase: Session['phase']
+  /** What the teacher says to a right answer and to a wrong one. */
+  says: { right: string; wrong: string }
   onResult(ok: boolean): void; onNext(): void; onSkip(): void; onMood(mood: 'idle' | 'good' | 'bad'): void
 }) {
   const [right, setRight] = useState(false)
@@ -78,13 +80,13 @@ export function Ask({ q, phase, onResult, onNext, onSkip, onMood }: {
       {label && <p className="dim">{label}</p>}
       <Kind q={q} phase={over ? 'reveal' : phase} onAnswer={answered} onSkip={onSkip} />
       <div className="feedback" role="status">
-        {right && <p className="good px big">Right</p>}
-        {phase === 'reveal' && <p className="bad px big">Not this time</p>}
-        {phase === 'retry' && !right && <p><span className="bad px big">Try once more</span> {note}</p>}
+        {right && <p className="good px big">{says.right}</p>}
+        {phase === 'reveal' && <p className="bad px big">{says.wrong}</p>}
+        {phase === 'retry' && !right && <p><span className="bad px big">Not quite. Try once more.</span> {note}</p>}
         {phase === 'reveal' && note && <p>{note}</p>}
         {over && <Reason q={q} />}
       </div>
-      {over && <div><button ref={onward} type="button" className="btn" onKeyDown={e => { if (e.repeat) e.preventDefault() }} onClick={() => right ? onResult(true) : onNext()}>Continue</button></div>}
+      {over && <div className="onward"><button ref={onward} type="button" className="btn" onKeyDown={e => { if (e.repeat) e.preventDefault() }} onClick={() => right ? onResult(true) : onNext()}>Continue</button></div>}
     </div>
   )
 }

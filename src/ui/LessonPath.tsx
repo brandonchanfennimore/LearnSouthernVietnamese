@@ -1,20 +1,11 @@
-import { useEffect, useMemo, useRef, type CSSProperties } from 'react'
-import { lotus, pad, water, type PadState } from '../art/path.ts'
+import type { CSSProperties } from 'react'
+import { lotus, pad, type PadState } from '../art/path.ts'
 import type { L } from '../art/px.ts'
 import type { TeacherId } from '../art/teachers.ts'
+import { Art, River } from './Art.tsx'
 import { Sprite } from './Sprite.tsx'
 
 export interface Space { id: string; title: string; label: string; state: PadState; action: string; boss?: TeacherId; onGo(): void }
-
-function Art({ of, className }: { of: L; className: string }) {
-  const ref = useRef<HTMLCanvasElement>(null)
-  useEffect(() => {
-    const g = ref.current!.getContext('2d')!
-    g.clearRect(0, 0, of.w, of.h)
-    of.paint(g)
-  }, [of])
-  return <canvas ref={ref} width={of.w} height={of.h} className={className} aria-hidden="true" />
-}
 
 const PADS = new Map<string, L>()
 const padFor = (state: PadState, marked: boolean) => {
@@ -27,9 +18,8 @@ const BEND = [0, 1, 2, 1]
 const bend = (i: number) => BEND[i % BEND.length]
 
 export function LessonPath({ spaces }: { spaces: Space[] }) {
-  const river = useMemo(() => `url(${water().canvas().toDataURL()})`, [])
   return (
-    <div className="river" style={{ backgroundImage: river }}>
+    <River>
       <ol className="path">
         {spaces.map((s, i) => {
           const next = spaces[i + 1]
@@ -44,11 +34,11 @@ export function LessonPath({ spaces }: { spaces: Space[] }) {
                 </span>
                 <span className="space-text"><span className="px big">{s.title}</span><span>{s.label}{s.state === 'locked' ? ', locked' : s.state === 'done' ? ', done' : ''}</span></span>
               </button>
-              {i % 4 === 2 && <Art of={LOTUS} className="lotus" />}
+              {i % 2 === 0 && <Art of={LOTUS} className={i % 4 ? 'lotus' : 'lotus far'} />}
             </li>
           )
         })}
       </ol>
-    </div>
+    </River>
   )
 }

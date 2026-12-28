@@ -2,7 +2,7 @@
 # requires-python = ">=3.10"
 # dependencies = ["genanki"]
 # ///
-"""Builds one Anki deck per lesson from the game's course data."""
+"""Builds Anki decks from the game's course data: one file per lesson, and one per unit with all its lessons."""
 import hashlib
 import json
 import sys
@@ -32,10 +32,10 @@ def deck_id(lesson_id: str) -> int:
 def build(course: dict, audio: Path, out: Path) -> list[Path]:
     if course["sample"]:
         sys.exit("These are the sample lessons. Anki decks are only built from real ones.")
-    files = []
+    files, units = [], {}
     by_id = {i["id"]: i for lesson in course["lessons"] for i in lesson["items"]}
     for lesson in course["lessons"]:
-        deck = genanki.Deck(deck_id(lesson["id"]), f"I Don't Speak Vietnamese::Unit {lesson['unit']}::{lesson['order']} {lesson['title']}")
+        deck = genanki.Deck(deck_id(lesson["id"]), f"LearnSouthernVietnamese::Unit {lesson['unit']}::{lesson['order']} {lesson['title']}")
         media = []
         for item in lesson["items"]:
             sound = ""
@@ -51,13 +51,17 @@ def build(course: dict, audio: Path, out: Path) -> list[Path]:
                 fields=[escape(item["vi"]), escape(item["en"]), sound, escape(". ".join(n for n in notes if n))],
                 guid=genanki.guid_for(item["id"]),
             ))
-        file = out / f"unit-{lesson['unit']}" / f"{lesson['order']}-{lesson['id']}.apkg"
-        file.parent.mkdir(parents=True, exist_ok=True)
-        genanki.Package(deck, media_files=media).write_to_file(file)
-        files.append(file)
+        units.setdefault(f"unit-{lesson['unit']}", []).append((lesson["id"], deck, media))
+    out.mkdir(parents=True, exist_ok=True)
+    for unit, decks in units.items():
+        # The unit file holds the same notes with the same ids, so importing both makes no doubles.
+        for name, group in [(name, [(name, deck, media)]) for name, deck, media in decks] + [(unit, decks)]:
+            file = out / f"{name}.apkg"
+            genanki.Package([d for _, d, _ in group], media_files=[m for _, _, media in group for m in media]).write_to_file(file)
+            files.append(file)
     return files
 
 
 if __name__ == "__main__":
-    made = build(json.loads(Path("src/generated/course.json").read_text("utf-8")), Path("public/audio"), Path("anki"))
-    print(f"Built {len(made)} Anki decks in anki/")
+    made = build(json.loads(Path("src/generated/course.json").read_text("utf-8")), Path("public/audio"), Path("public/anki"))
+    print(f"Built {len(made)} Anki files in public/anki/")

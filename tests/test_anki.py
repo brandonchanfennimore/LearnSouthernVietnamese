@@ -27,7 +27,7 @@ class AnkiTest(unittest.TestCase):
 
     def build(self):
         files = anki.build(self.course, self.dir / "audio", self.dir / "anki")
-        self.assertEqual([f.relative_to(self.dir).as_posix() for f in files], ["anki/unit-1/4-u1-l4.apkg"])
+        self.assertEqual([f.relative_to(self.dir).as_posix() for f in files], ["anki/u1-l4.apkg", "anki/unit-1.apkg"])
         with zipfile.ZipFile(files[0]) as z:
             z.extract("collection.anki2", self.dir)
             media = z.read("media").decode()
@@ -66,7 +66,7 @@ class AnkiTest(unittest.TestCase):
     def test_deck_name(self):
         db, _ = self.build()
         names = [d["name"] for d in json.loads(db.execute("select decks from col").fetchone()[0]).values()]
-        self.assertIn("I Don't Speak Vietnamese::Unit 1::4 Hello and dạ", names)
+        self.assertIn("LearnSouthernVietnamese::Unit 1::4 Hello and dạ", names)
 
     def test_sample_lessons_are_refused(self):
         self.course["sample"] = True

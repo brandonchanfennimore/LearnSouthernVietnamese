@@ -1,17 +1,14 @@
+import { pitchPath, shapeOf } from '../shared/pitch.ts'
 import { syllables } from '../shared/vi.ts'
 import { course } from './course.ts'
 import { Listen } from './Listen.tsx'
-
-/** Saigon pitch from reference/tones.md. High is 3, low is 23, five pixels to a step. */
-const PITCH: Record<string, string> = {
-  ngang: 'M4 8H44', sắc: 'M4 13Q28 12 44 3', huyền: 'M4 13Q24 15 44 23', hỏi: 'M4 18Q18 30 44 8', nặng: 'M4 18Q24 28 44 18',
-}
+import { play } from './play.ts'
 
 /** What the voice does over one word. Ngã is drawn as hỏi, because they are one tone in the South. */
 export const ToneShape = ({ tone, chart = false }: { tone: string; chart?: boolean }) => (
   <svg width={chart ? 96 : 48} height={chart ? 52 : 26} viewBox="0 0 48 26" aria-hidden="true">
     {chart && <path d="M0 3H48M0 13H48M0 23H48" stroke="var(--line)" />}
-    <path d={PITCH[tone.split(' / ')[0].replace('ngã', 'hỏi')]} fill="none" stroke="currentColor" strokeWidth={chart ? 3 : 4} />
+    <path d={pitchPath(shapeOf(tone))} fill="none" stroke="currentColor" strokeWidth={chart ? 3 : 4} />
   </svg>
 )
 
@@ -35,11 +32,20 @@ function Mouth({ vowel }: { vowel: string }) {
   return <svg width="64" height="48" viewBox="0 0 16 12" shapeRendering="crispEdges" aria-hidden="true"><path d={dots(w, h)} fill="var(--bad)" /><path d={dots(iw, ih)} fill="var(--bg)" /></svg>
 }
 
-const clips = new Map(course.lessons.flatMap(l => l.items).filter(i => i.audio).map(i => [i.vi.toLowerCase(), i.audio!]))
+const plain = (s: string) => s.toLowerCase().replace(/[.?!,]+$/, '')
+const recorded = course.lessons.flatMap(l => l.items).filter(i => i.audio).map(i => [plain(i.vi), i.audio!] as const)
+/** A line taught with dạ in front is also found without it. */
+const clips = new Map([...recorded.map(([vi, audio]) => [vi.replace(/^dạ, /, ''), audio] as const), ...recorded])
+
+/** Vietnamese inside a sentence. With a recording it is a button, and the teacher plays it. */
+export function Said({ vi }: { vi: string }) {
+  const audio = clips.get(plain(vi))
+  return audio ? <button type="button" className="tap" lang="vi" aria-label={`Play ${vi}`} onClick={() => void play(audio)}>{vi}</button> : <b lang="vi">{vi}</b>
+}
 
 /** A list row with a drawing in front and a Play button when its last bold word has a recording. Written "- [tone] **má** go up". */
 export function MarkRow({ kind, line, children }: { kind: string; line: string; children: React.ReactNode }) {
-  const words = [...line.matchAll(/\*\*(.+?)\*\*/g)].map(m => m[1]), audio = clips.get(words.at(-1)?.toLowerCase() ?? '')
+  const words = [...line.matchAll(/\*\*(.+?)\*\*/g)].map(m => m[1]), audio = clips.get(plain(words.at(-1) ?? ''))
   return (
     <li>
       {kind === 'tone' && <ToneShape chart tone={syllables(words[0])[0].tone} />}

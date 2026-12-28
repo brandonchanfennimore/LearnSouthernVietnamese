@@ -1,6 +1,8 @@
 import { hash, L, leaf } from './px.ts'
 
 export type PadState = 'done' | 'next' | 'locked'
+/** The colour of open river. */
+export const RIVER = '#15506b'
 const EDGE = '#0b2f3a'
 const LEAF: Record<PadState, [top: string[], side: string, vein: string]> = {
   done: [['#17694f', '#2b9150', '#3ba552'], '#0f4a45', '#62bd4e'],
@@ -36,7 +38,7 @@ export function lotus(): L {
 
 /** One repeating piece of river. */
 export function water(): L {
-  const o = new L(128, 96).rect(0, 0, 128, 96, '#15506b')
+  const o = new L(128, 96).rect(0, 0, 128, 96, RIVER)
   for (let i = 0; i < 46; i++) {
     const w = 4 + Math.floor(hash(i, 3) * 12)
     o.rect(Math.floor(hash(i, 1) * (128 - w)), Math.floor(hash(i, 2) * 96), w, 1, ['#1b5f7b', '#114660', '#237390'][i % 3])

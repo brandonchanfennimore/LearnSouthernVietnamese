@@ -1,23 +1,24 @@
 import { useEffect, useRef } from 'react'
-import { H, mekong, W, type World } from '../art/mekong.ts'
+import { FAR_H, H, mekong, W, type World } from '../art/mekong.ts'
 import { useStill } from './still.ts'
 
 const MAKERS = { mekong }
 export type WorldId = keyof typeof MAKERS
 const made: Partial<Record<WorldId, World>> = {}
 
-export function Scene({ world }: { world: WorldId }) {
+/** far: only the horizon, for joining onto the lesson river. calm: nothing moves, for behind a lesson. */
+export function Scene({ world, far = false, calm = false, className = 'scene' }: { world: WorldId; far?: boolean; calm?: boolean; className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null)
-  const still = useStill()
+  const still = useStill() || calm
   useEffect(() => {
     const w = (made[world] ??= MAKERS[world]())
     const g = ref.current!.getContext('2d')!
     let frame = 20
-    const draw = () => { g.drawImage(w.base, 0, 0); w.anim(g, frame) }
+    const draw = () => { g.drawImage(far ? w.far : w.base, 0, 0); (far ? w.animFar : w.anim)(g, frame) }
     draw()
     if (still) return
     const timer = setInterval(() => { frame++; draw() }, 110)
     return () => clearInterval(timer)
-  }, [world, still])
-  return <canvas ref={ref} width={W} height={H} className="scene" aria-hidden="true" />
+  }, [world, far, still])
+  return <canvas ref={ref} width={W} height={far ? FAR_H : H} className={className} aria-hidden="true" />
 }

@@ -56,5 +56,5 @@ export function effect(name: Effect) {
 /** A tick for every button, unless the button made its own sound or plays a recording. */
 export function clickEffect(e: MouseEvent) {
   const button = e.target instanceof Element ? e.target.closest('button') : null
-  if (button && button.ariaDisabled !== 'true' && !button.closest('.listen') && !effectLeft()) effect('click')
+  if (button && button.ariaDisabled !== 'true' && !button.closest('.listen, .tap') && !effectLeft()) effect('click')
 }

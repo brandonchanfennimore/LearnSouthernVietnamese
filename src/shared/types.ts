@@ -23,6 +23,8 @@ export interface Lesson {
   id: string; unit: number; order: number; title: string; names: string[]
   /** Opens the lesson with a set of tone questions. */
   drill?: 'tones'
+  /** The teacher's first and last words. */
+  hello?: string; bye?: string
   teach: { title: string; body: string }[]
   items: Item[]; handmade: Handmade[]; variants: { vi: string; note: string }[]
 }

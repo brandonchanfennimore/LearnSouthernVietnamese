@@ -1,6 +1,6 @@
 import { hash, L, noise, pick, shade } from './px.ts'
 
-export type Mood = 'idle' | 'good' | 'bad' | 'blink'
+export type Mood = 'idle' | 'good' | 'bad' | 'blink' | 'talk'
 export type TeacherId = 'cas' | 'nghe' | 'hutieu' | 'ti' | 'com' | 'xoai' | 'sau' | 'thanh'
 /** n is the sprite's width and height in pixels. */
 export interface Teacher {
@@ -578,6 +578,8 @@ export const TEACHERS: Record<TeacherId, Teacher> = {
         o.ell(x, 40, 3.4, 3.4, '#2b1b3e')
         o.ell(x, 40, 1.8, 1.8, '#f7d9a0')
         o.set(x, 40, '#2b1b3e')
+        // The tape turns while he talks.
+        if (m === 'talk') { o.set(x - 1, 39, '#2b1b3e'); o.set(x + 1, 41, '#2b1b3e') }
       }
       o.rect(22, 37, 14, 6, '#ffe9c0')
       for (let x = 23; x < 35; x += 3) o.rect(x, 38, 2, 4, x === 29 ? '#e5484d' : '#6b4a7c')
@@ -640,6 +642,7 @@ export const TEACHERS: Record<TeacherId, Teacher> = {
         o.set(26, 30, e)
         o.rect(27, 31, 5, 1, e)
         o.set(32, 30, e)
+        if (m === 'talk') { o.rect(27, 30, 5, 3, e); o.rect(28, 32, 3, 1, '#ff8fa6') }
       }
       return o
     },

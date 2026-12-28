@@ -1,28 +1,36 @@
 ---
 id: u1-l5
 unit: 1
-order: 5
+order: 6
 title: Who am I to you?
 names: []
+hello: "In English you're always I. Not here. Today we work out who you are, and it depends on who's listening."
+bye: "You know who you are at that table now. Go and invite somebody to eat."
 ---
 ## Teach
 ### The word for I keeps changing
-You are the same person, but your word for "I" depends on who is listening.
+You're the same person all day, but your word for "I" depends on who is listening.
 
 - To your wife: **anh**, and she is **em**
 - To her parents: **con**, and they are **mẹ** and **cha**
 ### It flips when they talk
-When your wife says **anh**, she means you. When her mother says **con**, she means you.
+Now turn the tape over. When your wife says **anh**, she means you. When her mother says **con**, she means you.
 
 So **Con ăn cơm chưa?** from her mother asks if you have eaten.
 ### Calling somebody
 Put **ơi** after the person: **Em ơi! Mẹ ơi!**
 ### Soft endings
+These tiny words at the end carry the mood.
+
 - **nha** makes it friendly: **Anh đi nha.** I'm off, okay?
 - **hả** checks something with your wife: **Em ăn rồi hả?** Oh, you ate already?
 - **phải không** asks "is that right?" and is safe with everybody.
 ### Inviting people to eat
-Say **mời**, then the person, then the food or drink. Before a family meal, invite her parents first: **Con mời cha mẹ ăn cơm.**
+Do this and her parents will notice. Say **mời**, then the person, then the food or drink. Before a family meal, invite her parents first: **Con mời cha mẹ ăn cơm.**
+### One sound: TH
+Hold your hand in front of your mouth for this one. **TH** is not the sound in "thing". It is a "t" with a puff of air after it: **thích**, **thương**.
+
+A plain **t**, as in **tiếng Việt**, has almost no air.
 
 ## Words
 | id | vietnamese | english | say | to | accept | sources | checked |

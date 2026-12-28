@@ -25,14 +25,17 @@ export function CourseMap({ progress, go }: { progress: Progress; go: (s: Screen
             : next ? <button className="btn" onClick={() => go({ at: 'lesson', id: next.id })}>{progress.lessons.length ? 'Continue' : 'Start'}: {next.title}</button>
               : <p>You have finished everything so far.</p>}
         </div>
-        <div className="guide"><Sprite who={here.teacher} box={180} /></div>
+        <div className="guide"><Sprite who={here.teacher} box={240} /></div>
       </section>
-      {progress.lessons.length > 0 && <>
-        <h2>Review</h2>
-        {due.length ? <div className="review"><p>{due.length === 1 ? '1 word or sentence is' : `${due.length} words and sentences are`} due today.</p><button className="btn second" onClick={() => go({ at: 'practice', ids: due, back: { at: 'map' } })}>Practise</button></div>
-          : <p className="dim">Nothing to review today.</p>}
-        {listenable(progress, course).length > 0 && <><h2>Listen</h2><div className="review"><p>Hear what you have learned while you do something else.</p><button className="btn second" onClick={() => go({ at: 'listen' })}>Listen hands-free</button></div></>}
-      </>}
+      <div className="page">
+      {progress.lessons.length > 0 && <div className="today">
+        <section>
+          <h2>Review</h2>
+          {due.length ? <><p>{due.length === 1 ? '1 word or sentence is' : `${due.length} words and sentences are`} due today.</p><button className="btn second" onClick={() => go({ at: 'practice', ids: due, back: { at: 'map' } })}>Practice</button></>
+            : <p className="dim">Nothing to review today.</p>}
+        </section>
+        {listenable(progress, course).length > 0 && <section><h2>Listen</h2><p>Hear what you have learned while you do something else.</p><button className="btn second" onClick={() => go({ at: 'listen' })}>Listen hands-free</button></section>}
+      </div>}
       <h2>Units</h2>
       <ul className="units">
         {UNITS.map(u => {
@@ -46,13 +49,14 @@ export function CourseMap({ progress, go }: { progress: Progress; go: (s: Screen
                 <span className="px big">{u.n}. {u.title}</span>
                 <span className="dim">{u.name}, {TEACHERS[u.teacher].what.toLowerCase()}</span>
                 <span className={progress.bosses.includes(u.n) ? 'good' : 'dim'}>
-                  {!open ? 'Locked' : progress.bosses.includes(u.n) ? 'Beaten' : `${done} of ${lessons.length} lessons`}
+                  {!lessons.length ? 'Coming later' : !open ? 'Locked' : progress.bosses.includes(u.n) ? 'Beaten' : `${done} of ${lessons.length} lessons`}
                 </span>
               </button>
             </li>
           )
         })}
       </ul>
+      </div>
     </>
   )
 }

@@ -38,10 +38,10 @@ export function shuffle<T>(list: readonly T[], rng: Rng): T[] {
 const bare = (w: string) => w.replace(/[^\p{L}\p{M}\p{N}]/gu, '')
 const same = (a: string, b: string) => checkAnswer(a, b).ok
 /** Dad and Father are different words in Vietnamese, but as answers to "what does it mean" they are the same. */
-const gist = (en: string) => en.toLowerCase().replace(/\bmom\b/g, 'mother').replace(/\bdad\b/g, 'father')
+export const gist = (en: string) => en.toLowerCase().replace(/\bmom\b/g, 'mother').replace(/\bdad\b/g, 'father')
 const before = (a: Lesson, b: Lesson) => a.unit < b.unit || (a.unit === b.unit && a.order < b.order)
 
-function likeness(a: string, b: string): number {
+export function likeness(a: string, b: string): number {
   const x = syllables(a), y = syllables(b)
   if (x.length !== y.length) return 0
   return x.reduce((n, s, i) => {
@@ -233,10 +233,15 @@ const find = (course: Course, id: string) => {
   return l
 }
 
+/** A lesson with no new words, such as the typing one, practises earlier words instead. */
+const borrowed = (course: Course, lesson: Lesson): Item[] => lesson.items.some(i => i.kind === 'word') ? []
+  : course.lessons.filter(l => before(l, lesson)).flatMap(l => l.items).filter(i => i.kind === 'word')
+
 export function possibleTypes(course: Course, lessonId: string): QType[] {
   const lesson = find(course, lessonId), c = contextFor(course, lesson, () => 0.5)
-  const types = new Set<QType>(makersFor(c).filter(([, make]) => lesson.items.some(i => make(i, c))).map(([t]) => t))
-  if (makeMatch(lesson.items.filter(i => i.kind === 'word'), c.rng)) types.add('match')
+  const items = [...lesson.items, ...borrowed(course, lesson)]
+  const types = new Set<QType>(makersFor(c).filter(([, make]) => items.some(i => make(i, c))).map(([t]) => t))
+  if (makeMatch(items.filter(i => i.kind === 'word'), c.rng)) types.add('match')
   for (const q of lesson.handmade) if (c.typing || !TYPED.includes(q.type)) types.add(q.type)
   return [...types]
 }
@@ -282,7 +287,8 @@ export function buildLesson(course: Course, lessonId: string, due: string[], rng
   const lesson = find(course, lessonId), c = contextFor(course, lesson, rng)
   const earlier = course.lessons.filter(l => before(l, lesson)).flatMap(l => l.items)
   const review = due.map(id => earlier.find(i => i.id === id)).filter(i => !!i).slice(0, 3)
-  const items = [...lesson.items, ...review]
+  const old = shuffle(borrowed(course, lesson).filter(i => !review.includes(i)), rng).slice(0, 6)
+  const items = [...lesson.items, ...review, ...old]
   if (lesson.drill) return [...toneDrill(course, lesson, rng), ...arrange(fill({ ...c, not: ['tone-catch'] }, items, lesson.handmade, 12, 14), rng)]
   const pairs = tonePairs(c, lesson)
   return arrange([...pairs, ...fill({ ...c, not: ['tone-pair'] }, items, lesson.handmade, 15 - pairs.length, 17)], rng)
@@ -298,7 +304,9 @@ export function buildBoss(course: Course, unit: number, rng: Rng): Question[] {
   const out: Question[] = [], keys = new Set<string>()
   const add = (q: Question | null) => { if (q && !keys.has(q.key) && out.length < 20) { keys.add(q.key); out.push(q) } }
   for (const [n, i] of grammar.slice(0, 6).entries()) add(MAKERS[(['tiles', 'blank-type', 'blank-pick'] as const)[n % 3]]!(i, c))
-  for (const l of lessons) for (const q of fill(c, shuffle(l.items, rng).slice(0, 4), shuffle(l.handmade, rng).slice(0, 2), 0, 6)) add(q)
+  // One from each lesson in turn, so the last lessons get their share of the 20.
+  const sets = lessons.map(l => shuffle(fill(c, shuffle(l.items, rng).slice(0, 4), shuffle(l.handmade, rng).slice(0, 2), 0, 6), rng))
+  for (let n = 0; n < 6; n++) for (const set of sets) add(set[n] ?? null)
   for (let tries = 0; out.length < 20 && tries < 20; tries++)
     for (const q of shuffle(fill(c, shuffle(items, rng).slice(0, 6), [], 10, 12), rng)) add(q)
   return arrange(out, rng)

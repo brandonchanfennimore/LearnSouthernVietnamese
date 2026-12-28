@@ -222,3 +222,25 @@ test('two-word tones start in the typing lessons, with one right answer out of f
     }
   })
 })
+test('a lesson with no new words asks about six earlier ones, and still covers its own sentences', () => {
+  const c = sampleCourse(), l = c.lessons[1], earlier = c.lessons[0].items.filter(i => i.kind === 'word').map(i => i.id)
+  l.items = l.items.filter(i => i.kind === 'sentence')
+  every(c, l.id, (qs, s) => {
+    const used = new Set(qs.flatMap(q => q.itemIds))
+    assert.ok(earlier.filter(id => used.has(id)).length >= Math.min(6, earlier.length), `seed ${s}`)
+    for (const i of l.items) assert.ok(used.has(i.id), `seed ${s}: ${i.id} never asked`)
+  })
+  assert.ok(possibleTypes(c, l.id).includes('match'))
+})
+test('a boss of seven lessons asks about every one of them', () => {
+  const c = sampleCourse(), [first] = c.lessons
+  for (let n = 2; n <= 7; n++) {
+    const id = `u1-x${n}`
+    c.lessons.push({ ...first, id, order: n + 2, handmade: [], items: first.items.map(i => ({ ...i, id: `${i.id}-x${n}`, lesson: id, en: `${i.en} ${n}` })) })
+  }
+  const lessonOf = new Map(c.lessons.flatMap(l => l.items.map(i => [i.id, l.id])))
+  for (let s = 1; s <= 50; s++) {
+    const asked = new Set(buildBoss(c, 1, seeded(s)).flatMap(q => q.itemIds.map(id => lessonOf.get(id))))
+    for (const l of c.lessons) assert.ok(asked.has(l.id), `seed ${s}: nothing from ${l.id}`)
+  }
+})

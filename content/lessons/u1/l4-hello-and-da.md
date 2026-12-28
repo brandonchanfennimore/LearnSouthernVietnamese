@@ -1,13 +1,15 @@
 ---
 id: u1-l4
 unit: 1
-order: 4
+order: 5
 title: Hello and dạ
 names: []
+hello: "Today you meet the parents. One small word, dạ, does most of the work, so listen for it on every tape."
+bye: "Hello, thank you, sorry, and dạ in front of all of it. You're ready to walk in the door."
 ---
 ## Teach
 ### Hello is a small sentence
-Say who you are, then **chào**, then who they are.
+There's no single word for hello that fits everybody. Say who you are, then **chào**, then who they are.
 
 - **Con chào mẹ.** Hello, to her mother.
 - **Con chào cha.** Hello, to her father.
@@ -16,16 +18,22 @@ It also works as a goodbye.
 ### With her parents you are con
 **Con** means child. It is your word for "I" with her parents, and their word for you.
 ### Start with dạ
-**Dạ** at the front makes a sentence polite. It also shows that you are listening.
+If you keep one thing from me today, keep this. **Dạ** at the front makes a sentence polite. It also shows that you are listening.
 
 **Không** on its own sounds rude to somebody older. Say **dạ không**.
 ### Ừ is only for going down
 **Ừ** is the relaxed yes. An older person can say it to a younger one. You can say it to your wife. Never say it to her parents.
 ### Thank you and sorry
+Learn each one with its answer, because you'll need both sides.
+
 - **Cảm ơn**, and the answer **không có gì**: it's nothing.
 - **Xin lỗi** for a mistake, and the answer **không sao**: it's okay.
 
-Do not use **xin lỗi** to comfort somebody after a death.
+One warning: do not use **xin lỗi** to comfort somebody after a death.
+### Two sounds: CH and GI
+Say these after me. **CH** is like "ch" in "chicken", with very little air: **chào**, **cha**, **chị**.
+
+**GI** is the same "y" sound as in **dạ**. So **không có gì** ends in "yee".
 
 ## Words
 | id | vietnamese | english | say | to | accept | sources | checked |

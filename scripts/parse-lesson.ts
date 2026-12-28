@@ -93,6 +93,7 @@ export function parseLesson(source: string, file: string): Lesson {
   return {
     id, unit: Number(settings.unit), order: Number(settings.order), title: String(settings.title),
     names: (settings.names as string[] | undefined) ?? [],
+    ...(settings.hello != null && { hello: String(settings.hello) }), ...(settings.bye != null && { bye: String(settings.bye) }),
     ...(settings.drill === 'tones' && { drill: 'tones' as const }),
     teach: section('teach').text.split(/^### /m).slice(1).map(card => {
       const [title, ...rest] = card.split('\n')

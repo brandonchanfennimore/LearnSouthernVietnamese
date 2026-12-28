@@ -25,6 +25,8 @@ The package writes sounds the Northern way (*dạ* with a "z"), so the accent co
 
 *Màu* and *mào* still differ in most of the voices. Not measured: the ends of *bánh* and *bún*, and *qu*. Those need ears.
 
+On 2026-12-28 Kim Thanh said 15 more lines, for lessons 3 and 7 (`--new`). **Nobody has checked these by ear yet.** They are in `downloads/voice-trial/check-new.html`. The single words were picked by pitch: *lại* and *chậm* stay low with a small bounce, *hiểu* dips and rises, *giúp* rises.
+
 ## Kim Thanh, closer up
 
 Five tries of all 48 unit 1 words, beside the YouTube clips:

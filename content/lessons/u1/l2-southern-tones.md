@@ -5,16 +5,20 @@ order: 2
 title: Southern tones
 drill: tones
 names: []
+hello: "Today is all ear training. I play a word, you tell me what the voice did. It feels hard for a few minutes, and then it clicks."
+bye: "Five tones, and you can hear them. Mix them up tomorrow and it still counts as progress."
 ---
 ## Teach
 ### The tone is part of the word
-Change the tone and you change the word.
+Change the tone and you change the word. Play these four and listen to what moves.
 
 - [tone] **ba** level: dad
 - [tone] **bà** falling: grandmother
 - [tone] **má** rising: mom
 - [tone] **mà** falling: but
 ### Three easy ones
+Start with these. Hum the line first, then say the word.
+
 - [tone] **ba** no mark: stay level, a little high
 - [tone] **má** go up
 - [tone] **bà** fall a little and stay low. Do not start too high
@@ -24,13 +28,15 @@ The hook in **hỏi** and the wave in **Mỹ** are the same tone in the South. D
 - [tone] **hỏi** to ask
 - [tone] **Mỹ** America
 
-You never have to hear the difference. You do have to spell it.
+So I'll never ask you to hear the difference. You do have to spell it.
 ### The heavy one
 The dot under **mẹ** means go very low, with a small bounce at the end. It is not a hard stop.
 
 - [tone] **mẹ** very low
 - [tone] **hỏi** also dips, but climbs back up high
 ### Already, or not yet
+Two little words you'll use at every meal.
+
 **Rồi** at the end means it is done. **Chưa** at the end asks if it is done yet.
 
 - **Mẹ ăn cơm chưa?** Have you eaten yet?

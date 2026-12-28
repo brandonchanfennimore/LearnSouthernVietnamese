@@ -7,8 +7,8 @@ import { Listen } from './Listen.tsx'
 import { effect } from './sfx.ts'
 import { Talk } from './Talk.tsx'
 
-export function Results({ title, who, mood = 'good', lost = false, before, after, missed, heard = [], children }: {
-  title: string; who: TeacherId; mood?: 'good' | 'bad'; lost?: boolean; before: Progress; after: Progress; missed: string[]; heard?: { vi: string; note: string }[]; children: ReactNode
+export function Results({ title, who, mood = 'good', lost = false, says, before, after, missed, heard = [], children }: {
+  title: string; who: TeacherId; mood?: 'good' | 'bad'; lost?: boolean; says?: string; before: Progress; after: Progress; missed: string[]; heard?: { vi: string; note: string }[]; children: ReactNode
 }) {
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => {
@@ -18,8 +18,9 @@ export function Results({ title, who, mood = 'good', lost = false, before, after
   const gained = after.xp - before.xp, words = missed.map(itemOf).filter(i => !!i)
   return (
     <div className="narrow">
-      <Talk who={who} mood={mood}>
+      <Talk who={who} mood={mood} says={title}>
           <h1 ref={heading} tabIndex={-1} className="plain-focus">{title}</h1>
+          {says && <p className="speech">{says}</p>}
           <p className="px big">{gained > 0 && `+${gained} XP, `}{after.streak.count} day streak</p>
           {level(after.xp) > level(before.xp) && <p className="px big good">You reached level {level(after.xp)}</p>}
       {words.length > 0 && (

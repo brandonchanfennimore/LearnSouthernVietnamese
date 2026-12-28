@@ -6,7 +6,7 @@ import { Listen } from '../Listen.tsx'
 import { noteFor } from '../play.ts'
 import type { QuestionProps } from './props.ts'
 
-const LEGEND = [['aw', 'ă'], ['aa', 'â'], ['ee', 'ê'], ['oo', 'ô'], ['ow', 'ơ'], ['uw', 'ư'], ['dd', 'đ'], ['s', 'sắc'], ['f', 'huyền'], ['r', 'hỏi'], ['x', 'ngã'], ['j', 'nặng']]
+export const LEGEND = [['aw', 'ă'], ['aa', 'â'], ['ee', 'ê'], ['oo', 'ô'], ['ow', 'ơ'], ['uw', 'ư'], ['dd', 'đ'], ['s', 'sắc'], ['f', 'huyền'], ['r', 'hỏi'], ['x', 'ngã'], ['j', 'nặng']]
 
 export function TypeAnswer({ q, phase, onAnswer, onSkip }: QuestionProps) {
   const [text, setText] = useState('')

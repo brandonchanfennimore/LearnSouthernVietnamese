@@ -17,7 +17,7 @@ export function Settings({ open, onClose, progress, update, sound, setSound }: {
   const exportFile = () => {
     const a = document.createElement('a')
     a.href = URL.createObjectURL(new Blob([JSON.stringify(progress, null, 1)], { type: 'application/json' }))
-    a.download = 'idontspeakvietnamese-progress.json'
+    a.download = 'LearnSouthernVietnamese-progress.json'
     a.click()
     setTimeout(() => URL.revokeObjectURL(a.href), 1000)
     setNote('Progress exported to your downloads folder.')

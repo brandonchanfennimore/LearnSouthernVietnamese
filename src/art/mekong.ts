@@ -1,13 +1,19 @@
+import { RIVER } from './path.ts'
 import { hash, L, leaf, noise, pick, shade } from './px.ts'
 
 /** A still background plus what moves over it. frame goes up by one per tick. */
 export interface World {
   base: HTMLCanvasElement
+  /** Sky, trees and open water only. Its bottom row is the colour of the lesson river, so the two join. */
+  far: HTMLCanvasElement
   anim(g: CanvasRenderingContext2D, frame: number): void
+  animFar(g: CanvasRenderingContext2D, frame: number): void
 }
 export const W = 480,
   H = 210
-const NIGHT = '#050816'
+export const FAR_H = 160
+/** The page colour, so the grass at the bottom of the scene runs into the page. */
+const NIGHT = '#0c1738'
 function cumulus(l: L, cx: number, base: number, w: number, h: number, ramp: string[], s: number) {
   const cs: number[][] = []
   for (let i = 0; i < w / 5; i++) {
@@ -110,7 +116,7 @@ function person(l: L, x: number, y: number, shirt: string, pose = 0) {
     l.line(x + 2, y - 10, x + 7, y - 8, '#d9956a')
   }
 }
-function boat(w: number, cargo: boolean, col: string[]) {
+export function boat(w: number, cargo: boolean, col: string[]) {
   // floating market boat with painted prow eyes
   const o = new L(w + 20, 60),
     b = 46
@@ -343,6 +349,27 @@ function bottomGrass(l: L) {
   }
 }
 
+/** Four birds crossing the sky. */
+function birds(g: CanvasRenderingContext2D, f: number) {
+  for (let i = 0; i < 4; i++) {
+    const x = (((f * 0.8 + i * 17) % 560) - 40) | 0,
+      y = 44 + i * 6 - (i % 2) * 9 + Math.round(Math.sin(f / 9 + i)),
+      u = Math.floor(f / 3 + i) % 2
+    g.fillStyle = '#fff'
+    g.fillRect(x, y, 4, 1)
+    g.fillRect(x + 4, y - 1, 2, 1)
+    if (u) {
+      g.fillRect(x, y - 2, 1, 2)
+      g.fillRect(x + 2, y - 3, 1, 3)
+    } else {
+      g.fillRect(x, y + 1, 1, 1)
+      g.fillRect(x + 2, y + 1, 1, 2)
+    }
+    g.fillStyle = '#f5a43c'
+    g.fillRect(x + 6, y - 1, 1, 1)
+  }
+}
+
 export function mekong(): World {
   const l = new L(W, H),
     HZ = 108,
@@ -415,6 +442,12 @@ export function mekong(): World {
     l.rect(x + 4, HZ + 4, 6, 3, '#c08a48')
     l.rect(x + 3, HZ + 10, 9, 1, '#176074')
   }
+  const far = new L(W, FAR_H), deep = [RIVER, RIVER, '#1b5f7b', '#18698c', '#1f84a0', '#2ba0b1']
+  for (let y = 0; y < FAR_H; y++)
+    for (let x = 0; x < W; x++) {
+      const d = (y - HZ - 13) / (FAR_H - HZ - 16)
+      far.set(x, y, d < 0 ? l.p[y * W + x] : pick(deep, 0.8 - d * 0.85 + (noise(x / (9 + d * 20), y / 1.4, 11) - 0.5) * 0.4 * (1 - d)))
+    }
   stiltHouse(l, 300, 146)
   // jetty from the left bank, with fish trap, jar and lantern
   const br = new L(W, H)
@@ -494,6 +527,8 @@ export function mekong(): World {
     b2 = boat(44, false, ['#3b2b45', '#6b4438', '#a8703e']).canvas()
   return {
     base,
+    far: far.canvas(),
+    animFar: birds,
     anim(g, f) {
       const k = Math.floor(f / 5) % 2
       g.drawImage(b1, 152, 114 + k)
@@ -503,23 +538,7 @@ export function mekong(): World {
         if ((i + Math.floor(f / 3)) % 5) continue
         g.fillRect((100 + hash(i, 1, 77) * 290) | 0, (122 + hash(i, 2, 77) * 54) | 0, (3 + hash(i, 3, 77) * 4) | 0, 1)
       }
-      for (let i = 0; i < 4; i++) {
-        const x = (((f * 0.8 + i * 17) % 560) - 40) | 0,
-          y = 44 + i * 6 - (i % 2) * 9 + Math.round(Math.sin(f / 9 + i)),
-          u = Math.floor(f / 3 + i) % 2
-        g.fillStyle = '#fff'
-        g.fillRect(x, y, 4, 1)
-        g.fillRect(x + 4, y - 1, 2, 1)
-        if (u) {
-          g.fillRect(x, y - 2, 1, 2)
-          g.fillRect(x + 2, y - 3, 1, 3)
-        } else {
-          g.fillRect(x, y + 1, 1, 1)
-          g.fillRect(x + 2, y + 1, 1, 2)
-        }
-        g.fillStyle = '#f5a43c'
-        g.fillRect(x + 6, y - 1, 1, 1)
-      }
+      birds(g, f)
       for (let i = 0; i < 7; i++) {
         const q = (f / 2 + i * 6) % 42
         g.fillStyle = q < 16 ? '#e9f6f8' : '#c6e8f0'

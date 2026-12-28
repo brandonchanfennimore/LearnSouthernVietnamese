@@ -7,6 +7,8 @@ export interface Progress {
   version: 1; lessons: string[]; bosses: number[]; xp: number
   streak: { count: number; last: string }
   strength: Record<string, Strength>
+  /** Best score in each game, by unit and game, such as "1-hop". */
+  best?: Record<string, number>
 }
 
 export const empty = (): Progress => ({ version: 1, lessons: [], bosses: [], xp: 0, streak: { count: 0, last: '' }, strength: {} })
@@ -27,6 +29,13 @@ export function finishLesson(p: Progress, lessonId: string, s: Session, day: str
 }
 
 export const finishPractice = (p: Progress, s: Session, day: string): Progress => played(p, s.clean, s.missed, day)
+
+/** Flashcards and games can be played over and over, so a right answer only counts for words that are new or due. A miss always counts. */
+export function finishExtra(p: Progress, clean: string[], missed: string[], day: string): Progress {
+  return played(p, clean.filter(id => !p.strength[id] || p.strength[id].due <= day), missed, day)
+}
+export const setBest = (p: Progress, game: string, score: number): Progress =>
+  score > (p.best?.[game] ?? 0) ? { ...p, best: { ...p.best, [game]: score } } : p
 
 export function finishBoss(p: Progress, unit: number, b: Boss, day: string): Progress {
   const after = played(p, [], b.missed, day)
@@ -66,6 +75,7 @@ export function parseImport(text: string): Progress | null {
   if (!Array.isArray(p.bosses) || !p.bosses.every(isCount)) return null
   if (!isObject(p.streak) || !isCount(p.streak.count) || !(p.streak.last === '' || isDay(p.streak.last))) return null
   if (!isObject(p.strength) || !Object.values(p.strength).every(s => isObject(s) && isCount(s.box) && s.box <= 5 && isDay(s.due))) return null
+  if (p.best !== undefined && !(isObject(p.best) && Object.values(p.best).every(isCount))) return null
   return p as unknown as Progress
 }
 

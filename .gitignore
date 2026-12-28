@@ -3,6 +3,7 @@ dist/
 .superpowers/
 src/generated/
 anki/
+public/anki/
 downloads/
 public/audio/clips/
 .DS_Store

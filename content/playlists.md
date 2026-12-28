@@ -17,7 +17,7 @@ Every video in the three playlists, and what we did with it.
 | [Vietnamese lesson 4, asking & giving directions (southern accent) HD](https://www.youtube.com/watch?v=V-iPgAYfaxI) | No captions |
 | [Vietnamese lesson 5, emergencies (southern accent)](https://www.youtube.com/watch?v=SiCnYIZiebw) | Read |
 | [Vietnamese Lesson 6, Alphabet, Tones, Word Structures and Pronunciation (Southern Accent)](https://www.youtube.com/watch?v=AgUyAqE5OTA) | Notes: [ll-alphabet-tones](sources/ll-alphabet-tones.md) |
-| [Vietnamese Lesson 7, Numbers, Count to 1 Trillion (Southern Accent)](https://www.youtube.com/watch?v=O6xRbFYAQdk) | Read |
+| [Vietnamese Lesson 7, Numbers, Count to 1 Trillion (Southern Accent)](https://www.youtube.com/watch?v=O6xRbFYAQdk) | Notes: [ll-numbers](sources/ll-numbers.md) |
 | [Vietnamese Lesson 8, Adjective + quá (Southern Accent)](https://www.youtube.com/watch?v=dfs9ya7cJtU) | Read |
 | [Vietnamese lesson 1 review & explained (Southern accent)](https://www.youtube.com/watch?v=FvfHeeF5Wt4) | Notes: [ll-greetings-explained](sources/ll-greetings-explained.md) |
 | [Vietnamese lesson 9,  the cultural aspects of the Vietnamese language (southern accent)](https://www.youtube.com/watch?v=mH6SaEfZ3FI) | Notes: [ll-address](sources/ll-address.md) |
@@ -83,13 +83,13 @@ Every video in the three playlists, and what we did with it.
 | [HOW TO PRONOUNCE VIETNAMESE DIPHTHONGS ENDING WITH U/O](https://www.youtube.com/watch?v=fLj4-oufzws) | Notes: [svff-ends-in-u](sources/svff-ends-in-u.md) |
 | [TWO VIETNAMESE TONES CONFUSE  MOST VIETNAMESE LEARNERS: HUYỀN - HỎI / PRONUNCIATION](https://www.youtube.com/watch?v=XKm9Zs4kY4A) | No captions |
 | [HOW TO PRONOUNCE : IA ƯA UA  (DIPHTHONGS) IN VIETNAMESE (LEARN VIETNAMESE WITH SVFF)](https://www.youtube.com/watch?v=NeFH0JMT4oU) | Read |
-| [HOW TO PRONOUNCE "KH" AS IN KHỎE (Learn Vietnamese With SVFF)](https://www.youtube.com/watch?v=MFSKHcDHA-E) | Read |
+| [HOW TO PRONOUNCE "KH" AS IN KHỎE (Learn Vietnamese With SVFF)](https://www.youtube.com/watch?v=MFSKHcDHA-E) | Notes: [svff-kh](sources/svff-kh.md) |
 | [HOW TO PRONOUNCE R CONSONANT - SOUTHERN VIETNAMESE](https://www.youtube.com/watch?v=Pea89aaxgMU) | Notes: [svff-r](sources/svff-r.md) |
 | [HOW TO PRONOUNCE "BANH MI" CORRECTLY IN SAIGON DIALECT - Learn Southern Vietnamese](https://www.youtube.com/watch?v=dEwBS2MAHOY) | Notes: [svff-banh-mi](sources/svff-banh-mi.md) |
 | [V SOUND IN SOUTHERN DIALECT  - VIETNAM OR DIETNAM - - LEARN VIETNAMESE WITH SVFF](https://www.youtube.com/watch?v=fs30DYdfL1E) | Notes: [svff-v](sources/svff-v.md) |
 | [How to Pronounce Đ and T consonants - Southern Vietnamese Accent](https://www.youtube.com/watch?v=zn7_E2GEG44) | No captions |
 | [HOW TO PRONOUNCE "PHUC" IN VIETNAMESE](https://www.youtube.com/watch?v=GV_n4aDs6qo) | Read |
-| [Vietnamese : How to Pronounce T and TH consonants - Southern Accent](https://www.youtube.com/watch?v=dUbGqjS7AL4) | Read |
+| [Vietnamese : How to Pronounce T and TH consonants - Southern Accent](https://www.youtube.com/watch?v=dUbGqjS7AL4) | Notes: [svff-t-th](sources/svff-t-th.md) |
 | [HOW TO PRONOUNCE "PHO" PHỞ CORRECTLY IN SAIGON DIALECT - Learn Southern Vietnamese](https://www.youtube.com/watch?v=J5uNyrGC3EE) | Read |
 | [Pronunciation # 10: Final Consonant NH Saigonese Dialect  (Learn Vietnamese With SVFF)](https://www.youtube.com/watch?v=ecy9_-QXO0w) | Notes: [svff-final-nh](sources/svff-final-nh.md) |
 | [Pronunciation #9 : E Ê (Learn Vietnamese With SVFF)](https://www.youtube.com/watch?v=N-gA_LOoxN8) | Notes: [svff-e-eh](sources/svff-e-eh.md) |

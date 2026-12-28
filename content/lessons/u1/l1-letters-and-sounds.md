@@ -4,15 +4,17 @@ unit: 1
 order: 1
 title: Letters and sounds
 names: []
+hello: "I'm Cát-sét, and I'm a cassette player, so I teach with tapes. I'll play you people from Saigon, and you say it back to me. First, what all those little marks are for."
+bye: "Ten words, and you can already say that Dad is at home. Next time we train your ear."
 ---
 ## Teach
 ### Two kinds of marks
-Vietnamese puts two kinds of marks on its letters.
+Those marks scare everybody at first. There are only two kinds.
 
 - **Tone marks** change how your voice moves.
 - **Vowel marks** change the sound of the letter.
 
-A word can have both. Watch **phở** being built:
+A word can have both. Watch me build **phở**:
 
 - **pho** plain letters
 - **phơ** the little horn makes a new vowel
@@ -20,7 +22,7 @@ A word can have both. Watch **phở** being built:
 ### Tone marks
 A different mark makes a different word. **Ba** is dad, but **bà** is grandmother.
 
-The line shows your voice, from high to low.
+I drew what your voice does, from high to low. Play each one and hum along.
 
 - [tone] **ba** no mark: stay level
 - [tone] **má** go up
@@ -29,9 +31,9 @@ The line shows your voice, from high to low.
 - [tone] **Mỹ** in the South, the same tone as ở
 - [tone] **dạ** go very low
 
-Do not memorize these yet. Lesson 2 practices them.
+Don't memorize these yet. We'll drill them together in lesson 2.
 ### Vowel marks
-These work like extra letters. The English sounds are only close.
+Think of these as extra letters. Copy the lips I drew. The English sounds are only close.
 
 - [mouth] **ă** a short "ah", as in **ăn**
 - [mouth] **â** a short "uh"
@@ -40,11 +42,11 @@ These work like extra letters. The English sounds are only close.
 - [mouth] **ơ** a longer "uh", as in **ở**
 - [mouth] **ư** say "oo" with a smile, as in **ừ**
 ### Two kinds of D
-**Dạ** starts with a plain d. In the South that is a "y" sound: "yah".
+This one catches everybody. **Dạ** starts with a plain d. In the South that is a "y" sound: "yah".
 
 **Đi** starts with a crossed đ. That one is close to an English "d": "dee".
 ### Endings move to the back
-Many words that end in **n** sound like they end in "ng". **Ăn**, to eat, sounds like "ang".
+Listen for this on my tapes. Many words that end in **n** sound like they end in "ng". **Ăn**, to eat, sounds like "ang".
 
 **Cơm** ends in m, so it closes the lips like in English.
 ### NH is one sound
@@ -54,9 +56,9 @@ At the end of a word it is different. **Bánh** ends in a short, clean "n".
 ### Dad and mom
 **Ba** is dad and **má** is mom. Southerners also use them together: **ba má** means parents.
 
-Your wife's family says **cha** and **mẹ**. You will learn those soon.
+Your wife's family says **cha** and **mẹ**. We'll get to those soon.
 ### Your first sentences
-Say who, then what they do. The verb never changes.
+Now put words together. Say who, then what they do. The verb never changes, so you can stop worrying about that.
 
 - **Má ăn cơm.** Mom eats.
 - **Ba ở nhà.** Dad is at home.

@@ -68,7 +68,7 @@ Saigon speech is the standard, chosen by the owner. Mekong Delta differences go 
 
 ### Units
 
-Each unit has about 5 lessons and a boss. Each unit has its own teacher, who becomes its boss, and its own world.
+Each unit has about 5 to 7 lessons and a boss. Each unit has its own teacher, who becomes its boss, and its own world.
 
 | Unit | Teacher | World |
 |---|---|---|
@@ -81,14 +81,33 @@ Each unit has about 5 lessons and a boss. Each unit has its own teacher, who bec
 | 7. Work, weekend, telling stories | Sáu Sấu, crocodile ferryman | Floating market at dusk |
 | 8. Visits, Tết, celebrations | Thanh, dragon fruit | Tết flower street with yellow *mai* |
 
+### What each unit must cover (call)
+
+Added 2026-12-28 after the [lesson plan audit](../../lesson-plan-audit.md). Topics alone let grammar and numbers slip through. A unit is not finished until its row is taught. Words and patterns still need a Southern source before a lesson uses them.
+
+| Unit | Grammar | Numbers and question words |
+|---|---|---|
+| 1 | Word order, *rồi*, *chưa*, *không*, *được không*, *lắm*, *là*, *mời*, verb + *lại* | *gì*, *đâu* |
+| 2 | Belonging (*của*, or nothing: *nhà em*), *có* for have, *này* and *đó*, *người* for counting people, *với* | 1 to 10, ages (*mấy tuổi*), *ai*, *mấy* |
+| 3 | Counting words for food (*cái, con, tô, ly, chén*), *muốn*, *cho* + person + food, *quá* and *lắm*, *thêm* | 11 to 99, prices with *ngàn*, *bao nhiêu* |
+| 4 | Time first in the sentence, *đang*, *sẽ*, *trước* and *sau*, *từ ... tới* | Clock time, days, dates, *mấy giờ*, *khi nào* |
+| 5 | Asking a favour (*giúp*, *dùm*), *đừng*, *để*, where things are (*trên, dưới, trong*) | *ở đâu* with places in the house |
+| 6 | *bị* and *được*, *thấy* + feeling, *nên*, *hơn* | *sao*, *làm sao* |
+| 7 | *đã* and *rồi*, *từng*, *vì* and *nên*, *khi*, *mà* for joining | *tại sao*, *bao lâu* |
+| 8 | Wishes with *chúc*, *nếu ... thì*, *cho* meaning for, politer *dạ* replies | Years, lucky money, *bao nhiêu tuổi* |
+
+Each lesson after the first three also has one short card on a sound that has not been taught yet.
+
 ### Unit 1 lessons (call)
 
 1. Letters and sounds, taught through a few real words such as *dạ*, *ba*, *má* and *cơm*
 2. Southern tones
-3. Typing with Telex
-4. Hello and *dạ*
-5. Who am I to you? (*anh, em, con, mẹ, cha*)
-6. Boss: Cát-sét
+3. Typing with Telex, using only words from lessons 1 and 2
+4. Do you want some? (*không*, *thích*, *lắm*, *được không*)
+5. Hello and *dạ*
+6. Who am I to you? (*anh, em, con, mẹ, cha*)
+7. What's your name? Names, *gì*, *đâu*, and what to say when you are lost
+8. Boss: Cát-sét
 
 **Unit 1 is finished and played through by the owner before unit 2 starts,** so mistakes do not spread.
 
@@ -172,7 +191,7 @@ One command turns the lesson files into game data and Anki decks. It stops with 
 "Type it" and "Match up" cover the "type out words" and vocab quiz parts of the original request.
 
 - A lesson has about 15 questions, uses at least 6 types (4 in lessons 1 and 2, which have no typing) (call), and never repeats a type back to back. The tone lesson is the exception: `drill: tones` in its settings opens it with 11 tone questions (two tones at a time, all five, then words that differ only by tone), for about 23 in all.
-- It brings in up to 10 new words and mixes in earlier words due for review (call).
+- It brings in up to 10 new words and mixes in earlier words due for review (call). A lesson with no new words, such as Telex, asks about six earlier words instead.
 - **Sounds that merge in the South are never set against each other by ear.** Hỏi and ngã are the known case. Research must list the others in `merged-sounds.md` before any listening question is written. Spelling still matters in typing questions.
 - When a word's sound cannot settle its spelling, dictation also shows the English meaning, so the word can be known. A wrong spelling there gets the note "these sound the same in the South" along with the normal retry (call). Tone catch offers hỏi and ngã as one combined choice.
 - Kitchen hunt first appears in unit 3 and Family tree in unit 2 (call).
@@ -188,7 +207,19 @@ After an answer, a word is also shown inside a sentence from its lesson. The sam
 
 ### Boss
 
-About 20 questions from the whole unit, covering vocab and grammar. A right answer hits the teacher. A wrong one costs one of 5 hearts, with no retry (call). Losing offers practice on the missed words, then another go. Winning unlocks the next unit.
+About 20 questions from the whole unit, covering vocab and grammar, with every lesson in it. A right answer hits the teacher. A wrong one costs one of 5 hearts, with no retry (call). Losing offers practice on the missed words, then another go. Winning unlocks the next unit.
+
+### Ways to practise a unit
+
+Each unit page has three tabs.
+
+- **Learn** is the lesson path. The teacher gives the whole lesson in the first person: a greeting, the cards, then each new word one at a time with its recording. Every few words he plays one back and asks which it was. That check is not scored. The questions follow.
+- **Flashcards** uses the same cards as Anki, 20 at a time, from finished lessons. Cards that are due come first. Every lesson and the whole unit can be downloaded as an Anki deck.
+- **Games** takes one or two minutes a game and only uses words from finished lessons. Games save a best score and feed the review schedule, but give no XP.
+  - Lily hop: hear a word and jump to the pad that says it. Three splashes end it.
+  - Draw the voice: hear a word and draw its pitch. One retry.
+  - Load the boats: type the Vietnamese a boat asks for before it drifts away. A missed boat returns once with its word showing.
+  - Who is it for?: send a line to em's phone or her parents' table.
 
 ## 7. Audio
 
@@ -210,7 +241,7 @@ Say it back recordings are never saved or sent anywhere.
 
 ## 8. Anki
 
-One deck per lesson, grouped by unit, as `.apkg` files with audio included. Each word gives two cards: Vietnamese to English and English to Vietnamese. Sentences give one card, English to Vietnamese (call). Re-importing a corrected deck updates existing cards and keeps study history, because cards are tied to word ids.
+One deck per lesson, grouped by unit, as `.apkg` files with audio included. Each word gives two cards: Vietnamese to English and English to Vietnamese. Sentences give one card, English to Vietnamese (call). Re-importing a corrected deck updates existing cards and keeps study history, because cards are tied to word ids. `npm run anki` writes the decks to `public/anki/`, plus one deck for each whole unit, and the Flashcards tab downloads them from there. `npm start` builds them too.
 
 ## 9. Look
 
@@ -222,10 +253,11 @@ The approved mockup is in `.superpowers/brainstorm/39010-1798322994/content/worl
 - Characters are original. Each has normal, blink, right-answer and wrong-answer faces.
 - Thầy Phở becomes Thầy Hủ Tiếu, with the bowl redrawn. The lantern covering the *HỦ TIẾU* sign moves.
 - Sound effects are made in the browser (`src/ui/sfx.ts`), with an on/off button in the top bar. Recordings wait for an effect to finish.
+- During lessons, cards and games the world behind is darkened and still, and the teacher's speech box has a light edge.
 - Each new world is drawn when its unit is built.
 - Movement stops when the Mac's reduced-motion setting is on. Everything works by keyboard.
 
-**Screens:** course map, unit page, lesson, boss, results, practice, hands-free listening, settings.
+**Screens:** course map, unit page, lesson, flashcards, games, boss, results, practice, hands-free listening, settings.
 
 ## 10. Progress
 
@@ -244,7 +276,7 @@ Saved in the browser: finished lessons, XP, level, day streak, and how well each
 
 Steps 3, 5 and 6 can start before the videos arrive, with 5 and 6 using placeholder lessons that are clearly labelled and deleted afterwards.
 
-**Unit 1 is done when:** all 5 lessons and the boss can be played start to finish; every word has a Southern source, and unchecked words are marked; everything in lessons 1 and 2 has Southern audio, and any later word without it is listed; the decks import into Anki; progress survives a restart and an export and import; and the build check passes.
+**Unit 1 is done when:** all 7 lessons and the boss can be played start to finish; every word has a Southern source, and unchecked words are marked; everything in lessons 1 and 2 has Southern audio, and any later word without it is listed; the decks import into Anki; progress survives a restart and an export and import; and the build check passes.
 
 ## 12. Left to the builder
 

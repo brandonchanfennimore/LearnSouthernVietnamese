@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
+import type { GameId } from '../game/games.ts'
 import { level, listenable, load, save, type Progress } from '../game/progress.ts'
 import { BossFight } from './BossFight.tsx'
 import { course } from './course.ts'
 import { CourseMap } from './CourseMap.tsx'
+import { Flashcards } from './Flashcards.tsx'
+import { Game } from './Games.tsx'
 import { HandsFree } from './HandsFree.tsx'
 import { Icon } from './Icon.tsx'
 import { Lesson } from './Lesson.tsx'
@@ -13,8 +16,10 @@ import { clickEffect, effectsOn, setEffects } from './sfx.ts'
 import { sure } from './sure.ts'
 import { Unit } from './Unit.tsx'
 
+export type Tab = 'learn' | 'cards' | 'games'
 export type Screen =
-  | { at: 'map' } | { at: 'listen' } | { at: 'unit'; unit: number } | { at: 'lesson'; id: string }
+  | { at: 'map' } | { at: 'listen' } | { at: 'unit'; unit: number; tab?: Tab } | { at: 'lesson'; id: string }
+  | { at: 'cards'; unit: number; lesson?: string } | { at: 'game'; unit: number; game: GameId }
   | { at: 'boss'; unit: number } | { at: 'practice'; ids: string[]; back: Screen }
 
 const readSound = () => { try { return localStorage.getItem('idsv.sound') !== 'off' } catch { return true } }
@@ -35,8 +40,6 @@ export function App() {
   useEffect(() => {
     if (first.current) { first.current = false; return }
     scrollTo(0, 0)
-    // Far along a unit's path, the next space can be below the fold.
-    main.current?.querySelector('li.next')?.scrollIntoView({ block: 'nearest' })
     // A screen that already put focus somewhere useful keeps it.
     if (!main.current?.contains(document.activeElement)) main.current?.focus()
   }, [screen])
@@ -66,7 +69,7 @@ export function App() {
   return (
     <AutoPlay value={sound}>
       <header className="bar px">
-        <button className="plain" onClick={() => void home()}>idontspeakvietnamese</button>
+        <button className="plain" onClick={() => void home()}>LearnSouthernVietnamese</button>
         <span className="stats">
           <span>Level {level(progress.xp)}</span>
           <span>{progress.xp} XP</span>
@@ -80,8 +83,10 @@ export function App() {
       {warning && <p className="warning" role="alert">{warning}</p>}
       <main ref={main} tabIndex={-1}>
         {screen.at === 'map' && <CourseMap progress={progress} go={go} />}
-        {screen.at === 'unit' && <Unit n={screen.unit} progress={progress} go={go} />}
+        {screen.at === 'unit' && <Unit n={screen.unit} tab={screen.tab} progress={progress} go={go} />}
         {screen.at === 'lesson' && <Lesson key={screen.id} id={screen.id} progress={progress} update={update} go={go} />}
+        {screen.at === 'cards' && <Flashcards unit={screen.unit} lesson={screen.lesson} progress={progress} update={update} go={go} />}
+        {screen.at === 'game' && <Game unit={screen.unit} game={screen.game} progress={progress} update={update} go={go} />}
         {screen.at === 'boss' && <BossFight unit={screen.unit} progress={progress} update={update} go={go} />}
         {screen.at === 'practice' && <Practice ids={screen.ids} progress={progress} update={update} onBack={() => go(screen.back)} />}
         {screen.at === 'listen' && <HandsFree items={listenable(progress, course)} onBack={() => go({ at: 'map' })} />}

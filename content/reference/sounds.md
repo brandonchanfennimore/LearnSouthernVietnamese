@@ -7,6 +7,8 @@
 - **v** is "y" in relaxed speech and "v" in careful speech. [svff-v](../sources/svff-v.md), [wikipedia-phonology](../sources/wikipedia-phonology.md)
 - **s and x** are both "s". [svff-initials-3](../sources/svff-initials-3.md)
 - **nh** is the Spanish ñ. **ng** is the end of "sing". [svff-initials-3](../sources/svff-initials-3.md), [svff-n-nh-ng](../sources/svff-n-nh-ng.md)
+- **kh** is soft and breathy, between "g" and "h". [svff-kh](../sources/svff-kh.md)
+- **t** has almost no air, **th** has a lot. [svff-t-th](../sources/svff-t-th.md)
 - **qu** is "w". [svff-initials-3](../sources/svff-initials-3.md)
 - **ch** has very little air. **tr** is near "tr" in "train". [svff-ch-tr](../sources/svff-ch-tr.md)
 - **r** is near the English "r". In the Mekong Delta many say "g". [svff-r](../sources/svff-r.md)
