@@ -4,6 +4,7 @@ import { River } from './Art.tsx'
 import { course } from './course.ts'
 import { DeckList } from './Flashcards.tsx'
 import { GameList } from './Games.tsx'
+import { Icon } from './Icon.tsx'
 import { LessonPath, type Space } from './LessonPath.tsx'
 import { Scene } from './Scene.tsx'
 import { unitOf } from './units.ts'
@@ -22,14 +23,11 @@ export function Unit({ n, tab = 'learn', progress, go }: { n: number; tab?: Tab;
     <>
       <section className="hero">
         <Scene world="mekong" far className="scene horizon" />
-        <div className="copy"><h1>{unit.title}</h1><p>Unit {n} of 8, with {unit.name}</p>
+        <div className="copy"><button type="button" className="back" onClick={() => go({ at: 'map' })}><Icon name="back" />All units</button><h1>{unit.title}</h1><p>Unit {n} of 8, with {unit.name}</p>
           <nav className="modes" aria-label={`Unit ${n}`}>
             {TABS.map(([id, label]) => <button key={id} type="button" className="btn second" aria-current={tab === id ? 'page' : undefined} onClick={() => go({ at: 'unit', unit: n, tab: id })}>{label}</button>)}
           </nav>
-          <div className="hero-actions">
-            {tab === 'learn' && next && <button className="btn" onClick={next.onGo}>{next.action}: {next.title}</button>}
-            <button className="btn second" onClick={() => go({ at: 'map' })}>All units</button>
-          </div>
+          {tab === 'learn' && next && <button className="btn" onClick={next.onGo}>{next.action}: {next.title}</button>}
         </div>
       </section>
       {tab === 'learn' ? <LessonPath spaces={spaces} /> : (

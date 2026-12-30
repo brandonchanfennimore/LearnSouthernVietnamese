@@ -48,7 +48,7 @@ export function Hop({ items, course, onDone, onMood, onStep, onTally }: GameProp
     }, still ? 0 : 420)
   }
   useKeys(!over, hop)
-  const spot = air ? path.at(-1)! : at ? path[at - 1] : 1, wrong = row?.pads[sunk.at(-1)!]
+  const crossed = air ? row : rows[at - 1], spot = air ? path.at(-1)! : at ? path[at - 1] : 1, wrong = row?.pads[sunk.at(-1)!]
   return (
     <>
       <div className="pond" style={{ backgroundImage: riverTile() }}>
@@ -65,8 +65,8 @@ export function Hop({ items, course, onDone, onMood, onStep, onTally }: GameProp
         {row && !over && <Listen key={at} src={row.item.audio!} auto label="Play it again" onSkip={() => { setSunk([]); setAt(at + 1); if (at + 1 === rows.length) onDone({ score: dry, of: rows.length, clean, missed }) }} />}
         <p role="status">{over ? <><span className="bad">Splash.</span> That was <b lang="vi">{row.item.vi}</b>, {row.item.en}. The river wins this one.</>
           : wrong ? <><span className="bad">Splash.</span> That pad says <b lang="vi">{wrong.vi}</b>, {wrong.en}.</>
-            : at === 0 ? 'Listen, then jump to the pad that says it.' : ''}</p>
-        {over && <button type="button" className="btn" autoFocus onClick={() => onDone({ score: dry, of: rows.length, clean: clean.filter(id => !missed.includes(id)), missed })}>Swim back</button>}
+            : crossed ? <><span className="good">Right.</span> <b lang="vi">{crossed.item.vi}</b>, {crossed.item.en}.</> : 'Listen, then jump to the pad that says it.'}</p>
+        {over && <button type="button" className="btn" autoFocus onClick={() => onDone({ score: dry, of: rows.length, clean: clean.filter(id => !missed.includes(id)), missed, reached: at + 1 })}>Swim back</button>}
       </div>
     </>
   )

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { parseImport, type Progress } from '../game/progress.ts'
+import { effect, effectsOn, setEffects } from './sfx.ts'
 import { setStill, useStillChoice } from './still.ts'
 import { sure } from './sure.ts'
 
@@ -9,6 +10,7 @@ export function Settings({ open, onClose, progress, update, sound, setSound }: {
   progress: Progress; update: (p: Progress) => void; sound: boolean; setSound: (on: boolean) => void
 }) {
   const still = useStillChoice()
+  const [effects, showEffects] = useState(effectsOn)
   const [note, setNote] = useState('')
   const box = useRef<HTMLDialogElement>(null)
   useEffect(() => {
@@ -37,7 +39,10 @@ export function Settings({ open, onClose, progress, update, sound, setSound }: {
   return (
     <dialog ref={box} className="settings" aria-labelledby="settings" onClose={onClose}>
       <h2 id="settings">Settings</h2>
+      <h3>Sound</h3>
       <label className="check"><input type="checkbox" checked={sound} onChange={e => setSound(e.target.checked)} /> Play recordings automatically</label>
+      <label className="check"><input type="checkbox" checked={effects} onChange={e => { setEffects(e.target.checked); showEffects(e.target.checked); effect('good') }} /> Sound effects</label>
+      <h3>Movement</h3>
       <label className="check"><input type="checkbox" checked={still} onChange={e => setStill(e.target.checked)} /> Keep scenes still</label>
       <p className="dim">Boats wait for you too, so that game has no time limit.</p>
       <h3>Your progress</h3>

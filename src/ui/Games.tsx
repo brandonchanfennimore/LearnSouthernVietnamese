@@ -87,7 +87,7 @@ function Round({ unit, game, progress, update, go, again }: Props & { again(): v
             const after = setBest(finishExtra(progress, p.clean, p.missed, today()), key, p.score)
             update(after)
             const record = old !== undefined && p.score > old ? 'A new best. ' : old !== undefined && p.score < old ? `Your best is ${old}. ` : ''
-            setEnd({ before: progress, after, missed: p.missed, lost: p.score * 2 < p.of, says: `${info.best(p.score, p.of)} ${record}${missedLine(p.missed.length)}` })
+            setEnd({ before: progress, after, missed: p.missed, lost: p.score * 2 < p.of, says: `${p.reached ? `You got to row ${p.reached} of ${p.of}. ` : ''}${p.reached ? `Dry hops: ${p.score}.` : info.best(p.score, p.of)} ${record}${missedLine(p.missed.length)}` })
           }} />
         </div>
       </Talk>

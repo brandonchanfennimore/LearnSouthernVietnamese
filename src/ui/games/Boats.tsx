@@ -4,7 +4,7 @@ import { checkAnswer, shouldSubmit, toTelex } from '../../shared/vi.ts'
 import type { Item } from '../../shared/types.ts'
 import { cargoBoat } from '../../art/toys.ts'
 import { Art, riverTile } from '../Art.tsx'
-import { LEGEND } from '../questions/TypeAnswer.tsx'
+import { KeyHelp } from '../questions/TypeAnswer.tsx'
 import { play } from '../play.ts'
 import { effect } from '../sfx.ts'
 import { useStill } from '../still.ts'
@@ -99,7 +99,7 @@ export function Boats({ items, onDone, onMood, onStep, onTally }: GameProps) {
           {!still && <button type="button" className="btn second" onClick={() => { setPaused(!paused); input.current?.focus() }}>{paused ? 'Carry on' : 'Pause'}</button>}
         </div>
         <p role="status">{note}</p>
-        <p className="keys dim">{LEGEND.map(([k, v]) => <span key={k}><kbd>{k}</kbd> {v}</span>)}</p>
+        <KeyHelp />
       </div>
     </>
   )

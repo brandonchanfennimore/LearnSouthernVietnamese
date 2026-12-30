@@ -17,8 +17,14 @@ export function Scene({ world, far = false, calm = false, className = 'scene' }:
     const draw = () => { g.drawImage(far ? w.far : w.base, 0, 0); (far ? w.animFar : w.anim)(g, frame) }
     draw()
     if (still) return
-    const timer = setInterval(() => { frame++; draw() }, 110)
-    return () => clearInterval(timer)
+    // Nobody sees it move while it is scrolled away.
+    let timer: ReturnType<typeof setInterval> | undefined
+    const seen = new IntersectionObserver(([e]) => {
+      clearInterval(timer)
+      timer = e.isIntersecting ? setInterval(() => { frame++; draw() }, 110) : undefined
+    })
+    seen.observe(ref.current!)
+    return () => { seen.disconnect(); clearInterval(timer) }
   }, [world, far, still])
   return <canvas ref={ref} width={W} height={far ? FAR_H : H} className={className} aria-hidden="true" />
 }

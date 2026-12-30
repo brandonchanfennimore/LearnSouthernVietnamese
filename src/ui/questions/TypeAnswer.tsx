@@ -6,7 +6,15 @@ import { Listen } from '../Listen.tsx'
 import { hintFor, noteFor } from '../play.ts'
 import type { QuestionProps } from './props.ts'
 
-export const LEGEND = [['aw', 'ă'], ['aa', 'â'], ['ee', 'ê'], ['oo', 'ô'], ['ow', 'ơ'], ['uw', 'ư'], ['dd', 'đ'], ['s', 'sắc'], ['f', 'huyền'], ['r', 'hỏi'], ['x', 'ngã'], ['j', 'nặng']]
+const LETTERS = [['aw', 'ă'], ['aa', 'â'], ['ee', 'ê'], ['oo', 'ô'], ['ow', 'ơ'], ['uw', 'ư'], ['dd', 'đ']]
+const TONES = [['s', 'á', 'sắc'], ['f', 'à', 'huyền'], ['r', 'ả', 'hỏi'], ['x', 'ã', 'ngã'], ['j', 'ạ', 'nặng']]
+/** What to press for each letter and tone mark. */
+export const KeyHelp = () => (
+  <dl className="keys dim">
+    <dt>Letters</dt><dd>{LETTERS.map(([k, v]) => <span key={k}><kbd>{k}</kbd> <span lang="vi">{v}</span></span>)}</dd>
+    <dt>Tones</dt><dd>{TONES.map(([k, v, name]) => <span key={k}><kbd>{k}</kbd> <span lang="vi">{v} {name}</span></span>)}</dd>
+  </dl>
+)
 
 export function TypeAnswer({ q, phase, oneTry, onAnswer, onSkip }: QuestionProps) {
   const [text, setText] = useState('')
@@ -34,7 +42,7 @@ export function TypeAnswer({ q, phase, oneTry, onAnswer, onSkip }: QuestionProps
         {open && <button type="button" className="btn" onClick={submit} disabled={!text.trim()}>Check</button>}
       </div>
       {hint && <p role="alert">{hint}</p>}
-      {open ? <p className="keys dim">{LEGEND.map(([k, v]) => <span key={k}><kbd>{k}</kbd> {v}</span>)}</p>
+      {open ? <KeyHelp />
         : <p className="dim">Keys for <span lang="vi">{q.vi}</span>: <kbd>{toTelex(q.vi!)}</kbd></p>}
     </>
   )

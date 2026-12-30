@@ -38,7 +38,7 @@ function NewWord({ item, n, of }: { item: Item; n: number; of: number }) {
   return (
     <>
       <p className="speech">{repeatLine(n, of)}</p>
-      <h1 className="word" lang="vi">{item.vi}</h1>
+      <h1 id="step-title" className="word" lang="vi">{item.vi}</h1>
       <div className="word-facts">
         <span className="voice">{syllables(item.vi).map((s, i) => <ToneShape key={i} chart tone={s.tone} />)}</span>
         <div><p className="big">{item.en}</p>{item.say && <p className="dim">Sounds like {item.say}</p>}</div>
@@ -50,20 +50,20 @@ function NewWord({ item, n, of }: { item: Item; n: number; of: number }) {
 }
 
 /** He plays one of the last few words, and you pick it. Nothing is scored. */
-function EarCheck({ item, options, onRight }: { item: Item; options: Item[]; onRight(): void }) {
+function EarCheck({ item, options, onRight, onWrong }: { item: Item; options: Item[]; onRight(): void; onWrong(): void }) {
   const [wrong, setWrong] = useState<string[]>([])
   const [right, setRight] = useState(false)
   const pick = (i: number) => {
     const o = options[i]
     if (!o || right || wrong.includes(o.id)) return
     if (o === item) { effect('good'); setRight(true); onRight() }
-    else { effect('bad'); setWrong([...wrong, o.id]) }
+    else { effect('bad'); setWrong([...wrong, o.id]); onWrong() }
   }
   useKeys(!right, pick)
   const last = options.find(o => o.id === wrong.at(-1))
   return (
     <>
-      <h1 className="ask-title">Quick check. Which one is this?</h1>
+      <h1 id="step-title" className="ask-title">Quick check. Which one is this?</h1>
       <Listen src={item.audio!} auto label="Play it again" onSkip={onRight} />
       <div className="answers">{options.map((o, i) => (
         <button key={o.id} type="button" lang="vi" aria-disabled={right || wrong.includes(o.id)} className={`ans ${right && o === item ? 'right' : wrong.includes(o.id) ? 'wrong' : ''}`} onClick={() => pick(i)}><kbd>{i + 1}</kbd>{o.vi}{right && o === item ? <Verdict ok>Right answer</Verdict> : wrong.includes(o.id) && <Verdict ok={false}>Not this one</Verdict>}</button>
@@ -80,20 +80,25 @@ function Teach({ lesson, place, again, onMove, onDone }: { lesson: LessonData; p
   const [at, setAt] = useState(place.at)
   /** Checks that were answered. The way on appears after each. */
   const [passed, setPassed] = useState<number[]>(place.passed)
+  /** The check that was last answered wrong, so his face shows it. */
+  const [slip, setSlip] = useState(-1)
   const button = useRef<HTMLButtonElement>(null), title = useRef<HTMLDivElement>(null)
   const step = steps[at], ready = step.kind !== 'check' || passed.includes(at), last = at === steps.length - 1
   useEffect(() => { (ready ? button.current : title.current)?.focus({ preventScroll: true }) }, [at, ready])
   useEffect(() => { onMove(at, passed) }, [at, passed])
   useEffect(() => { scrollTo(0, 0); return stopPlaying }, [at])
   return (
-    <Talk who={unitOf(lesson.unit).teacher} says={at} mood={step.kind === 'check' && ready ? 'good' : 'idle'} top={<progress value={at} max={steps.length} aria-label="Teaching done">{at} of {steps.length}</progress>}>
-      <div className="ask" key={at} ref={title} tabIndex={-1} aria-live="polite">
-        {step.kind === 'hello' && <><h1 className="ask-title">{lesson.title}</h1><p className="speech">{lesson.hello ?? 'Let’s start. I explain, then I ask.'}</p></>}
-        {step.kind === 'card' && <><h1 className="ask-title">{step.title}</h1><Text body={step.body} /></>}
+    <Talk who={unitOf(lesson.unit).teacher} says={at} mood={step.kind === 'check' && ready ? 'good' : slip === at ? 'bad' : 'idle'} top={<progress value={at} max={steps.length} aria-label="Teaching done">{at} of {steps.length}</progress>}>
+      <div className="ask" key={at} ref={title} tabIndex={-1} role="group" aria-labelledby="step-title">
+        {/* Focus moves to the button, which reads the step out once. A live region here would read it again. */}
+        <div className="step" id="step">
+        {step.kind === 'hello' && <><h1 id="step-title" className="ask-title">{lesson.title}</h1><p className="speech">{lesson.hello ?? 'Let’s start. I explain, then I ask.'}</p></>}
+        {step.kind === 'card' && <><h1 id="step-title" className="ask-title">{step.title}</h1><Text body={step.body} /></>}
         {step.kind === 'word' && <NewWord {...step} />}
-        {step.kind === 'check' && <EarCheck {...step} onRight={() => setPassed([...passed, at])} />}
+        {step.kind === 'check' && <EarCheck {...step} onRight={() => setPassed([...passed, at])} onWrong={() => setSlip(at)} />}
+        </div>
         <div className="actions onward">
-          {ready && <button ref={button} type="button" className="btn" onKeyDown={e => { if (e.repeat) e.preventDefault() }} onClick={() => last ? onDone() : setAt(at + 1)}>{last ? 'Start questions' : at ? 'Continue' : 'Start'}</button>}
+          {ready && <button ref={button} type="button" className="btn" aria-describedby={step.kind === 'check' ? undefined : 'step'} onKeyDown={e => { if (e.repeat) e.preventDefault() }} onClick={() => last ? onDone() : setAt(at + 1)}>{last ? 'Start questions' : at ? 'Continue' : 'Start'}</button>}
           {at > 0 && <button type="button" className="btn second" onClick={() => setAt(at - 1)}>Back</button>}
           {again && !last && <button type="button" className="btn second" onClick={onDone}>Skip to questions</button>}
         </div>

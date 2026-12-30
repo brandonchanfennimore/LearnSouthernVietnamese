@@ -13,7 +13,7 @@ import { useNav } from './nav.ts'
 import { AutoPlay } from './Listen.tsx'
 import { Practice } from './Practice.tsx'
 import { Settings } from './Settings.tsx'
-import { clickEffect, effectsOn, setEffects } from './sfx.ts'
+import { clickEffect } from './sfx.ts'
 import { Unit } from './Unit.tsx'
 
 export type Tab = 'learn' | 'cards' | 'games'
@@ -41,7 +41,6 @@ export function App() {
   const [progress, setProgress] = useState(start.progress)
   const [warning, setWarning] = useState(start.warning)
   const [sound, setSound] = useState(readSound)
-  const [effects, showEffects] = useState(effectsOn)
   const [screen, go] = useNav(s => allowed(s, progress))
   const [settings, showSettings] = useState(false)
   const main = useRef<HTMLElement>(null)
@@ -79,7 +78,6 @@ export function App() {
           <span>{progress.xp} XP</span>
           <span>{progress.streak.count} day streak</span>
           <span className="icons">
-          <button className="icon" aria-label="Sound effects" aria-pressed={effects} onClick={() => { setEffects(!effects); showEffects(!effects) }}><Icon name={effects ? 'sound' : 'muted'} /></button>
           <button className="icon" aria-label="Settings" aria-haspopup="dialog" onClick={() => showSettings(true)}><Icon name="gear" /></button>
           </span>
         </span>

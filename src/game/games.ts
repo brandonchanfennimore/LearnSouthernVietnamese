@@ -7,7 +7,9 @@ import { canType, gist, likeness, shuffle } from './questions.ts'
 export type GameId = 'hop' | 'line' | 'boats' | 'tapes'
 type Rng = () => number
 /** Words answered right first time and words missed go to review. best is what the high score counts. */
-export interface Played { score: number; of: number; clean: string[]; missed: string[] }
+export interface Played { score: number; of: number; clean: string[]; missed: string[]
+  /** How far a game got when it ended early. */
+  reached?: number }
 
 export const toneOf = (i: Item): Shape => shapeOf(syllables(i.vi)[0].tone)
 const heardWords = (items: Item[]) => items.filter(i => i.kind === 'word' && i.audio)
