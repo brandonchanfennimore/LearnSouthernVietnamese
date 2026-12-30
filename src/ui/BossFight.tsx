@@ -1,16 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
-import { rightLine, wrongLine } from '../game/lines.ts'
+import { BOSS_BEATEN, BOSS_WINS, rightLine, wrongLine } from '../game/lines.ts'
 import { answerBoss, nextBoss, skipBoss, startBoss, type Boss } from '../game/boss.ts'
 import { finishBoss, type Progress } from '../game/progress.ts'
-import { buildBoss } from '../game/questions.ts'
+import { buildBoss, shuffle } from '../game/questions.ts'
 import { today } from '../game/review.ts'
 import type { Screen } from './App.tsx'
 import { Ask } from './Ask.tsx'
 import { course } from './course.ts'
 import { Hearts } from './Hearts.tsx'
+import { useExit } from './nav.ts'
 import { Results } from './Results.tsx'
 import { effect } from './sfx.ts'
-import { sure } from './sure.ts'
 import { Talk } from './Talk.tsx'
 import { unitOf } from './units.ts'
 
@@ -31,6 +31,12 @@ function Fight({ unit, progress, update, go, again }: Props & { again(): void })
   const [mood, setMood] = useState<'idle' | 'good' | 'bad'>('idle')
   const [end, setEnd] = useState<{ before: Progress; after: Progress; missed: string[] } | null>(null)
   const told = useRef(false)
+  /** One line for his wife and two for her parents, all confirmed by a native speaker. */
+  const [canSay] = useState(() => {
+    const lines = shuffle(course.lessons.filter(l => l.unit === unit).flatMap(l => l.items).filter(i => i.kind === 'sentence' && i.checked), Math.random)
+    return [...lines.filter(i => i.to === 'em').slice(0, 1), ...lines.filter(i => i.to === 'parents').slice(0, 2)]
+  })
+  useExit(end ? null : { ask: ['Leave the fight? It starts over next time.', 'Leave', 'Keep fighting'] })
 
   useEffect(() => {
     if (told.current || (b.phase !== 'won' && b.phase !== 'lost')) return
@@ -47,7 +53,7 @@ function Fight({ unit, progress, update, go, again }: Props & { again(): void })
   if (end) {
     const won = b.phase === 'won', back = () => go({ at: 'unit', unit })
     return (
-      <Results title={won ? `You beat ${boss.name}` : `${boss.name} wins this time`} who={boss.teacher} mood={won ? 'bad' : 'good'} lost={!won} {...end}>
+      <Results title={won ? `You beat ${boss.name}` : `${boss.name} wins this time`} who={boss.teacher} says={won ? BOSS_BEATEN : BOSS_WINS} canSay={won ? canSay : []} lost={!won} {...end}>
         {won ? <button type="button" className="btn" onClick={back}>Back to the unit</button> : (
           <>
             {b.missed.length > 0 && <button type="button" className="btn" onClick={() => go({ at: 'practice', ids: b.missed, back: { at: 'boss', unit } })}>Practice missed words</button>}
@@ -69,9 +75,9 @@ function Fight({ unit, progress, update, go, again }: Props & { again(): void })
           <label>{boss.name}<progress value={hp} max={total}>{hp} of {total}</progress></label>
           <Hearts left={b.hearts} of={HEARTS} />
         </div>}>
-        <Ask key={step} q={q} phase={b.phase === 'reveal' ? 'reveal' : 'ask'} says={{ right: rightLine('boss', step, 0), wrong: wrongLine('boss', step) }} onMood={m => { setMood(m); if (m !== 'idle') effect(m === 'good' ? 'hit' : 'hurt') }} onResult={ok => move(answerBoss(b, ok))} onNext={() => move(nextBoss(b))} onSkip={() => move(skipBoss(b))} />
+        <Ask key={step} q={q} phase={b.phase === 'reveal' ? 'reveal' : 'ask'} oneTry says={{ right: rightLine('boss', step, 0), wrong: wrongLine('boss', step) }} onMood={m => { setMood(m); if (m !== 'idle') effect(m === 'good' ? 'hit' : 'hurt') }} onResult={ok => move(answerBoss(b, ok))} onNext={() => move(nextBoss(b))} onSkip={() => move(skipBoss(b))} />
       </Talk>
-      <button type="button" className="btn second leave" onClick={async () => { if (await sure('Leave the fight? It starts over next time.', 'Leave', 'Keep fighting')) go({ at: 'unit', unit }) }}>Leave the fight</button>
+      <button type="button" className="btn second leave" onClick={() => go({ at: 'unit', unit })}>Leave the fight</button>
     </div>
   )
 }

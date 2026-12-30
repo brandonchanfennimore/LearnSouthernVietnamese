@@ -3,12 +3,12 @@ import { sameSound } from '../../shared/sounds.ts'
 import { checkAnswer, shouldSubmit, toTelex } from '../../shared/vi.ts'
 import { course } from '../course.ts'
 import { Listen } from '../Listen.tsx'
-import { noteFor } from '../play.ts'
+import { hintFor, noteFor } from '../play.ts'
 import type { QuestionProps } from './props.ts'
 
 export const LEGEND = [['aw', 'ă'], ['aa', 'â'], ['ee', 'ê'], ['oo', 'ô'], ['ow', 'ơ'], ['uw', 'ư'], ['dd', 'đ'], ['s', 'sắc'], ['f', 'huyền'], ['r', 'hỏi'], ['x', 'ngã'], ['j', 'nặng']]
 
-export function TypeAnswer({ q, phase, onAnswer, onSkip }: QuestionProps) {
+export function TypeAnswer({ q, phase, oneTry, onAnswer, onSkip }: QuestionProps) {
   const [text, setText] = useState('')
   const [hint, setHint] = useState('')
   const input = useRef<HTMLInputElement>(null)
@@ -21,7 +21,7 @@ export function TypeAnswer({ q, phase, onAnswer, onSkip }: QuestionProps) {
     if (!mark.ok && text.trim().toLowerCase() === toTelex(q.vi!) && toTelex(q.vi!) !== q.vi!.toLowerCase())
       return setHint('Those are the right keys, but your Vietnamese keyboard is off. Switch it on in the menu bar, then type it again.')
     setHint('')
-    onAnswer(mark.ok, noteFor(mark, q, sameSound(text, q.vi!, course.merged)))
+    onAnswer(mark.ok, (oneTry || phase === 'retry' ? noteFor : hintFor)(mark, q, sameSound(text, q.vi!, course.merged)))
   }
   return (
     <>

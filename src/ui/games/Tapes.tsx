@@ -4,6 +4,7 @@ import { phone, table } from '../../art/toys.ts'
 import { Art } from '../Art.tsx'
 import { Unchecked } from '../Ask.tsx'
 import { useKeys } from '../keys.ts'
+import { Verdict } from '../Marks.tsx'
 import { Listen } from '../Listen.tsx'
 import { effect } from '../sfx.ts'
 import { add, type GameProps } from './kit.ts'
@@ -11,12 +12,13 @@ import { add, type GameProps } from './kit.ts'
 const PLACES = [{ to: 'em', art: phone(), label: 'Text it to em' }, { to: 'parents', art: table(), label: 'Say it at her parents’ table' }] as const
 
 /** A line on a tape. Is it for your wife, or for her parents? */
-export function Tapes({ items, onDone, onMood, onStep }: GameProps) {
+export function Tapes({ items, onDone, onMood, onStep, onTally }: GameProps) {
   const [all] = useState(() => tapes(items, Math.random))
   const [at, setAt] = useState(0)
   const [sent, setSent] = useState<string | null>(null)
   const [clean, setClean] = useState<string[]>([])
   const [missed, setMissed] = useState<string[]>([])
+  useEffect(() => onTally(clean, missed), [clean, missed])
   const onward = useRef<HTMLButtonElement>(null)
   const item = all[at], ok = sent === item.to, clues = cluesIn(item), person = item.to === 'em' ? 'your wife' : 'her parents'
   useEffect(() => onStep(at, all.length), [at])
@@ -38,7 +40,7 @@ export function Tapes({ items, onDone, onMood, onStep }: GameProps) {
     <>
       <div className="tape"><p className="tape-text" lang="vi">{item.vi}</p><p>{item.en}</p></div>
       <div className="places">{PLACES.map((p, i) => (
-        <button key={p.to} type="button" disabled={!!sent} className={`ans place ${sent && p.to === item.to ? 'right' : sent === p.to ? 'wrong' : ''}`} onClick={() => send(i)}><Art of={p.art} /><span><kbd>{i + 1}</kbd> {p.label}</span></button>
+        <button key={p.to} type="button" disabled={!!sent} className={`ans place ${sent && p.to === item.to ? 'right' : sent === p.to ? 'wrong' : ''}`} onClick={() => send(i)}><Art of={p.art} /><span><kbd>{i + 1}</kbd> {p.label}</span>{sent && p.to === item.to ? <Verdict ok>Right answer</Verdict> : sent === p.to && <Verdict ok={false}>Your pick</Verdict>}</button>
       ))}</div>
       <div className="under">
         <p role="status">{sent ? <><span className={ok ? 'good' : 'bad'}>{ok ? 'Right.' : 'Wrong address.'}</span> {clues.length ? <>{clues.map((c, i) => <span key={c}>{i > 0 && ' and '}<b lang="vi">{c}</b></span>)} {clues.length > 1 ? 'are' : 'is'} how you talk with {person}.</> : `This one is for ${person}.`} <Unchecked items={[item]} /></>

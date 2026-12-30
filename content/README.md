@@ -21,6 +21,7 @@ Everything the game teaches comes from these files.
 - An id never changes, because saved progress uses it. The number in a lesson id is not its place: `order` is.
 - A lesson with no new words asks about earlier ones.
 - The teacher talks in the cards, as "I". `hello` and `bye` in the settings are his first and last words. He may only use Vietnamese that has a source, and he never claims to have family or a voice of his own: his tapes are the recordings.
+- `### [words]` between two cards puts the next group of new words there. Without it, the words come after all the cards.
 - In a lesson card, `- [tone] **má** go up` draws the tone of the first bold word, and `- [mouth] **ư** ...` draws the lips. A Play button appears when the last bold word has a recording.
 
 ## Adding a resource

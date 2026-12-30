@@ -4,16 +4,18 @@ import type { Question } from '../game/questions.ts'
 import { aside, rightLine, wrongLine } from '../game/lines.ts'
 import { answer, next, skip, startSession, type Session } from '../game/session.ts'
 import { Ask } from './Ask.tsx'
+import type { RunState } from './place.ts'
 import { effect } from './sfx.ts'
 import { Talk } from './Talk.tsx'
 
 /** Plays a set of questions to the end. Used by lessons and by practice. */
-export function Run({ questions, who, onDone }: { questions: Question[]; who: TeacherId; onDone(s: Session): void }) {
-  const [s, setS] = useState(() => startSession(questions))
-  const [step, setStep] = useState(0)
+export function Run({ questions, who, start, onChange, onDone }: { questions: Question[]; who: TeacherId; start?: RunState; onChange?(r: RunState): void; onDone(s: Session): void }) {
+  const [s, setS] = useState(() => start?.s ?? startSession(questions))
+  const [step, setStep] = useState(start?.step ?? 0)
   const [mood, setMood] = useState<'idle' | 'good' | 'bad'>('idle')
-  const [streak, setStreak] = useState(0)
+  const [streak, setStreak] = useState(start?.streak ?? 0)
   const told = useRef(false)
+  useEffect(() => { if (s.phase !== 'done') onChange?.({ s, step, streak }) }, [s])
   useEffect(() => { if (s.phase === 'done' && !told.current) { told.current = true; onDone(s) } }, [s])
 
   const move = (to: Session) => {

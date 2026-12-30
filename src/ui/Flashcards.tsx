@@ -8,6 +8,7 @@ import type { Screen } from './App.tsx'
 import { course } from './course.ts'
 import { useKeys } from './keys.ts'
 import { Listen } from './Listen.tsx'
+import { useExit } from './nav.ts'
 import { stopPlaying } from './play.ts'
 import { Results } from './Results.tsx'
 import { effect } from './sfx.ts'
@@ -41,27 +42,34 @@ export function DeckList({ unit, progress, go }: { unit: number; progress: Progr
   return (
     <>
       <h2>All your cards</h2>
-      <p>{open.length ? `${count(ready)} from the lessons you have finished. Say the answer out loud before you turn a card over.` : 'Finish lesson 1 and its cards open here. You can download the Anki decks already.'}</p>
+      <p>{open.length ? `${count(ready)} from the lessons you have finished. Say the answer out loud before you turn a card over.` : 'Finish lesson 1 and its cards open here.'}</p>
       <div className="actions">
         {ready > 0 && <button type="button" className="btn" onClick={() => go({ at: 'cards', unit })}>Study {count(Math.min(SITTING, ready))}</button>}
-        <button type="button" className="btn second" onClick={() => void save(`unit-${unit}`, `Vietnamese unit ${unit}`)}>Download unit {unit} for Anki</button>
+        {!open.length && <button type="button" className="btn" onClick={() => go({ at: 'lesson', id: lessons[0].id })}>Start lesson 1</button>}
       </div>
-      <p role="status">{note}</p>
-      <h2>By lesson</h2>
-      <ul className="decks">
-        {lessons.map((l, i) => {
-          const n = cardsFor(l.items).length, done = open.includes(l)
-          return (
+      {open.length > 0 && <>
+        <h2>By lesson</h2>
+        <ul className="decks">
+          {open.map(l => (
             <li key={l.id}>
-              <span><span className="px big">{i + 1}. {l.title}</span><br /><span className="dim">{count(n)}{!done && ', finish the lesson to study them'}</span></span>
-              <span className="actions">
-                {done && <button type="button" className="btn second" aria-label={`Study ${l.title}`} onClick={() => go({ at: 'cards', unit, lesson: l.id })}>Study</button>}
-                <button type="button" className="btn second" aria-label={`Download the Anki deck for ${l.title}`} onClick={() => void save(l.id, `Vietnamese unit ${unit} lesson ${i + 1}`)}>Anki deck</button>
-              </span>
+              <span><span className="px big">{lessons.indexOf(l) + 1}. {l.title}</span><br /><span className="dim">{count(cardsFor(l.items).length)}</span></span>
+              <button type="button" className="btn second" aria-label={`Study ${l.title}`} onClick={() => go({ at: 'cards', unit, lesson: l.id })}>Study</button>
             </li>
-          )
-        })}
-      </ul>
+          ))}
+        </ul>
+      </>}
+      <h2>Anki</h2>
+      <p>The same cards for the Anki app, if you use it.</p>
+      <div className="actions"><button type="button" className="btn second" onClick={() => void save(`unit-${unit}`, `Vietnamese unit ${unit}`)}>Download unit {unit} for Anki</button></div>
+      <details>
+        <summary>One lesson at a time</summary>
+        <ul className="decks">
+          {lessons.map((l, i) => (
+            <li key={l.id}><span>{i + 1}. {l.title}</span><button type="button" className="btn second" aria-label={`Download the Anki deck for ${l.title}`} onClick={() => void save(l.id, `Vietnamese unit ${unit} lesson ${i + 1}`)}>Anki deck</button></li>
+          ))}
+        </ul>
+      </details>
+      <p role="status">{note}</p>
     </>
   )
 }
@@ -82,11 +90,9 @@ export function Flashcards({ unit, lesson, progress, update, go }: { unit: numbe
   const card = r.queue[0], who = unitOf(unit).teacher, total = r.done + r.queue.length
   useEffect(() => { button.current?.focus({ preventScroll: true }) }, [card, turned])
 
-  const back = () => {
-    // What was answered so far still counts.
-    if (!end && r.seen.length) update(finishExtra(progress, cleanOf(r), r.missed, today()))
-    go({ at: 'unit', unit, tab: 'cards' })
-  }
+  const back = () => go({ at: 'unit', unit, tab: 'cards' })
+  // What was answered so far still counts.
+  useExit(!end && r.seen.length ? { save: () => update(finishExtra(progress, cleanOf(r), r.missed, today())) } : null)
   const answer = (got: boolean) => {
     if (!turned) return
     stopPlaying()

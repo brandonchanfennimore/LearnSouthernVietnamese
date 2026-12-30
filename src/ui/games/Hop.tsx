@@ -14,7 +14,7 @@ const FROG = frog(), PAD = pad('next', false), OLD = pad('done', false), SPLASHE
 const place = (col: number, row: number) => ({ '--col': col, '--row': row }) as CSSProperties
 
 /** Hear a word, jump to the pad that says it. A wrong pad sinks. */
-export function Hop({ items, course, onDone, onMood, onStep }: GameProps) {
+export function Hop({ items, course, onDone, onMood, onStep, onTally }: GameProps) {
   const [rows] = useState(() => hops(items, course, Math.random))
   const [at, setAt] = useState(0)
   /** The pad the frog sits on in each row it has crossed. */
@@ -24,6 +24,7 @@ export function Hop({ items, course, onDone, onMood, onStep }: GameProps) {
   const [splashes, setSplashes] = useState(0)
   const [clean, setClean] = useState<string[]>([])
   const [missed, setMissed] = useState<string[]>([])
+  useEffect(() => onTally(clean, missed), [clean, missed])
   const [dry, setDry] = useState(0)
   const still = useStill(), landing = useRef(0)
   useEffect(() => () => clearTimeout(landing.current), [])
@@ -53,7 +54,7 @@ export function Hop({ items, course, onDone, onMood, onStep }: GameProps) {
       <div className="pond" style={{ backgroundImage: riverTile() }}>
         <span className="old-pad" style={place(at ? path[at - 1] : 1, 0)}><Art of={OLD} className="leaf" /></span>
         {row && <div key={at} className="pads">{row.pads.map((w, i) => (
-          <button key={w.id} type="button" className={`hop-pad ${sunk.includes(i) ? 'sunk' : ''}`} style={place(i, 1)} disabled={over || sunk.includes(i)} onClick={() => hop(i)}>
+          <button key={w.id} type="button" className={`hop-pad ${sunk.includes(i) ? 'sunk' : ''}`} style={place(i, 1)} aria-disabled={over || sunk.includes(i)} onClick={() => hop(i)}>
             <Art of={PAD} className="leaf" /><span className="tag" lang="vi"><kbd>{i + 1}</kbd>{w.vi}</span>
           </button>
         ))}</div>}

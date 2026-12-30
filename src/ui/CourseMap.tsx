@@ -23,7 +23,11 @@ export function CourseMap({ progress, go }: { progress: Progress; go: (s: Screen
           <p>Unit {here.n} of 8, with {here.name}{course.sample && '. Sample lessons'}</p>
           {boss ? <button className="btn" onClick={() => go({ at: 'boss', unit: boss.n })}>Face {boss.name}</button>
             : next ? <button className="btn" onClick={() => go({ at: 'lesson', id: next.id })}>{progress.lessons.length ? 'Continue' : 'Start'}: {next.title}</button>
-              : <p>You have finished everything so far.</p>}
+              : <>
+                <p>You have finished everything so far.</p>
+                {due.length ? <button className="btn" onClick={() => go({ at: 'practice', ids: due, back: { at: 'map' } })}>Practice {due.length} due today</button>
+                  : <button className="btn" onClick={() => go({ at: 'unit', unit: here.n, tab: 'games' })}>Play a game</button>}
+              </>}
         </div>
         <div className="guide"><Sprite who={here.teacher} box={240} /></div>
       </section>

@@ -1,4 +1,4 @@
-import { useState, type ComponentType, type ReactNode } from 'react'
+import { useRef, useState, type ComponentType, type ReactNode } from 'react'
 import { frog, cargoBoat, phone, table } from '../art/toys.ts'
 import { pad } from '../art/path.ts'
 import { isReady, opensAfter, poolFor, type GameId } from '../game/games.ts'
@@ -14,6 +14,7 @@ import type { GameProps } from './games/kit.ts'
 import { Tapes } from './games/Tapes.tsx'
 import { VoiceLine } from './games/VoiceLine.tsx'
 import { ToneShape } from './Marks.tsx'
+import { useExit } from './nav.ts'
 import { Results } from './Results.tsx'
 import { Talk } from './Talk.tsx'
 import { unitOf } from './units.ts'
@@ -26,6 +27,9 @@ const GAMES: GameInfo[] = [
   { id: 'boats', title: 'Load the boats', what: 'Boats drift past asking for a word. Type it in Vietnamese before they are gone.', best: (n, of) => `${n} out of ${of} boats loaded first time.`, art: <Art of={BOAT} />, Play: Boats },
   { id: 'tapes', title: 'Who is it for?', what: 'Send each line to the right place: your wife’s phone or her parents’ table.', best: (n, of) => `${n} out of ${of} sent to the right place.`, art: <><Art of={PHONE} /><Art of={TABLE} /></>, Play: Tapes },
 ]
+
+/** The games that open with lesson n of a unit. */
+export const openedBy = (unit: number, n: number) => GAMES.filter(g => opensAfter(course, unit, g.id) === n).map(g => g.title)
 
 export function GameList({ unit, progress, go }: { unit: number; progress: Progress; go(s: Screen): void }) {
   return (
@@ -60,7 +64,13 @@ function Round({ unit, game, progress, update, go, again }: Props & { again(): v
   const [mood, setMood] = useState<'idle' | 'good' | 'bad'>('idle')
   const [[done, of], setStep] = useState([0, 1])
   const [end, setEnd] = useState<{ before: Progress; after: Progress; missed: string[]; says: string; lost: boolean } | null>(null)
+  const tally = useRef({ clean: [] as string[], missed: [] as string[] })
   const back = () => go({ at: 'unit', unit, tab: 'games' })
+  // Only the score is lost by leaving. The words answered so far still count.
+  useExit(end ? null : { save: () => {
+    const { clean, missed } = tally.current
+    if (clean.length || missed.length) update(finishExtra(progress, clean.filter(id => !missed.includes(id)), missed, today()))
+  } })
   if (end) return (
     <Results title={info.title} who={who} mood={end.lost ? 'bad' : 'good'} {...end}>
       <button type="button" className="btn" onClick={again}>Play again</button>
@@ -72,7 +82,7 @@ function Round({ unit, game, progress, update, go, again }: Props & { again(): v
       <Talk who={who} mood={mood} says={done} top={<progress value={done} max={of} aria-label={`${info.title}, how far along`}>{done} of {of}</progress>}>
         <div className="play">
           <h1 className="sr">{info.title}</h1>
-          <info.Play items={items} course={course} onMood={setMood} onStep={(n, all) => setStep([n, all])} onDone={p => {
+          <info.Play items={items} course={course} onMood={setMood} onStep={(n, all) => setStep([n, all])} onTally={(clean, missed) => { tally.current = { clean, missed } }} onDone={p => {
             const key = `${unit}-${game}`, old = progress.best?.[key]
             const after = setBest(finishExtra(progress, p.clean, p.missed, today()), key, p.score)
             update(after)

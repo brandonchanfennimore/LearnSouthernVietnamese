@@ -19,6 +19,11 @@ A word can have both. Watch me build **phở**:
 - **pho** plain letters
 - **phơ** the little horn makes a new vowel
 - **phở** the hook on top adds the tone
+### Dad and mom
+**Ba** is dad and **má** is mom. Southerners also use them together: **ba má** means parents.
+
+Your wife's family says **cha** and **mẹ**. We'll get to those soon.
+### [words]
 ### Tone marks
 A different mark makes a different word. **Ba** is dad, but **bà** is grandmother.
 
@@ -32,6 +37,11 @@ I drew what your voice does, from high to low. Play each one and hum along.
 - [tone] **dạ** go very low
 
 Don't memorize these yet. We'll drill them together in lesson 2.
+### Two kinds of D
+This one catches everybody. **Dạ** starts with a plain d. In the South that is a "y" sound: "yah".
+
+**Đi** starts with a crossed đ. That one is close to an English "d": "dee".
+### [words]
 ### Vowel marks
 Think of these as extra letters. Copy the lips I drew. The English sounds are only close.
 
@@ -41,22 +51,15 @@ Think of these as extra letters. Copy the lips I drew. The English sounds are on
 - [mouth] **ô** like "o" in "hope", as in **cô**
 - [mouth] **ơ** a longer "uh", as in **ở**
 - [mouth] **ư** say "oo" with a smile, as in **ừ**
-### Two kinds of D
-This one catches everybody. **Dạ** starts with a plain d. In the South that is a "y" sound: "yah".
-
-**Đi** starts with a crossed đ. That one is close to an English "d": "dee".
 ### Endings move to the back
 Listen for this on my tapes. Many words that end in **n** sound like they end in "ng". **Ăn**, to eat, sounds like "ang".
 
 **Cơm** ends in m, so it closes the lips like in English.
+### [words]
 ### NH is one sound
 **Nhà** starts like the "ny" in "canyon".
 
 At the end of a word it is different. **Bánh** ends in a short, clean "n".
-### Dad and mom
-**Ba** is dad and **má** is mom. Southerners also use them together: **ba má** means parents.
-
-Your wife's family says **cha** and **mẹ**. We'll get to those soon.
 ### Your first sentences
 Now put words together. Say who, then what they do. The verb never changes, so you can stop worrying about that.
 

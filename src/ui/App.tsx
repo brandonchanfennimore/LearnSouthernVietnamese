@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import type { GameId } from '../game/games.ts'
-import { level, listenable, load, save, type Progress } from '../game/progress.ts'
+import { isReady, type GameId } from '../game/games.ts'
+import { isOpen, level, listenable, load, save, type Progress } from '../game/progress.ts'
 import { BossFight } from './BossFight.tsx'
 import { course } from './course.ts'
 import { CourseMap } from './CourseMap.tsx'
@@ -9,11 +9,11 @@ import { Game } from './Games.tsx'
 import { HandsFree } from './HandsFree.tsx'
 import { Icon } from './Icon.tsx'
 import { Lesson } from './Lesson.tsx'
+import { useNav } from './nav.ts'
 import { AutoPlay } from './Listen.tsx'
 import { Practice } from './Practice.tsx'
 import { Settings } from './Settings.tsx'
 import { clickEffect, effectsOn, setEffects } from './sfx.ts'
-import { sure } from './sure.ts'
 import { Unit } from './Unit.tsx'
 
 export type Tab = 'learn' | 'cards' | 'games'
@@ -24,6 +24,16 @@ export type Screen =
 
 const readSound = () => { try { return localStorage.getItem('idsv.sound') !== 'off' } catch { return true } }
 
+/** Whether a screen from the browser's history can still be shown with this save. */
+function allowed(s: Screen, p: Progress): boolean {
+  if (s.at === 'lesson') return isOpen(p, course, { lesson: s.id })
+  if (s.at === 'boss') return isOpen(p, course, { boss: s.unit })
+  if (s.at === 'game') return isReady(course, s.unit, p.lessons, s.game)
+  if (s.at === 'cards') return course.lessons.some(l => l.unit === s.unit && p.lessons.includes(l.id) && (!s.lesson || l.id === s.lesson))
+  if (s.at === 'listen') return listenable(p, course).length > 0
+  return s.at === 'map' || s.at === 'practice' || s.at === 'unit' && course.lessons.some(l => l.unit === s.unit)
+}
+
 export function App() {
   const [start] = useState(() => {
     try { return load(localStorage, course.sample) } catch { return load({} as Storage) }
@@ -32,7 +42,7 @@ export function App() {
   const [warning, setWarning] = useState(start.warning)
   const [sound, setSound] = useState(readSound)
   const [effects, showEffects] = useState(effectsOn)
-  const [screen, go] = useState<Screen>({ at: 'map' })
+  const [screen, go] = useNav(s => allowed(s, progress))
   const [settings, showSettings] = useState(false)
   const main = useRef<HTMLElement>(null)
   const first = useRef(true)
@@ -41,7 +51,7 @@ export function App() {
     if (first.current) { first.current = false; return }
     scrollTo(0, 0)
     // A screen that already put focus somewhere useful keeps it.
-    if (!main.current?.contains(document.activeElement)) main.current?.focus()
+    if (!main.current?.contains(document.activeElement)) main.current?.focus({ preventScroll: true })
   }, [screen])
 
   useEffect(() => {
@@ -60,16 +70,10 @@ export function App() {
     try { localStorage.setItem('idsv.sound', on ? 'on' : 'off') } catch { /* the choice lasts until the page closes */ }
   }
 
-  const home = async () => {
-    // Only a set of questions or a fight in progress has anything to lose.
-    if (main.current?.querySelector('.run, .battle') && !await sure('Leave now? You will start this one again next time.', 'Leave', 'Keep playing')) return
-    go({ at: 'map' })
-  }
-
   return (
     <AutoPlay value={sound}>
       <header className="bar px">
-        <button className="plain" onClick={() => void home()}>LearnSouthernVietnamese</button>
+        <button className="plain" onClick={() => go({ at: 'map' })}>LearnSouthernVietnamese</button>
         <span className="stats">
           <span>Level {level(progress.xp)}</span>
           <span>{progress.xp} XP</span>
@@ -88,7 +92,7 @@ export function App() {
         {screen.at === 'cards' && <Flashcards unit={screen.unit} lesson={screen.lesson} progress={progress} update={update} go={go} />}
         {screen.at === 'game' && <Game unit={screen.unit} game={screen.game} progress={progress} update={update} go={go} />}
         {screen.at === 'boss' && <BossFight unit={screen.unit} progress={progress} update={update} go={go} />}
-        {screen.at === 'practice' && <Practice ids={screen.ids} progress={progress} update={update} onBack={() => go(screen.back)} />}
+        {screen.at === 'practice' && <Practice ids={screen.ids} progress={progress} update={update} back={screen.back} go={go} />}
         {screen.at === 'listen' && <HandsFree items={listenable(progress, course)} onBack={() => go({ at: 'map' })} />}
       </main>
       <Settings open={settings} onClose={() => showSettings(false)} progress={progress} update={update} sound={sound} setSound={toggleSound} />

@@ -10,6 +10,15 @@ export function noteFor(mark: Mark, q: Question, sameSound: boolean): string {
   return sameSound ? `${note} Many Southerners say these the same way.` : note
 }
 
+/** After a first try: where to look, without writing out the answer. */
+export function hintFor(mark: Mark, q: Question, sameSound: boolean): string {
+  if (mark.ok) return ''
+  const all = syllables(q.vi ?? ''), n = all.length, word = `word ${mark.index + 1} of ${n}`
+  const hint = mark.kind === 'tone' ? `The letters are right. Check the tone mark${n > 1 ? ` on ${word}` : ''}.`
+    : n > 1 ? `Check ${word}.` : `Check the letters. It starts with “${all[0]?.base[0] ?? ''}”.`
+  return sameSound ? `${hint} Many Southerners say these the same way.` : hint
+}
+
 let current: HTMLAudioElement | null = null
 export const stopPlaying = () => { current?.pause(); current = null }
 

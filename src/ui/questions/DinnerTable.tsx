@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { shuffle } from '../../game/questions.ts'
 import type { Reply, Turn } from '../../shared/types.ts'
 import { useKeys } from '../keys.ts'
+import { Icon } from '../Icon.tsx'
 import type { QuestionProps } from './props.ts'
 
 export function DinnerTable({ q, phase, onAnswer }: QuestionProps) {
@@ -33,7 +34,7 @@ export function DinnerTable({ q, phase, onAnswer }: QuestionProps) {
   return (
     <div className="dinner" role="log">
       {said.map((s, i) => (
-        <div key={i}>{speech(s.turn)}<p className="mine" lang="vi">{s.reply.vi}</p><p className={s.reply.ok ? 'good' : 'bad'}>{s.reply.reaction}</p></div>
+        <div key={i}>{speech(s.turn)}<p className="mine" lang="vi">{s.reply.vi}</p><p className={s.reply.ok ? 'good' : 'bad'}><Icon name={s.reply.ok ? 'tick' : 'cross'} size={18} /> {s.reply.reaction}</p></div>
       ))}
       {open && !waiting && turn && (
         <>

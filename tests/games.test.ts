@@ -108,3 +108,12 @@ test('the teacher says hello, explains, says every word, and checks as he goes',
   l.items.pop(); l.items.pop()
   assert.equal(teachSteps(c, l, seeded(2)).filter(s => s.kind === 'check').length, 3, 'ten words: three, three and four')
 })
+
+test('a lesson can put its words between the cards', () => {
+  const c = course(), l = c.lessons[0], words = l.items.filter(i => i.kind === 'word').length
+  l.teach = [{ title: 'One', body: '' }, { title: '[words]', body: '' }, { title: 'Two', body: '' }]
+  const steps = teachSteps(c, l, seeded(2))
+  assert.deepEqual(steps.slice(0, 6).map(s => s.kind), ['hello', 'card', 'word', 'word', 'word', 'check'])
+  assert.deepEqual(steps[6], { kind: 'card', title: 'Two', body: '' })
+  assert.equal(steps.filter(s => s.kind === 'word').length, words, 'words without a place still come at the end')
+})

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { parseImport, type Progress } from '../game/progress.ts'
+import { setStill, useStillChoice } from './still.ts'
 import { sure } from './sure.ts'
 
 /** Opens over whatever is on screen, so a lesson in progress is still there afterwards. */
@@ -7,6 +8,7 @@ export function Settings({ open, onClose, progress, update, sound, setSound }: {
   open: boolean; onClose(): void
   progress: Progress; update: (p: Progress) => void; sound: boolean; setSound: (on: boolean) => void
 }) {
+  const still = useStillChoice()
   const [note, setNote] = useState('')
   const box = useRef<HTMLDialogElement>(null)
   useEffect(() => {
@@ -36,6 +38,8 @@ export function Settings({ open, onClose, progress, update, sound, setSound }: {
     <dialog ref={box} className="settings" aria-labelledby="settings" onClose={onClose}>
       <h2 id="settings">Settings</h2>
       <label className="check"><input type="checkbox" checked={sound} onChange={e => setSound(e.target.checked)} /> Play recordings automatically</label>
+      <label className="check"><input type="checkbox" checked={still} onChange={e => setStill(e.target.checked)} /> Keep scenes still</label>
+      <p className="dim">Boats wait for you too, so that game has no time limit.</p>
       <h3>Your progress</h3>
       <p>Progress is saved in this browser only. Clearing browser data erases it, so export a copy now and then.</p>
       <div className="actions">

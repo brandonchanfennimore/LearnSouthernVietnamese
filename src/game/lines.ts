@@ -17,5 +17,8 @@ export const aside = (done: number, total: number): string =>
 /** What he says about a word before you repeat it. */
 export const repeatLine = (n: number, of: number): string =>
   n === 1 ? 'New words. I play it, then you say it out loud.' : n === of ? 'Last new word. Say it like you mean it.' : ['Listen, then say it.', 'Your turn after the tape.', 'Out loud, even if you feel silly.', 'Play it twice if you like.'][n % 4]
+/** The boss after a fight. */
+export const BOSS_BEATEN = 'You beat me with my own tapes, and I’m proud of it. Now go and use them on real people.'
+export const BOSS_WINS = 'Good fight. You were closer than you think. Practice the ones that got away, then come back for me.'
 export const missedLine = (missed: number): string =>
   missed ? `I put ${missed === 1 ? 'the one you missed' : `the ${missed} you missed`} in your review.` : 'You didn’t miss a single one.'

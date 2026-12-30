@@ -39,16 +39,16 @@ export function SayBack({ q, phase, onAnswer, onSkip }: QuestionProps) {
     <>
       <p className="vi"><span lang="vi">{q.vi}</span> <span className="dim">{q.meaning}</span></p>
       <div className="actions">
-        <Listen src={q.audio!} auto label="Play the original" onSkip={open ? onSkip : undefined} />
+        <Listen src={q.audio!} auto label="Play the original" />
         {open && (state === 'recording'
           ? <button type="button" className="btn" onClick={() => recorder.current?.stop()}>Stop recording</button>
           : <button type="button" className={mine ? 'btn second' : 'btn'} disabled={state === 'asking'} onClick={() => void record()}>{mine ? 'Record again' : 'Record yourself'}</button>)}
+        {/* No microphone, or a quiet room: there is always a way on. Skipping scores nothing. */}
+        {open && state !== 'recording' && <button type="button" className="btn second" onClick={onSkip}>Skip</button>}
         {mine && <Listen key={mine} src={mine} label="Play yours" />}
       </div>
       {state === 'refused' && open && <p role="alert">No microphone access. Allow it in your browser to record.</p>}
       {state === 'asking' && <p role="status">Your browser is asking to use the microphone.</p>}
-      {/* An ignored permission prompt never answers, so there is always a way on. */}
-      {open && (state === 'asking' || state === 'refused') && <div><button type="button" className="btn second" onClick={onSkip}>Skip</button></div>}
       {open && mine && state === 'idle' && (
         <div className="actions">
           <button type="button" className="btn" onClick={() => onAnswer(true)}>Sounded close</button>

@@ -15,7 +15,7 @@ interface Load { item: Item; shown: boolean }
 interface Boat extends Load { id: number; lane: number }
 
 /** Boats drift past asking for a word. Type it before they are gone. A boat that gets away comes back once with its word showing. */
-export function Boats({ items, onDone, onMood, onStep }: GameProps) {
+export function Boats({ items, onDone, onMood, onStep, onTally }: GameProps) {
   const [total] = useState(() => boats(items, Math.random))
   const [waiting, setWaiting] = useState<Load[]>(() => total.map(item => ({ item, shown: false })))
   const [river, setRiver] = useState<Boat[]>([])
@@ -23,7 +23,9 @@ export function Boats({ items, onDone, onMood, onStep }: GameProps) {
   const [note, setNote] = useState('Type the Vietnamese for any boat, then press Enter.')
   const [clean, setClean] = useState<string[]>([])
   const [missed, setMissed] = useState<string[]>([])
+  useEffect(() => onTally(clean, missed), [clean, missed])
   const [away, setAway] = useState(document.hidden)
+  const [paused, setPaused] = useState(false)
   const id = useRef(0), told = useRef(false), input = useRef<HTMLInputElement>(null), still = useStill()
 
   useEffect(() => {
@@ -39,7 +41,7 @@ export function Boats({ items, onDone, onMood, onStep }: GameProps) {
       if (!told.current) { told.current = true; onDone({ score: clean.length, of: total.length, clean, missed }) }
       return
     }
-    if (!waiting.length || river.length > 2 || away) return
+    if (!waiting.length || river.length > 2 || away || paused) return
     const timer = setTimeout(() => {
       if (document.querySelector('dialog[open]')) return setAway(false)
       const lane = [0, 1, 2].find(l => !river.some(b => b.lane === l))!
@@ -47,7 +49,7 @@ export function Boats({ items, onDone, onMood, onStep }: GameProps) {
       setWaiting(waiting.slice(1))
     }, river.length ? 4500 : 300)
     return () => clearTimeout(timer)
-  }, [river, waiting, away])
+  }, [river, waiting, away, paused])
 
   const gone = (b: Boat) => {
     onMood('bad')
@@ -81,7 +83,7 @@ export function Boats({ items, onDone, onMood, onStep }: GameProps) {
   }
   return (
     <>
-      <div className={`market ${away ? 'paused' : ''}`} style={{ backgroundImage: riverTile() }}>
+      <div className={`market ${away || paused ? 'paused' : ''}`} style={{ backgroundImage: riverTile() }}>
         {river.map(b => (
           <div key={b.id} className={`drift ${still ? 'moored' : ''}`} style={{ '--lane': b.lane } as CSSProperties} onAnimationEnd={e => { if (e.target === e.currentTarget) gone(b) }}>
             <span className="tag">{b.shown && <b lang="vi">{b.item.vi}</b>} {b.item.en}</span><Art of={HULLS[b.id % 3]} />
@@ -94,6 +96,7 @@ export function Boats({ items, onDone, onMood, onStep }: GameProps) {
             onKeyDown={e => { if (!e.repeat && shouldSubmit(e.nativeEvent)) { e.preventDefault(); send() } }} />
           <button type="button" className="btn" disabled={!text.trim()} onClick={send}>Load</button>
           <button type="button" className="btn second" disabled={!river.some(b => !b.shown)} onClick={hint}>Show a word</button>
+          {!still && <button type="button" className="btn second" onClick={() => { setPaused(!paused); input.current?.focus() }}>{paused ? 'Carry on' : 'Pause'}</button>}
         </div>
         <p role="status">{note}</p>
         <p className="keys dim">{LEGEND.map(([k, v]) => <span key={k}><kbd>{k}</kbd> {v}</span>)}</p>

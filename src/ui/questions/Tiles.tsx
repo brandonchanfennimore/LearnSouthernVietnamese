@@ -1,10 +1,10 @@
 import { useRef, useState } from 'react'
 import { checkAnswer } from '../../shared/vi.ts'
 import { useKeys } from '../keys.ts'
-import { noteFor } from '../play.ts'
+import { hintFor, noteFor } from '../play.ts'
 import type { QuestionProps } from './props.ts'
 
-export function Tiles({ q, phase, onAnswer }: QuestionProps) {
+export function Tiles({ q, phase, oneTry, onAnswer }: QuestionProps) {
   const [placed, setPlaced] = useState<number[]>([])
   const row = useRef<HTMLDivElement>(null)
   const open = phase !== 'reveal'
@@ -13,7 +13,7 @@ export function Tiles({ q, phase, onAnswer }: QuestionProps) {
     if (!placed.length) return
     const mark = checkAnswer(placed.map(i => q.tiles![i]).join(' '), q.vi!, q.accept)
     // Nothing was typed here, so point at the word and leave tones out of it.
-    onAnswer(mark.ok, mark.ok ? '' : noteFor({ ok: false, kind: 'letters', index: mark.index }, q, false))
+    onAnswer(mark.ok, mark.ok ? '' : (oneTry || phase === 'retry' ? noteFor : hintFor)({ ok: false, kind: 'letters', index: mark.index }, q, false))
   }
   useKeys(open, add, check)
   return (

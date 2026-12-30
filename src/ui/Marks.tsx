@@ -1,6 +1,7 @@
 import { pitchPath, shapeOf } from '../shared/pitch.ts'
 import { syllables } from '../shared/vi.ts'
 import { course } from './course.ts'
+import { Icon } from './Icon.tsx'
 import { Listen } from './Listen.tsx'
 import { play } from './play.ts'
 
@@ -10,6 +11,11 @@ export const ToneShape = ({ tone, chart = false }: { tone: string; chart?: boole
     {chart && <path d="M0 3H48M0 13H48M0 23H48" stroke="var(--line)" />}
     <path d={pitchPath(shapeOf(tone))} fill="none" stroke="currentColor" strokeWidth={chart ? 3 : 4} />
   </svg>
+)
+
+/** Says right or wrong inside an answer, so colour is never the only sign. */
+export const Verdict = ({ ok, children }: { ok: boolean; children: string }) => (
+  <span className={`verdict ${ok ? 'good' : 'bad'}`}><Icon name={ok ? 'tick' : 'cross'} size={18} /><span lang="en">{children}</span></span>
 )
 
 const LETTER: Record<string, string> = { ngang: 'a', sắc: 'á', huyền: 'à', 'hỏi / ngã': 'ả ã', nặng: 'ạ' }

@@ -11,7 +11,7 @@ const clamp = (n: number, a: number, b: number) => Math.min(b, Math.max(a, n))
 const LEFT = 2, RIGHT = 46
 
 /** Hear a word and draw what the voice did, with the mouse, a finger or the arrow keys. */
-export function VoiceLine({ items, onDone, onMood, onStep }: GameProps) {
+export function VoiceLine({ items, onDone, onMood, onStep, onTally }: GameProps) {
   const [words] = useState(() => lines(items, Math.random))
   const [at, setAt] = useState(0)
   const [line, setLine] = useState<Point[]>([])
@@ -19,6 +19,7 @@ export function VoiceLine({ items, onDone, onMood, onStep }: GameProps) {
   const [tries, setTries] = useState(0)
   const [clean, setClean] = useState<string[]>([])
   const [missed, setMissed] = useState<string[]>([])
+  useEffect(() => onTally(clean, missed), [clean, missed])
   const chart = useRef<SVGSVGElement>(null), drawing = useRef(false), live = useRef<Point[]>([]), onward = useRef<HTMLButtonElement>(null)
   const word = words[at], tone = toneOf(word), over = !!note && (note.ok || tries > 1)
   useEffect(() => { onStep(at, words.length); chart.current?.focus({ preventScroll: true }) }, [at])
