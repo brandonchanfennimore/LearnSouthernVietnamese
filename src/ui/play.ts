@@ -22,11 +22,13 @@ export function hintFor(mark: Mark, q: Question, sameSound: boolean): string {
 let current: HTMLAudioElement | null = null
 export const stopPlaying = () => { current?.pause(); current = null }
 
-/** Whether a recording is playing right now, so the teacher can move along with it. */
-let speaking = false
+/** The recording that is playing right now, so the teacher and the tone lines can move along with it. A new object each time it starts. */
+export interface Playing { src: string; seconds: number }
+let playing: Playing | null = null
 const watchers = new Set<() => void>()
-const speak = (on: boolean) => { if (on !== speaking) { speaking = on; for (const w of watchers) w() } }
-export const isSpeaking = () => speaking
+const speak = (now: Playing | null) => { if (now !== playing) { playing = now; for (const w of watchers) w() } }
+export const isSpeaking = () => !!playing
+export const nowPlaying = () => playing
 export const watchSpeaking = (fn: () => void) => { watchers.add(fn); return () => { watchers.delete(fn) } }
 
 /** Plays to the end. 'stopped' means something paused it, such as a headphone button. */
@@ -47,8 +49,8 @@ export async function playThrough(src: string): Promise<'played' | 'stopped' | '
 export async function play(src: string): Promise<'played' | 'blocked' | 'failed'> {
   stopPlaying()
   const audio = current = new Audio(src.startsWith('blob:') ? src : `/audio/${src}`)
-  audio.addEventListener('playing', () => { if (audio === current) speak(true) })
-  for (const end of ['pause', 'ended', 'error']) audio.addEventListener(end, () => { if (audio === current || !current) speak(false) })
+  audio.addEventListener('playing', () => { if (audio === current) speak({ src, seconds: audio.duration }) })
+  for (const end of ['pause', 'ended', 'error']) audio.addEventListener(end, () => { if (audio === current || !current) speak(null) })
   try {
     await audio.play()
     return 'played'

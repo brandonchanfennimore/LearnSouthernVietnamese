@@ -74,7 +74,7 @@ export function VoiceLine({ items, onDone, onMood, onStep, onTally }: GameProps)
         {[3, 8, 13, 18, 23].map(y => <path key={y} d={`M2 ${y}H46`} stroke="var(--line)" strokeWidth=".2" />)}
         <text x="2" y="2.2">high</text><text x="2" y="25.6">low</text>
         {!line.length && <text x="24" y="14" textAnchor="middle" className="chart-hint">Draw here, left to right</text>}
-        {over && <path d={pitchPath(tone)} fill="none" stroke="var(--accent)" strokeWidth="1.6" />}
+        {over && <path d={pitchPath(tone)} pathLength={1} className="drawn" fill="none" stroke="var(--accent)" strokeWidth="1.6" />}
         {line.length > 0 && <polyline points={line.map(p => p.join()).join(' ')} fill="none" stroke="var(--text)" strokeWidth=".9" />}
       </svg>
       <div className="under">

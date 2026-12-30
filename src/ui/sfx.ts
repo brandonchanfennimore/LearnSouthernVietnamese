@@ -4,6 +4,7 @@ type Note = [hz: number, at: number, seconds: number, slideTo?: number]
 const EFFECTS = {
   click: ['square', [[660, 0, .04]]],
   good: ['square', [[988, 0, .08], [1319, .08, .2]]],
+  open: ['square', [[784, 0, .07], [1175, .07, .16]]],
   bad: ['square', [[196, 0, .12], [147, .12, .2]]],
   hit: ['sawtooth', [[880, 0, .16, 110], [1319, .16, .14]]],
   hurt: ['sawtooth', [[330, 0, .3, 65]]],

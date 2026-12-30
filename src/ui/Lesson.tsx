@@ -11,8 +11,9 @@ import { Unchecked, UNCHECKED } from './Ask.tsx'
 import { course } from './course.ts'
 import { useKeys } from './keys.ts'
 import { Listen } from './Listen.tsx'
-import { MarkRow, Said, ToneShape, Verdict } from './Marks.tsx'
+import { MarkRow, Said, Verdict, VoiceLines } from './Marks.tsx'
 import { openedBy } from './Games.tsx'
+import { justFinished } from './LessonPath.tsx'
 import { reloadTo } from './nav.ts'
 import { loadPlace, savePlace, seeded, type Place } from './place.ts'
 import { stopPlaying } from './play.ts'
@@ -40,7 +41,7 @@ function NewWord({ item, n, of }: { item: Item; n: number; of: number }) {
       <p className="speech">{repeatLine(n, of)}</p>
       <h1 id="step-title" className="word" lang="vi">{item.vi}</h1>
       <div className="word-facts">
-        <span className="voice">{syllables(item.vi).map((s, i) => <ToneShape key={i} chart tone={s.tone} />)}</span>
+        <span className="voice"><VoiceLines tones={syllables(item.vi).map(s => s.tone)} src={item.audio} /></span>
         <div><p className="big">{item.en}</p>{item.say && <p className="dim">Sounds like {item.say}</p>}</div>
       </div>
       {item.audio && <Listen src={item.audio} auto label="Play it again" />}
@@ -139,6 +140,7 @@ export function Lesson({ id, progress, update, go }: { id: string; progress: Pro
         : <Run key={round} questions={place.current.questions} who={unitOf(lesson.unit).teacher} start={place.current.run} onChange={run => keep({ run })} onDone={s => {
           const after = finishLesson(progress, id, s, today())
           savePlace(id, null)
+          if (!progress.lessons.includes(id)) justFinished(id)
           reloadTo({ at: 'unit', unit: lesson.unit })
           update(after)
           setEnd({ before: progress, after, missed: s.missed })

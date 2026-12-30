@@ -1,17 +1,30 @@
+import { useSyncExternalStore, type CSSProperties } from 'react'
 import { pitchPath, shapeOf } from '../shared/pitch.ts'
 import { syllables } from '../shared/vi.ts'
 import { course } from './course.ts'
 import { Icon } from './Icon.tsx'
 import { Listen } from './Listen.tsx'
-import { play } from './play.ts'
+import { nowPlaying, play, watchSpeaking } from './play.ts'
 
 /** What the voice does over one word. Ngã is drawn as hỏi, because they are one tone in the South. */
-export const ToneShape = ({ tone, chart = false }: { tone: string; chart?: boolean }) => (
+export const ToneShape = ({ tone, chart = false, drawn }: { tone: string; chart?: boolean; drawn?: CSSProperties }) => (
   <svg width={chart ? 96 : 48} height={chart ? 52 : 26} viewBox="0 0 48 26" aria-hidden="true">
     {chart && <path d="M0 3H48M0 13H48M0 23H48" stroke="var(--line)" />}
-    <path d={pitchPath(shapeOf(tone))} fill="none" stroke="currentColor" strokeWidth={chart ? 3 : 4} />
+    {drawn && <path d={pitchPath(shapeOf(tone))} fill="none" stroke="currentColor" strokeWidth={chart ? 3 : 4} opacity=".3" />}
+    <path d={pitchPath(shapeOf(tone))} pathLength={1} className={drawn && 'drawn'} style={drawn} fill="none" stroke="currentColor" strokeWidth={chart ? 3 : 4} />
   </svg>
 )
+
+let starts = 0
+const started = new WeakMap<object, number>()
+/** Tone lines that draw themselves while their recording plays, one word after the other. The words share its length evenly, which is close enough for clips this short. */
+export function VoiceLines({ tones, src }: { tones: string[]; src?: string | null }) {
+  const now = useSyncExternalStore(watchSpeaking, nowPlaying), mine = now && now.src === src ? now : null
+  if (mine && !started.has(mine)) started.set(mine, ++starts)
+  const each = mine ? mine.seconds / tones.length : 0
+  // The key starts the drawing again when the same recording is played twice.
+  return tones.map((tone, i) => <ToneShape key={`${i} ${mine ? started.get(mine) : 0}`} chart tone={tone} drawn={mine ? { '--each': `${each}s`, '--wait': `${each * i}s` } as CSSProperties : undefined} />)
+}
 
 /** Says right or wrong inside an answer, so colour is never the only sign. */
 export const Verdict = ({ ok, children }: { ok: boolean; children: string }) => (
@@ -54,7 +67,7 @@ export function MarkRow({ kind, line, children }: { kind: string; line: string; 
   const words = [...line.matchAll(/\*\*(.+?)\*\*/g)].map(m => m[1]), audio = clips.get(plain(words.at(-1) ?? ''))
   return (
     <li>
-      {kind === 'tone' && <ToneShape chart tone={syllables(words[0])[0].tone} />}
+      {kind === 'tone' && <VoiceLines tones={[syllables(words[0])[0].tone]} src={audio} />}
       {kind === 'mouth' && <Mouth vowel={words[0]} />}
       <span>{children}</span>
       {audio && <Listen src={audio} />}

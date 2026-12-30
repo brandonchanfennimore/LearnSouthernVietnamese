@@ -4,6 +4,8 @@ const KEY = 'idsv.still'
 const query = matchMedia('(prefers-reduced-motion: reduce)')
 const watchers = new Set<() => void>()
 let still = (() => { try { return localStorage.getItem(KEY) === 'on' } catch { return false } })()
+const mark = () => document.documentElement.classList.toggle('still', still)
+mark()
 const watch = (fn: () => void) => {
   query.addEventListener('change', fn)
   watchers.add(fn)
@@ -11,6 +13,7 @@ const watch = (fn: () => void) => {
 }
 export function setStill(on: boolean) {
   still = on
+  mark()
   try { localStorage.setItem(KEY, on ? 'on' : 'off') } catch { /* the choice lasts until the page closes */ }
   for (const w of watchers) w()
 }

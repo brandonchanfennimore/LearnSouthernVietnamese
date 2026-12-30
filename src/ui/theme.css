@@ -58,6 +58,8 @@ main:focus-visible { outline: none }
 .copy h1 { font-size: clamp(2.25rem, 5vw, 4.5rem); --o: 3px; text-shadow: var(--o) 0 var(--bg), calc(-1 * var(--o)) 0 var(--bg), 0 var(--o) var(--bg), 0 calc(-1 * var(--o)) var(--bg), var(--o) var(--o) var(--bg), calc(-1 * var(--o)) var(--o) var(--bg), var(--o) calc(-1 * var(--o)) var(--bg), calc(-1 * var(--o)) calc(-1 * var(--o)) var(--bg), 0 6px var(--bg) }
 .copy p { width: fit-content; background: var(--bg); padding: 4px 12px; margin: 8px 0 16px }
 .hero .guide { position: absolute; right: max(15%, var(--gutter)); bottom: 5% }
+.tape-player { display: block; padding: 0; border: 0; background: none } .tape-player:active .sprite { transform: translateY(3px) }
+.hero .line { position: absolute; bottom: calc(100% + 12px); left: 50%; transform: translateX(-50%); width: max-content; max-width: 320px; padding: 10px 16px; background: var(--panel); border: 4px solid var(--edge); text-align: center } .hero .line .vi { display: block }
 
 .units { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px }
 .units li { display: grid }
@@ -69,7 +71,7 @@ main:focus-visible { outline: none }
 /* The lesson path. --w is a pad's width, --s how far it bends, --h the drop to the next space. */
 .river { overflow-x: clip; --w: 132px; --s: 120px; --h: 156px; background-size: 384px 288px; image-rendering: pixelated; padding: 32px 24px 64px }
 html:has(.river), body:has(.river) { background: var(--river) }
-.path { list-style: none; margin: 0 auto; padding: 0; max-width: 660px }
+.path { --up: var(--h); list-style: none; margin: 0 auto; padding: 0; max-width: 660px }
 .path li { scroll-margin: 90px 0; position: relative; height: var(--h); padding-left: calc(var(--s) * var(--k)) } .path .before-boss { --h: 290px } .path li:last-child { height: auto }
 .space { position: relative; display: flex; align-items: center; gap: 16px; text-align: left; padding: 0; border: 0; background: none }
 .pad { position: relative; flex: none; width: var(--w) } .leaf { width: 100%; height: auto }
@@ -79,6 +81,12 @@ html:has(.river), body:has(.river) { background: var(--river) }
 .flag::after { content: ''; position: absolute; top: 100%; left: calc(50% - 8px); width: 16px; height: 8px; background: linear-gradient(var(--accent) 0 0) 0 0 / 100% 4px no-repeat, linear-gradient(var(--accent) 0 0) 50% 4px / 8px 4px no-repeat }
 .on-pad + .flag { bottom: calc(100% + 72px) }
 .stone { position: absolute; width: 12px; height: 12px; background: var(--stone); left: calc(var(--s) * (var(--k) + var(--turn) * var(--t)) + var(--w) / 2 - 6px); top: calc(var(--w) * .3 + var(--h) * var(--t) - 6px) } .stone.lit { background: var(--accent) }
+.shut { position: absolute; inset: 0; opacity: 0 }
+/* The frog is the player, sitting on the lesson that comes next. */
+.you { position: absolute; left: 25%; bottom: 40%; width: 50%; pointer-events: none } .you canvas { width: 100%; height: auto; display: block } .you ~ .flag { bottom: calc(100% + 20px) }
+/* A finished lesson opens the way: the stones light up, the pad opens, the frog crosses, and the sign goes up. */
+.lights .stone { animation: light .2s steps(2) calc(.4s + var(--n) * .12s) backwards }
+.opened .shut { animation: open .24s steps(4) .76s backwards }
 .lotus { position: absolute; left: -110px; top: 44px; width: 90px; height: 72px } .lotus.far { left: auto; right: -90px; top: 70px }
 .space:active:not(:disabled) .pad { transform: translateY(3px) }
 /* The scene fills the window behind a lesson. The teacher stands beside the box when there is room, above it when not. */
@@ -146,10 +154,23 @@ progress::-webkit-progress-bar { background: var(--raised) } progress::-webkit-p
   .hit { animation: hit .3s steps(4) }
   .frog { transition: transform .32s cubic-bezier(.645, .045, .355, 1) } .frog.air canvas { animation: leap .32s cubic-bezier(.33, 1, .68, 1) }
   .prize canvas { animation: arrive .5s cubic-bezier(.16, 1, .3, 1) backwards } .prize :nth-child(2) { animation-delay: .1s } .prize :nth-child(3) { animation-delay: .2s }
+  .opened .you { animation: cross .42s cubic-bezier(.45, .05, .55, .95) .82s backwards } .opened .you canvas { animation: leap .42s cubic-bezier(.33, 1, .68, 1) .82s }
+  .opened .flag { animation: raise .18s cubic-bezier(.16, 1, .3, 1) 1.24s backwards }
+  .sprite.good { animation: cheer .36s steps(6) } .sprite.bad { animation: flinch .28s steps(4) } .hit .sprite { animation: none }
+  .hearts .gone { animation: lose-heart .4s steps(5) }
+  .drawn { stroke-dasharray: 1; animation: draw var(--each, .5s) linear var(--wait, 0s) backwards }
   .pads { animation: arrive .3s cubic-bezier(.2, .8, .2, 1) }
   .sunk .leaf { transform: translateY(10px); transition: transform .25s ease-out, opacity .25s ease-out }
   progress::-webkit-progress-value { transition: width .25s cubic-bezier(.2, .8, .2, 1) }
 }
+@keyframes light { from { background: var(--stone) } }
+@keyframes open { from { opacity: 1 } }
+@keyframes cross { from { transform: translate(calc(var(--s) * var(--from)), calc(-1 * var(--up))) } }
+@keyframes raise { from { transform: translate(-50%, 12px); opacity: 0 } }
+@keyframes cheer { 40% { transform: translateY(-14px) } }
+@keyframes flinch { 40% { transform: translate(-6px, 4px) } }
+@keyframes lose-heart { from { opacity: 1; transform: none } 40% { opacity: 1; transform: scale(1.35) } 70% { opacity: .6; transform: scale(.7) } }
+@keyframes draw { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
 @keyframes leap { 50% { transform: translateY(-56px) scale(1.15) } }
 @keyframes arrive { from { transform: translateY(-60px); opacity: 0 } }
 @keyframes hit { 25% { transform: translateX(-10px) } 75% { transform: translateX(10px) } }
@@ -218,3 +239,5 @@ summary { cursor: pointer; padding: 8px 0; min-height: 44px; width: fit-content 
 /* A short laptop window still has to show five answers at once. */
 @media (min-width: 701px) and (max-height: 760px) { .narrow { padding-top: 12px } .box { padding-top: 16px } .box > progress { margin-bottom: 8px } .answers .ans { min-height: 44px; padding-block: 4px } }
 @media (max-width: 700px) { .narrow .guide .tail { zoom: .8; bottom: -30px } .copy .btn { padding: 6px 14px } .modes { gap: 8px; margin-bottom: 12px } .dock { padding: 20px 16px; margin: 0 -8px } .pond, .market { margin: 0 -16px } .hop-pad .leaf, .old-pad .leaf { width: 96px } .old-pad, .hop-pad, .frog { padding: 0 } .hop-pad, .old-pad { justify-items: center } .old-pad .leaf { margin: 0 auto } .tag { padding: 2px 8px; font-size: 1.125rem } .games li { grid-template-columns: 1fr } .game-art { justify-content: flex-start; height: auto } .under .typing { flex-wrap: wrap } .under .typing input { flex: 1 1 100% } .chart text { font-size: 2.4px } .chart .chart-hint { font-size: 2.8px } .place { padding: 12px 8px } .river:has(.dock) { padding-top: 24px } }
+/* The player's own switch in Settings. The Mac's switch is followed above. */
+.still *, .still ::backdrop { animation: none !important; transition: none !important }
